@@ -1,0 +1,140 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if user is an Admin
+    function isAdmin() {
+      return isAuthenticated() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'SUPER_ADMIN' ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+      );
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if true; // Allows viewing scholar counts and profiles
+      allow create: if isAdmin() || (
+        isAuthenticated() &&
+        request.auth.uid == userId &&
+        request.resource.data.get('role', 'STUDENT') == 'STUDENT'
+      );
+      allow update: if isAdmin() || (
+        isAuthenticated() &&
+        request.auth.uid == userId &&
+        request.resource.data.get('role', 'STUDENT') == resource.data.get('role', 'STUDENT')
+      );
+      allow delete: if (isAuthenticated() && request.auth.uid == userId) || isAdmin();
+    }
+    match /Users/{userId} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Main Documents (Notes & PYQs)
+    match /documents/{docId} {
+      allow read: if true; 
+      allow write: if isAdmin();
+    }
+    
+    // Announcements
+    match /announcements/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Ads
+    match /ads/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Study Resources
+    match /studyResources/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Groups & Study Hubs
+    match /groups/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin();
+    }
+    match /Groups/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin();
+    }
+    
+    // Study Dashboard specific collections
+    match /Subjects/{docId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /Tasks/{docId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /StudySessions/{docId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // BEU Notifications
+    match /beu_notifications/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // BEU Syllabus
+    match /beu_syllabus/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Hackathons
+    match /hackathons/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Donors 
+    match /donors/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // Shortlinks
+    match /short_links/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Personal Manager (Folders & Notes)
+    match /user_folders/{docId} {
+      allow read, delete, update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+    match /user_notes/{docId} {
+      allow read, delete, update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Free BEU Mentorship Direct 1-on-1 Messages, Presence & Data Sync
+    match /MentorshipMessages/{docId} {
+      allow read, create, update, delete: if isAuthenticated();
+    }
+    match /MentorshipPresence/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+    match /mentorship/{docId} {
+      allow read: if true;
+      allow write: if isAuthenticated() || isAdmin();
+    }
+
+    // Default deny for anything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

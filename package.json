@@ -1,0 +1,43 @@
+{
+  "name": "apna-college-bihar",
+  "version": "1.0.0",
+  "description": "Full stack application ready for Render deployment",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "postinstall": "npm install --prefix server",
+    "install-app": "npm install --prefix server && npm install --prefix client",
+    "build": "npm --prefix client run build",
+    "heroku-postbuild": "npm run build",
+    "dev": "npm run dev --prefix client",
+    "desktop": "npm start --prefix desktop",
+    "desktop:pack": "npm run pack --prefix desktop",
+    "desktop:linux": "npm run build:linux --prefix desktop",
+    "desktop:mac": "npm run build:mac --prefix desktop",
+    "electron:dev": "electron .",
+    "electron:build": "npm run build --prefix client && electron-builder",
+    "electron:package": "npm run build --prefix client && electron-packager . \"Apna College Bihar\" --platform=win32 --arch=x64 --out=dist-electron --overwrite",
+    "save": "git add . && git commit -m \"auto commit\" && git push",
+    "ralph": "run-ralph.bat",
+    "worktree": "run-worktree.bat"
+  },
+  "build": {
+    "appId": "com.apnacollegebihar.app",
+    "productName": "Apna College Bihar",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron-main.js",
+      "client/dist/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "client/public/logo-acb.png",
+      "forceCodeSigning": false
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

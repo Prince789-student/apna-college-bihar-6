@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="color-scheme" content="light only" />
+   <base href="/" />
+   <!-- Preconnect + DNS Prefetch for all external services -->
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link rel="preconnect" href="https://www.googletagmanager.com" />
+   <link rel="preconnect" href="https://firestore.googleapis.com" />
+   <link rel="preconnect" href="https://firebase.googleapis.com" />
+   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+
+   <!-- Preload Google Fonts stylesheet for Ultra Modern Typography -->
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+   <!-- Preload Keyframe 0 of Brand Film to Eliminate Any Black Initial Screen -->
+   <link rel="preload" as="image" href="/brand-film/frame_000.webp" type="image/webp" fetchpriority="high" />
+
+   <!-- Apple / PWA Icons -->
+   <link rel="apple-touch-icon" sizes="180x180" href="/logo-acb.png" />
+   <link rel="apple-touch-icon" sizes="152x152" href="/logo-acb.png" />
+
+   <script>
+      // Clean up legacy service workers and stale caches to prevent chunk mismatch loops
+      if ('serviceWorker' in navigator) {
+         const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+         if (isNative) {
+            document.documentElement.classList.add('native-app');
+         } else {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+               for (var i = 0; i < registrations.length; i++) {
+                  registrations[i].unregister();
+               }
+            }).catch(function(err) {});
+         }
+      }
+      if ('caches' in window) {
+         caches.keys().then(function(keys) {
+            for (var i = 0; i < keys.length; i++) {
+               caches.delete(keys[i]);
+            }
+         }).catch(function(err) {});
+      }
+
+      // Failsafe: Ensure initial loading overlay is dismissed even on slow network or module error
+      setTimeout(function() {
+         var loader = document.getElementById('app-init-loader');
+         if (loader) {
+            loader.style.opacity = '0';
+            loader.style.pointerEvents = 'none';
+            setTimeout(function() {
+               try { loader.remove(); } catch(e) {}
+            }, 300);
+         }
+      }, 3500);
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+         e.preventDefault();
+         window.deferredPrompt = e;
+         window.dispatchEvent(new Event('pwa-ready'));
+      });
+   </script>
+
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+   <meta name="mobile-web-app-capable" content="yes" />
+   <meta name="apple-mobile-web-app-capable" content="yes" />
+   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+   <meta name="theme-color" content="#2563eb" />
+   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+   <meta name="google-site-verification" content="RYqt3qpPlTqKuw2uXw9hLSZNDCLA3iGIzzv_JLOQEVs" />
+   <meta name="google" content="notranslate" />
+   <meta name="author" content="Apna College Bihar" />
+   <meta name="language" content="Hindi, English" />
+   <meta name="geo.region" content="IN-BR" />
+   <meta name="geo.placename" content="Bihar, India" />
+
+   <title>Privacy Policy | Apna College Bihar</title>
+   <meta name="description" content="Official Privacy Policy of Apna College Bihar. Learn about our data collection practices, Google AdSense cookie compliance, and user rights." />
+   <link rel="canonical" href="https://www.apnacollegebihar.online/privacy-policy" />
+
+   <!-- Open Graph / Facebook -->
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://www.apnacollegebihar.online/privacy-policy" />
+   <meta property="og:title" content="Privacy Policy | Apna College Bihar" />
+   <meta property="og:description" content="Official Privacy Policy of Apna College Bihar. Learn about our data collection practices, Google AdSense cookie compliance, and user rights." />
+   <meta property="og:site_name" content="Apna College Bihar" />
+   <meta property="og:image" content="https://www.apnacollegebihar.online/logo-acb.png" />
+   <meta property="og:image:width" content="512" />
+   <meta property="og:image:height" content="512" />
+   <meta property="og:image:alt" content="Apna College Bihar Logo" />
+   <meta property="og:locale" content="en_IN" />
+
+   <!-- Twitter Card -->
+   <meta name="twitter:card" content="summary_large_image" />
+   <meta name="twitter:title" content="Privacy Policy | Apna College Bihar" />
+   <meta name="twitter:description" content="Official Privacy Policy of Apna College Bihar. Learn about our data collection practices, Google AdSense cookie compliance, and user rights." />
+   <meta name="twitter:image" content="https://www.apnacollegebihar.online/logo-acb.png" />
+
+   <!-- Schema.org JSON-LD Structured Data: WebSite & EducationalOrganization -->
+   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.apnacollegebihar.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy Policy",
+          "item": "https://www.apnacollegebihar.online/privacy-policy"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.apnacollegebihar.online/privacy-policy",
+      "url": "https://www.apnacollegebihar.online/privacy-policy",
+      "name": "Privacy Policy | Apna College Bihar"
+    }
+  ]
+}
+   </script>
+
+   <!-- Google AdSense Official Verification & Publisher Script -->
+   <meta name="google-adsense-account" content="ca-pub-4005389118070865" />
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4005389118070865"
+      crossorigin="anonymous"></script>
+
+
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXF7KW1XQS"></script>
+   <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-BXF7KW1XQS');
+   </script>
+
+   <link rel="manifest" href="/manifest.json" />
+   <link rel="icon" type="image/png" href="/logo-acb.png?v=99" />
+   <link rel="shortcut icon" href="/logo-acb.png?v=99" />
+
+   <!-- Tailwind CSS is now built locally -->
+
+   <style>
+      html,
+      body,
+      #root {
+         font-family: 'Inter', sans-serif;
+         scroll-behavior: smooth;
+         margin: 0 !important;
+         padding: 0 !important;
+         height: 100% !important;
+         min-height: 100% !important;
+         width: 100% !important;
+         max-width: 100vw !important;
+         overflow-x: hidden !important;
+         overflow-y: auto !important;
+      }
+
+      html.native-app,
+      html.native-app body,
+      html.native-app #root {
+         -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+         -webkit-touch-callout: none;
+      }
+
+      input,
+      textarea {
+         -webkit-user-select: auto;
+         -moz-user-select: auto;
+              user-select: auto;
+      }
+
+      .adsbygoogle[data-ad-status="unfilled"] {
+         display: none !important;
+         height: 0 !important;
+         width: 0 !important;
+      }
+   </style>
+  <script type="module" crossorigin src="/assets/index.8cffed3e.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor.ab918dfc.js">
+  <link rel="modulepreload" crossorigin href="/assets/capacitor.5c152815.js">
+  <link rel="modulepreload" crossorigin href="/assets/firebase.87212c48.js">
+  <link rel="stylesheet" href="/assets/index.3c488ef2.css">
+</head>
+
+<body class="bg-slate-50 font-sans antialiased text-slate-900">
+   <!-- Initial App Loading Overlay: Prevents visual flash while Vite JS bundle loads -->
+   <div id="app-init-loader" aria-hidden="true" style="position:fixed;inset:0;z-index:999999;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.28s ease,visibility 0.28s ease;">
+      <div style="display:flex;flex-direction:column;align-items:center;max-width:320px;padding:24px;text-align:center;">
+         <div style="position:relative;width:68px;height:68px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;border-radius:20px;background:rgba(37,99,235,0.18);filter:blur(8px);animation:acbPulse 2s infinite ease-in-out;"></div>
+            <img src="/logo-acb.png" alt="Apna College Bihar" style="position:relative;width:64px;height:64px;border-radius:18px;object-fit:cover;box-shadow:0 8px 24px -4px rgba(37,99,235,0.25);border:1px solid rgba(226,232,240,0.9);background:#ffffff;" />
+         </div>
+         <div style="font-family:'Outfit','Inter',system-ui,sans-serif;font-size:20px;font-weight:900;letter-spacing:-0.5px;text-transform:uppercase;color:#0f172a;margin:0 0 6px 0;line-height:1.2;">
+            Apna College <span style="color:#2563eb;">Bihar</span>
+         </div>
+         <p style="font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:600;color:#64748b;margin:0 0 22px 0;letter-spacing:0.2px;">
+            Official Engineering Hub for BEU
+         </p>
+         <div style="width:120px;height:4px;background:#e2e8f0;border-radius:9999px;overflow:hidden;position:relative;">
+            <div style="position:absolute;top:0;left:0;bottom:0;width:40%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:9999px;animation:acbBarProgress 1.2s infinite ease-in-out;"></div>
+         </div>
+      </div>
+   </div>
+
+   <div id="root">
+
+<div class="min-h-screen bg-slate-50 font-['Inter'] flex flex-col justify-between">
+  
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="/logo-acb.png" alt="Apna College Bihar" class="w-8 h-8 rounded-lg" />
+      <span class="font-black text-base md:text-lg text-slate-900 uppercase tracking-tight">Apna College <span class="text-blue-600">Bihar</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-600">
+      <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+      <a href="/notes" class="hover:text-blue-600 transition-colors">BEU Notes</a>
+      <a href="/pyq" class="hover:text-blue-600 transition-colors">PYQ Papers</a>
+      <a href="/syllabus" class="hover:text-blue-600 transition-colors">Syllabus</a>
+      <a href="/ugeac-predictor" class="hover:text-blue-600 transition-colors">UGEAC Predictor</a>
+      <a href="/blog" class="text-blue-600 font-black">Blog</a>
+      <a href="/author" class="hover:text-blue-600 transition-colors">Author</a>
+      <a href="/about" class="hover:text-blue-600 transition-colors">About Us</a>
+      <a href="/contact" class="hover:text-blue-600 transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/apna-college-bihar.apk" download class="px-3.5 py-2 bg-blue-600 text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-blue-700 transition-colors shadow-sm">Get App</a>
+    </div>
+  </div>
+</header>
+
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-center mb-12">
+      <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-black uppercase tracking-widest rounded-full inline-block mb-3">Legal & Trust</span>
+      <h1 class="text-3xl sm:text-5xl font-[1000] text-slate-900 tracking-tight uppercase mb-4">Privacy Policy</h1>
+      <p class="text-slate-500 text-xs uppercase tracking-widest font-bold">Effective Date: May 2026 • Last Updated: September 2026</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl p-8 md:p-12 shadow-sm space-y-6 prose prose-slate max-w-none text-slate-700 text-xs md:text-sm">
+      <h2 class="text-xl font-black text-slate-900 uppercase">1. Introduction & Overview</h2>
+      <p>
+        At <strong>Apna College Bihar</strong>, accessible from <a href="https://www.apnacollegebihar.online" class="text-blue-600 underline font-semibold">https://www.apnacollegebihar.online</a>, one of our main priorities is the privacy of our visitors. This comprehensive Privacy Policy document outlines the types of information that is collected and recorded by Apna College Bihar and how we use it.
+      </p>
+      <p>
+        If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact our data protection team at <a href="mailto:prince86944@gmail.com" class="text-blue-600 underline font-bold">prince86944@gmail.com</a>.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">2. Information We Collect</h2>
+      <p>
+        When you register for an account, calculate CGPA, search university notes, or interact with our learning hub, we collect minimal data necessary to deliver your academic experience:
+      </p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Account Information:</strong> Name, email address, college, and branch provided via secure Google authentication (Firebase).</li>
+        <li><strong>Academic Progress Data:</strong> Saved timetable entries, attendance records, study streak timers, and CGPA calculations stored securely in Google Cloud Firestore.</li>
+        <li><strong>Log Files & Technical Telemetry:</strong> Like standard websites, we use log files that capture IP addresses, browser types, Internet Service Providers (ISP), date/time stamps, referring/exit pages, and click counts for performance monitoring. None of this data is linked to personally identifiable information.</li>
+      </ul>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">3. How We Use Your Information</h2>
+      <p>
+        We use the information we collect in various ways to support and improve your learning journey:
+      </p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Provide, operate, and maintain our study resources, syllabus databases, and calculators.</li>
+        <li>Improve, personalize, and expand our educational platform features.</li>
+        <li>Understand and analyze how visitors interact with our study portal.</li>
+        <li>Develop new academic tools, semester question banks, and counseling algorithms.</li>
+        <li>Send notifications regarding university exam dates, admit cards, and study milestones.</li>
+        <li>Detect and prevent fraud, spam, or platform abuse.</li>
+      </ul>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">4. Data Sharing & Security</h2>
+      <p>
+        We take your privacy seriously. <strong>Apna College Bihar does NOT sell, rent, or trade student personal information to any commercial third parties.</strong>
+      </p>
+      <p>
+        All student records are encrypted both in transit (TLS 1.3 / HTTPS) and at rest utilizing Google Cloud / Firebase enterprise security infrastructure.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">5. Log Files & Standard Web Tracking</h2>
+      <p>
+        Apna College Bihar follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users' movement on the website, and gathering demographic information.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">6. Cookies & Web Beacons</h2>
+      <p>
+        Like any other website, Apna College Bihar uses 'cookies'. These cookies are used to store information including visitors' preferences and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">7. Google DoubleClick DART Cookie & Google AdSense</h2>
+      <p>
+        Google is one of a third-party vendor on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to www.apnacollegebihar.online and other sites on the internet.
+      </p>
+      <p>
+        Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visit to our sites and/or other sites on the Internet.
+      </p>
+      <p>
+        Visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at the following URL: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">https://policies.google.com/technologies/ads</a> or adjust personalized ad preferences via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">Google Ads Settings</a>.
+      </p>
+      <p>
+        You can also opt out of interest-based advertising by visiting the Network Advertising Initiative opt-out page at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">https://www.aboutads.info/choices/</a>.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">8. CCPA Privacy Rights (Do Not Sell My Personal Information)</h2>
+      <p>
+        Under the California Consumer Privacy Act (CCPA), among other rights, California consumers have the right to:
+      </p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Request that a business that collects a consumer's personal data disclose the categories and specific pieces of personal data that a business has collected about consumers.</li>
+        <li>Request that a business delete any personal data about the consumer that a business has collected.</li>
+        <li>Request that a business that sells a consumer's personal data, not sell the consumer's personal data.</li>
+      </ul>
+      <p>
+        <strong>Apna College Bihar does NOT sell any personal information of any student or user.</strong> If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us at <a href="mailto:prince86944@gmail.com" class="text-blue-600 underline font-bold">prince86944@gmail.com</a>.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">9. GDPR Data Protection Rights</h2>
+      <p>
+        We would like to make sure you are fully aware of all of your data protection rights. Every user is entitled to the following:
+      </p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>The right to access:</strong> You have the right to request copies of your personal data.</li>
+        <li><strong>The right to rectification:</strong> You have the right to request that we correct any information you believe is inaccurate or complete information you believe is incomplete.</li>
+        <li><strong>The right to erasure:</strong> You have the right to request that we erase your personal data, under certain conditions.</li>
+        <li><strong>The right to restrict processing:</strong> You have the right to request that we restrict the processing of your personal data, under certain conditions.</li>
+        <li><strong>The right to object to processing:</strong> You have the right to object to our processing of your personal data, under certain conditions.</li>
+        <li><strong>The right to data portability:</strong> You have the right to request that we transfer the data that we have collected to another organization, or directly to you, under certain conditions.</li>
+      </ul>
+      <p>
+        If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us at <a href="mailto:prince86944@gmail.com" class="text-blue-600 underline font-bold">prince86944@gmail.com</a>.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">10. Children's Online Privacy Protection (COPPA)</h2>
+      <p>
+        Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.
+      </p>
+      <p>
+        Apna College Bihar does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">11. Third-Party Privacy Policies & Cookie Management</h2>
+      <p>
+        Apna College Bihar's Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.
+      </p>
+      <p>
+        You can choose to disable cookies through your individual browser options. To know more detailed information about cookie management with specific web browsers, it can be found at the browsers' respective websites.
+      </p>
+
+      <h2 class="text-xl font-black text-slate-900 uppercase">12. Contact Information</h2>
+      <p>
+        If you have any questions or suggestions regarding our Privacy Policy, do not hesitate to contact us:
+      </p>
+      <ul class="list-disc pl-5 space-y-1 font-semibold">
+        <li>Email: <a href="mailto:prince86944@gmail.com" class="text-blue-600 underline">prince86944@gmail.com</a></li>
+        <li>Platform: Apna College Bihar (https://www.apnacollegebihar.online)</li>
+        <li>Patna, Bihar 800001, India</li>
+      </ul>
+    </div>
+  </main>
+
+  
+<footer class="bg-slate-900 text-white pt-16 pb-12 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800 text-xs">
+      <div class="space-y-3 md:col-span-1">
+        <div class="flex items-center gap-2">
+          <img src="/logo-acb.png" alt="ACB Logo" class="w-7 h-7 rounded" />
+          <span class="font-black text-sm uppercase tracking-wider">Apna College <span class="text-blue-400">Bihar</span></span>
+        </div>
+        <p class="text-slate-400 leading-relaxed">
+          The premier digital study engine and guidance platform for Bihar Engineering University (BEU) scholars across 38 government colleges.
+        </p>
+        <p class="text-slate-500 font-bold">Patna, Bihar 800001, India</p>
+        <p class="text-slate-500">Contact: <a href="mailto:prince86944@gmail.com" class="text-blue-400 hover:underline">prince86944@gmail.com</a></p>
+      </div>
+      <div>
+        <h4 class="font-black uppercase tracking-widest text-slate-300 mb-3">Academic Tools</h4>
+        <ul class="space-y-2 text-slate-400 font-medium">
+          <li><a href="/notes" class="hover:text-white transition-colors">BEU Semester Notes</a></li>
+          <li><a href="/pyq" class="hover:text-white transition-colors">Previous Year Questions</a></li>
+          <li><a href="/syllabus" class="hover:text-white transition-colors">Official B.Tech Syllabus</a></li>
+          <li><a href="/cgpa" class="hover:text-white transition-colors">BEU CGPA Calculator</a></li>
+          <li><a href="/ugeac-predictor" class="hover:text-white transition-colors">UGEAC College Predictor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black uppercase tracking-widest text-slate-300 mb-3">Quick Navigation</h4>
+        <ul class="space-y-2 text-slate-400 font-medium">
+          <li><a href="/blog" class="hover:text-white transition-colors">Engineering Blog & Guides</a></li>
+          <li><a href="/colleges" class="hover:text-white transition-colors">Bihar GEC Directory</a></li>
+          <li><a href="/hackathons" class="hover:text-white transition-colors">Hackathon Hub</a></li>
+          <li><a href="/lecture-finder" class="hover:text-white transition-colors">YouTube Lecture Finder</a></li>
+          <li><a href="/directory" class="hover:text-white transition-colors">Sitemap Directory</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black uppercase tracking-widest text-slate-300 mb-3">Institutional & Legal</h4>
+        <ul class="space-y-2 text-slate-400 font-medium">
+          <li><a href="/author" class="hover:text-white transition-colors">Author & Founder</a></li>
+          <li><a href="/about" class="hover:text-white transition-colors">About Our Platform</a></li>
+          <li><a href="/contact" class="hover:text-white transition-colors">Contact Support Center</a></li>
+          <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+          <li><a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a></li>
+          <li><a href="/dmca" class="hover:text-white transition-colors">DMCA Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 Apna College Bihar. All rights reserved. Built with dedication for Bihar Engineering Scholars.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://whatsapp.com/channel/0029VbC6FsH3wtb5UEDvrW0a" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">WhatsApp Channel</a>
+        <a href="https://youtube.com/@apnacollegebihar" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+</div><noscript>
+      <div
+         style="padding: 20px; font-family: sans-serif; text-align: center; max-width: 800px; margin: 0 auto; color: #333;">
+         <h1>Apna College Bihar - The Ultimate Engineering Study Hub</h1>
+         <p>Please enable JavaScript to access the official BEU study resources, PYQs, and tools.</p>
+         <p>Welcome to <strong>Apna College Bihar</strong>, the premier digital learning platform dedicated specifically
+            to students of <strong>Bihar Engineering University (BEU)</strong>. Whether you are pursuing Computer
+            Science (CSE), Civil Engineering, Mechanical Engineering, or Electrical Engineering, finding structured,
+            high-quality study materials can be challenging. Our mission is to bridge this gap by providing
+            comprehensive, easy-to-understand resources that align perfectly with the official BEU B.Tech syllabus.</p>
+         <h2>Comprehensive BEU Notes and Study Materials</h2>
+         <p>One of the biggest hurdles engineering students face is the lack of concise and accurate study notes. At
+            Apna College Bihar, we offer meticulously crafted <strong>BEU Notes</strong> that cover every unit of your
+            semester. These notes are designed by top-performing students and subject matter experts to ensure that you
+            grasp complex engineering concepts quickly.</p>
+         <h2>Mastering Exams with BEU Previous Year Questions (PYQs)</h2>
+         <p>It is a well-known fact that analyzing <strong>BEU Previous Year Question Papers (PYQs)</strong> is the most
+            effective strategy for exam preparation. The university exam patterns often repeat crucial concepts and
+            question formats. Our platform provides a vast, organized repository of BEU PYQs for all branches and
+            semesters.</p>
+         <h2>Advanced Tools: CGPA Calculator, Syllabus, and Timetable</h2>
+         <p>Beyond study materials, Apna College Bihar equips you with powerful digital tools to manage your academic
+            life. Our <strong>BEU CGPA Calculator</strong> allows you to accurately track your academic performance. We
+            also provide an easily navigable version of the <strong>BEU B.Tech Syllabus</strong> so you never miss a
+            topic.</p>
+         <a href="/directory">View Sitemap Directory</a>
+      </div>
+   </noscript>
+
+   <script>
+      (function () {
+         document.addEventListener('click', function (e) {
+            try {
+               const a = e.target.closest && e.target.closest('a');
+               if (!a) return;
+               const href = a.getAttribute && a.getAttribute('href');
+               if (!href) return;
+               if (href.startsWith('/') && !a.hasAttribute('download') && a.target !== '_blank' && !href.startsWith('//')) {
+                  if (href.startsWith('#')) return;
+                  e.preventDefault();
+                  if (window.location.pathname + window.location.search !== href) {
+                     history.pushState({}, '', href);
+                  }
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+               }
+            } catch (err) { }
+         }, false);
+      })();
+   </script>
+   
+</body>
+
+</html>

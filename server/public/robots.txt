@@ -1,0 +1,76 @@
+# ==========================================
+# robots.txt – Apna College Bihar
+# https://www.apnacollegebihar.online
+# ==========================================
+
+# Standard Search Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /p/
+Disallow: /dashboard/
+Disallow: /admin
+Disallow: /backend/
+Disallow: /uploads/
+Disallow: /api/
+Disallow: /search/
+Disallow: /*?*
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /p/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /search/
+Disallow: /*?*
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Generative AI & Citability Crawlers (GEO Optimization)
+User-agent: GPTBot
+Allow: /
+Disallow: /p/
+Disallow: /dashboard/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /p/
+Disallow: /dashboard/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /p/
+Disallow: /dashboard/
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Default Rules
+User-agent: *
+Allow: /
+Disallow: /p/
+Disallow: /dashboard/
+Disallow: /admin
+Disallow: /backend/
+Disallow: /uploads/
+Disallow: /api/
+Disallow: /search/
+Disallow: /*?*
+
+# Official Sitemap location
+Sitemap: https://www.apnacollegebihar.online/sitemap.xml

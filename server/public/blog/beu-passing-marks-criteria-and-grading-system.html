@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="color-scheme" content="light only" />
+   <base href="/" />
+   <!-- Preconnect + DNS Prefetch for all external services -->
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link rel="preconnect" href="https://www.googletagmanager.com" />
+   <link rel="preconnect" href="https://firestore.googleapis.com" />
+   <link rel="preconnect" href="https://firebase.googleapis.com" />
+   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+
+   <!-- Preload Google Fonts stylesheet for Ultra Modern Typography -->
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+   <!-- Preload Keyframe 0 of Brand Film to Eliminate Any Black Initial Screen -->
+   <link rel="preload" as="image" href="/brand-film/frame_000.webp" type="image/webp" fetchpriority="high" />
+
+   <!-- Apple / PWA Icons -->
+   <link rel="apple-touch-icon" sizes="180x180" href="/logo-acb.png" />
+   <link rel="apple-touch-icon" sizes="152x152" href="/logo-acb.png" />
+
+   <script>
+      // Clean up legacy service workers and stale caches to prevent chunk mismatch loops
+      if ('serviceWorker' in navigator) {
+         const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+         if (isNative) {
+            document.documentElement.classList.add('native-app');
+         } else {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+               for (var i = 0; i < registrations.length; i++) {
+                  registrations[i].unregister();
+               }
+            }).catch(function(err) {});
+         }
+      }
+      if ('caches' in window) {
+         caches.keys().then(function(keys) {
+            for (var i = 0; i < keys.length; i++) {
+               caches.delete(keys[i]);
+            }
+         }).catch(function(err) {});
+      }
+
+      // Failsafe: Ensure initial loading overlay is dismissed even on slow network or module error
+      setTimeout(function() {
+         var loader = document.getElementById('app-init-loader');
+         if (loader) {
+            loader.style.opacity = '0';
+            loader.style.pointerEvents = 'none';
+            setTimeout(function() {
+               try { loader.remove(); } catch(e) {}
+            }, 300);
+         }
+      }, 3500);
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+         e.preventDefault();
+         window.deferredPrompt = e;
+         window.dispatchEvent(new Event('pwa-ready'));
+      });
+   </script>
+
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+   <meta name="mobile-web-app-capable" content="yes" />
+   <meta name="apple-mobile-web-app-capable" content="yes" />
+   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+   <meta name="theme-color" content="#2563eb" />
+   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+   <meta name="google-site-verification" content="RYqt3qpPlTqKuw2uXw9hLSZNDCLA3iGIzzv_JLOQEVs" />
+   <meta name="google" content="notranslate" />
+   <meta name="author" content="Apna College Bihar" />
+   <meta name="language" content="Hindi, English" />
+   <meta name="geo.region" content="IN-BR" />
+   <meta name="geo.placename" content="Bihar, India" />
+
+   <title>BEU Passing Marks Criteria and Grading System Explained | Apna College Bihar</title>
+   <meta name="description" content="Comprehensive breakdown of Bihar Engineering University evaluation system: 35% external exam rule, 40% aggregate criteria, 10-point letter grades, SGPA/CGPA calculation formulas, carry-over rules, and scrutiny guidelines." />
+   <link rel="canonical" href="https://www.apnacollegebihar.online/blog/beu-passing-marks-criteria-and-grading-system" />
+
+   <!-- Open Graph / Facebook -->
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://www.apnacollegebihar.online/blog/beu-passing-marks-criteria-and-grading-system" />
+   <meta property="og:title" content="BEU Passing Marks Criteria and Grading System Explained | Apna College Bihar" />
+   <meta property="og:description" content="Comprehensive breakdown of Bihar Engineering University evaluation system: 35% external exam rule, 40% aggregate criteria, 10-point letter grades, SGPA/CGPA calculation formulas, carry-over rules, and scrutiny guidelines." />
+   <meta property="og:site_name" content="Apna College Bihar" />
+   <meta property="og:image" content="https://www.apnacollegebihar.online/logo-acb.png" />
+   <meta property="og:image:width" content="512" />
+   <meta property="og:image:height" content="512" />
+   <meta property="og:image:alt" content="Apna College Bihar Logo" />
+   <meta property="og:locale" content="en_IN" />
+
+   <!-- Twitter Card -->
+   <meta name="twitter:card" content="summary_large_image" />
+   <meta name="twitter:title" content="BEU Passing Marks Criteria and Grading System Explained | Apna College Bihar" />
+   <meta name="twitter:description" content="Comprehensive breakdown of Bihar Engineering University evaluation system: 35% external exam rule, 40% aggregate criteria, 10-point letter grades, SGPA/CGPA calculation formulas, carry-over rules, and scrutiny guidelines." />
+   <meta name="twitter:image" content="https://www.apnacollegebihar.online/logo-acb.png" />
+
+   <!-- Schema.org JSON-LD Structured Data: WebSite & EducationalOrganization -->
+   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.apnacollegebihar.online/blog/beu-passing-marks-criteria-and-grading-system"
+  },
+  "headline": "BEU Passing Marks Criteria and Grading System Explained",
+  "description": "Comprehensive breakdown of Bihar Engineering University evaluation system: 35% external exam rule, 40% aggregate criteria, 10-point letter grades, SGPA/CGPA calculation formulas, carry-over rules, and scrutiny guidelines.",
+  "image": "https://www.apnacollegebihar.online/logo-acb.png",
+  "author": {
+    "@type": "Person",
+    "name": "Er. Prince Kumar (BEU Mentor & ACB Team)",
+    "jobTitle": "Lead Engineering Mentor",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Apna College Bihar"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Apna College Bihar",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.apnacollegebihar.online/logo-acb.png"
+    }
+  },
+  "datePublished": "2026-06-28",
+  "dateModified": "2026-06-28"
+}
+   </script>
+
+   <!-- Google AdSense Official Verification & Publisher Script -->
+   <meta name="google-adsense-account" content="ca-pub-4005389118070865" />
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4005389118070865"
+      crossorigin="anonymous"></script>
+
+
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXF7KW1XQS"></script>
+   <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-BXF7KW1XQS');
+   </script>
+
+   <link rel="manifest" href="/manifest.json" />
+   <link rel="icon" type="image/png" href="/logo-acb.png?v=99" />
+   <link rel="shortcut icon" href="/logo-acb.png?v=99" />
+
+   <!-- Tailwind CSS is now built locally -->
+
+   <style>
+      html,
+      body,
+      #root {
+         font-family: 'Inter', sans-serif;
+         scroll-behavior: smooth;
+         margin: 0 !important;
+         padding: 0 !important;
+         height: 100% !important;
+         min-height: 100% !important;
+         width: 100% !important;
+         max-width: 100vw !important;
+         overflow-x: hidden !important;
+         overflow-y: auto !important;
+      }
+
+      html.native-app,
+      html.native-app body,
+      html.native-app #root {
+         -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+         -webkit-touch-callout: none;
+      }
+
+      input,
+      textarea {
+         -webkit-user-select: auto;
+         -moz-user-select: auto;
+              user-select: auto;
+      }
+
+      .adsbygoogle[data-ad-status="unfilled"] {
+         display: none !important;
+         height: 0 !important;
+         width: 0 !important;
+      }
+   </style>
+  <script type="module" crossorigin src="/assets/index.8cffed3e.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor.ab918dfc.js">
+  <link rel="modulepreload" crossorigin href="/assets/capacitor.5c152815.js">
+  <link rel="modulepreload" crossorigin href="/assets/firebase.87212c48.js">
+  <link rel="stylesheet" href="/assets/index.3c488ef2.css">
+</head>
+
+<body class="bg-slate-50 font-sans antialiased text-slate-900">
+   <!-- Initial App Loading Overlay: Prevents visual flash while Vite JS bundle loads -->
+   <div id="app-init-loader" aria-hidden="true" style="position:fixed;inset:0;z-index:999999;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.28s ease,visibility 0.28s ease;">
+      <div style="display:flex;flex-direction:column;align-items:center;max-width:320px;padding:24px;text-align:center;">
+         <div style="position:relative;width:68px;height:68px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;border-radius:20px;background:rgba(37,99,235,0.18);filter:blur(8px);animation:acbPulse 2s infinite ease-in-out;"></div>
+            <img src="/logo-acb.png" alt="Apna College Bihar" style="position:relative;width:64px;height:64px;border-radius:18px;object-fit:cover;box-shadow:0 8px 24px -4px rgba(37,99,235,0.25);border:1px solid rgba(226,232,240,0.9);background:#ffffff;" />
+         </div>
+         <div style="font-family:'Outfit','Inter',system-ui,sans-serif;font-size:20px;font-weight:900;letter-spacing:-0.5px;text-transform:uppercase;color:#0f172a;margin:0 0 6px 0;line-height:1.2;">
+            Apna College <span style="color:#2563eb;">Bihar</span>
+         </div>
+         <p style="font-family:'Inter',system-ui,sans-serif;font-size:12px;font-weight:600;color:#64748b;margin:0 0 22px 0;letter-spacing:0.2px;">
+            Official Engineering Hub for BEU
+         </p>
+         <div style="width:120px;height:4px;background:#e2e8f0;border-radius:9999px;overflow:hidden;position:relative;">
+            <div style="position:absolute;top:0;left:0;bottom:0;width:40%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:9999px;animation:acbBarProgress 1.2s infinite ease-in-out;"></div>
+         </div>
+      </div>
+   </div>
+
+   <div id="root">
+
+  <div class="min-h-screen bg-white font-['Inter'] flex flex-col justify-between">
+    
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="/logo-acb.png" alt="Apna College Bihar" class="w-8 h-8 rounded-lg" />
+      <span class="font-black text-base md:text-lg text-slate-900 uppercase tracking-tight">Apna College <span class="text-blue-600">Bihar</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-600">
+      <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+      <a href="/notes" class="hover:text-blue-600 transition-colors">BEU Notes</a>
+      <a href="/pyq" class="hover:text-blue-600 transition-colors">PYQ Papers</a>
+      <a href="/syllabus" class="hover:text-blue-600 transition-colors">Syllabus</a>
+      <a href="/ugeac-predictor" class="hover:text-blue-600 transition-colors">UGEAC Predictor</a>
+      <a href="/blog" class="text-blue-600 font-black">Blog</a>
+      <a href="/author" class="hover:text-blue-600 transition-colors">Author</a>
+      <a href="/about" class="hover:text-blue-600 transition-colors">About Us</a>
+      <a href="/contact" class="hover:text-blue-600 transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/apna-college-bihar.apk" download class="px-3.5 py-2 bg-blue-600 text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-blue-700 transition-colors shadow-sm">Get App</a>
+    </div>
+  </div>
+</header>
+
+
+    <main class="flex-grow">
+      <!-- Breadcrumb Bar -->
+      <div class="bg-slate-50 border-b border-slate-200 py-3">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-xs text-slate-500 flex items-center gap-2">
+          <a href="/" class="hover:text-blue-600">Home</a>
+          <span>/</span>
+          <a href="/blog" class="hover:text-blue-600">Blog</a>
+          <span>/</span>
+          <span class="text-slate-800 font-semibold truncate max-w-md">BEU Passing Marks Criteria and Grading System Explained</span>
+        </div>
+      </div>
+
+      <!-- Article Header -->
+      <article class="pt-8 pb-12 px-4 sm:px-6 max-w-4xl mx-auto">
+        <header class="mb-8 border-b border-slate-200 pb-8">
+          <span class="px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-black uppercase tracking-widest rounded-full inline-block mb-4">BEU Academic Guide</span>
+          <h1 class="text-2xl sm:text-4xl md:text-5xl font-[1000] text-slate-900 tracking-tight leading-tight mb-4">BEU Passing Marks Criteria and Grading System Explained</h1>
+          
+          <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-500">
+            <span>📅 Published: <time datetime="2026-06-28">28 June 2026</time></span>
+            <span>✍️ Written by: <span class="text-slate-800">Er. Prince Kumar (BEU Mentor & ACB Team)</span></span>
+            <span>⏱️ 5 min read</span>
+          </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="prose prose-slate max-w-none text-slate-800 leading-relaxed">
+          <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">Demystifying the BEU Evaluation & Grading System</h2>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">For engineering students enrolled under the <strong>Bihar Engineering University (BEU)</strong>, understanding the official examination passing rules, grading scales, and credit architectures is essential. Misconceptions about passing marks can lead to avoidable backlogs, academic probation, or unexpected delays in degree completion.</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">Whether you are a 1st-year fresher trying to navigate your first end-semester exams or a senior calculating your cumulative CGPA for campus placements, this guide provides the definitive breakdown of BEU evaluation standards.</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">The Dual Passing Threshold: The Golden Rule</h2>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">In BEU, every theory course is evaluated through two distinct components:</p>
+<ol class="list-decimal pl-6 space-y-2 text-slate-700 my-4">
+<li><strong>Continuous Internal Assessment (Sessional):</strong> 30 Marks (Conducted by your college department through mid-semester exams, class tests, attendance, and assignments).</li>
+<li><strong>End-Semester External Examination:</strong> 70 Marks (Conducted centrally by BEU across official university examination centers).</li>
+</ol>
+<ul class="list-disc pl-6 space-y-2 text-slate-700 my-4">
+<li><strong>Total per Subject:</strong> 100 Marks.</li>
+</ul>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">To successfully pass any theory subject, you must satisfy <strong>both</strong> of the following conditions independently:</p>
+<div class="overflow-x-auto my-6 border border-slate-200 rounded-2xl shadow-sm"><table class="min-w-full divide-y divide-slate-200 text-xs md:text-sm text-left">
+<thead class="bg-slate-100 text-slate-900 font-bold uppercase tracking-wider text-[11px]"><tr>
+<th class="px-4 py-3">Component</th>
+<th class="px-4 py-3">Maximum Marks</th>
+<th class="px-4 py-3">Minimum Passing Percentage</th>
+<th class="px-4 py-3">Minimum Marks Required</th>
+</tr></thead><tbody class="divide-y divide-slate-200 bg-white">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>External End-Semester Exam</strong></td>
+<td class="px-4 py-3 text-slate-700">70 Marks</td>
+<td class="px-4 py-3 text-slate-700"><strong>35%</strong></td>
+<td class="px-4 py-3 text-slate-700"><strong>24.5 Marks</strong> (Strictly evaluated as 25)</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>Combined Aggregate (Internal + External)</strong></td>
+<td class="px-4 py-3 text-slate-700">100 Marks</td>
+<td class="px-4 py-3 text-slate-700"><strong>40%</strong></td>
+<td class="px-4 py-3 text-slate-700"><strong>40 Marks</strong></td>
+</tr>
+</tbody></table></div>
+<h3 class="text-lg md:text-xl font-black text-slate-900 mt-8 mb-3">Understanding the Real-World Implications:</h3>
+<ul class="list-disc pl-6 space-y-2 text-slate-700 my-4">
+<li><strong>Scenario A (Pass):</strong> Student scores <strong>26/70</strong> in Externals and <strong>18/30</strong> in Internals. Total = 44/100. The student passed the 35% external mark and the 40% overall mark. <strong>Result: PASS.</strong></li>
+<li><strong>Scenario B (Fail due to External Rule):</strong> Student scores <strong>20/70</strong> in Externals and <strong>28/30</strong> in Internals. Total = 48/100. Even though the overall score is 48% (well above 40%), the student failed the 35% external threshold (scored below 25). <strong>Result: FAIL / BACKLOG (F Grade).</strong></li>
+<li><strong>Scenario C (Fail due to Aggregate Rule):</strong> Student scores <strong>25/70</strong> in Externals and <strong>12/30</strong> in Internals. Total = 37/100. The student cleared the external threshold but failed the 40% aggregate requirement. <strong>Result: FAIL / BACKLOG (F Grade).</strong></li>
+</ul>
+<blockquote class="border-l-4 border-blue-500 pl-4 py-2 my-4 bg-blue-50/50 rounded-r text-slate-700 italic"><strong>Laboratory / Practical Passing Rule:</strong> For practical laboratory examinations and viva-voce courses (usually 50 or 100 marks), students must secure a minimum of <strong>50% marks</strong> to pass.</blockquote>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">The Official 10-Point Letter Grading System</h2>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">BEU follows the standard UGC-recommended 10-point letter grading framework. Your performance in each subject is converted into a Letter Grade and an equivalent Grade Point:</p>
+<div class="overflow-x-auto my-6 border border-slate-200 rounded-2xl shadow-sm"><table class="min-w-full divide-y divide-slate-200 text-xs md:text-sm text-left">
+<thead class="bg-slate-100 text-slate-900 font-bold uppercase tracking-wider text-[11px]"><tr>
+<th class="px-4 py-3">Letter Grade</th>
+<th class="px-4 py-3">Performance Category</th>
+<th class="px-4 py-3">Grade Point (GP)</th>
+<th class="px-4 py-3">Percentage Marks Range</th>
+</tr></thead><tbody class="divide-y divide-slate-200 bg-white">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>O</strong></td>
+<td class="px-4 py-3 text-slate-700">Outstanding</td>
+<td class="px-4 py-3 text-slate-700">10</td>
+<td class="px-4 py-3 text-slate-700">90% and above</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>E</strong></td>
+<td class="px-4 py-3 text-slate-700">Excellent</td>
+<td class="px-4 py-3 text-slate-700">9</td>
+<td class="px-4 py-3 text-slate-700">80% to 89%</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>A</strong></td>
+<td class="px-4 py-3 text-slate-700">Very Good</td>
+<td class="px-4 py-3 text-slate-700">8</td>
+<td class="px-4 py-3 text-slate-700">70% to 79%</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>B</strong></td>
+<td class="px-4 py-3 text-slate-700">Good</td>
+<td class="px-4 py-3 text-slate-700">7</td>
+<td class="px-4 py-3 text-slate-700">60% to 69%</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>C</strong></td>
+<td class="px-4 py-3 text-slate-700">Fair</td>
+<td class="px-4 py-3 text-slate-700">6</td>
+<td class="px-4 py-3 text-slate-700">50% to 59%</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>D</strong></td>
+<td class="px-4 py-3 text-slate-700">Pass (Average)</td>
+<td class="px-4 py-3 text-slate-700">5</td>
+<td class="px-4 py-3 text-slate-700">40% to 49%</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>F</strong></td>
+<td class="px-4 py-3 text-slate-700">Fail (Backlog)</td>
+<td class="px-4 py-3 text-slate-700">0</td>
+<td class="px-4 py-3 text-slate-700">Below 40% (or <35% in External)</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-4 py-3 text-slate-700"><strong>I</strong></td>
+<td class="px-4 py-3 text-slate-700">Incomplete</td>
+<td class="px-4 py-3 text-slate-700">0</td>
+<td class="px-4 py-3 text-slate-700">Course requirements not completed</td>
+</tr>
+</tbody></table></div>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">How SGPA and CGPA are Calculated</h2>
+<h3 class="text-lg md:text-xl font-black text-slate-900 mt-8 mb-3">1. Semester Grade Point Average (SGPA)</h3>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">Your SGPA measures academic performance in a single semester. It is the weighted average of the grade points earned across all registered subjects:</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">$\text{SGPA} = \frac{\sum (C_i \times G_i)}{\sum C_i}$</p>
+<ul class="list-disc pl-6 space-y-2 text-slate-700 my-4">
+<li>Where $C_i$ = Number of credits assigned to subject $i$.</li>
+<li>Where $G_i$ = Grade points secured in subject $i$.</li>
+</ul>
+<h4 class="text-base font-bold text-slate-900 mt-6 mb-2">Example Calculation:</h4>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">Suppose you take 5 subjects in a semester with the following results:</p>
+<ul class="list-disc pl-6 space-y-2 text-slate-700 my-4">
+<li>Mathematics (4 Credits): Grade 'A' (8 GP) &rarr; $4 \times 8 = 32$</li>
+<li>Physics (4 Credits): Grade 'E' (9 GP) &rarr; $4 \times 9 = 36$</li>
+<li>Basic Electrical (3 Credits): Grade 'B' (7 GP) &rarr; $3 \times 7 = 21$</li>
+<li>Physics Lab (1.5 Credits): Grade 'O' (10 GP) &rarr; $1.5 \times 10 = 15$</li>
+<li>Electrical Lab (1.5 Credits): Grade 'A' (8 GP) &rarr; $1.5 \times 8 = 12$</li>
+<li><strong>Total Credit Points:</strong> $32 + 36 + 21 + 15 + 12 = 116$</li>
+<li><strong>Total Credits:</strong> $4 + 4 + 3 + 1.5 + 1.5 = 14$</li>
+<li><strong>SGPA:</strong> $116 / 14 = 8.28$</li>
+</ul>
+<h3 class="text-lg md:text-xl font-black text-slate-900 mt-8 mb-3">2. Cumulative Grade Point Average (CGPA)</h3>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">Your CGPA measures cumulative academic performance from Semester 1 up to the current semester:</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">$\text{CGPA} = \frac{\sum (\text{Total Credit Points earned in each semester})}{\sum (\text{Total Credits across all semesters})}$</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">BEU Official Formula for Converting CGPA to Percentage</h2>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">When filling out forms for competitive exams (UPSC, BPSC, GATE) or private sector jobs that require percentage representation, BEU applies the following standardized formula:</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">$\text{Equivalent Percentage of Marks} = \text{CGPA} \times 10$</p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4"><em>(Note: Certain older university transcripts referenced $(\text{CGPA} - 0.75) \times 10$. Always verify the conversion note printed on the reverse side of your official BEU grade card).</em></p>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">Carry-Over (Backlog) and Promotion Regulations</h2>
+<ul class="list-disc pl-6 space-y-2 text-slate-700 my-4">
+<li><strong>Odd/Even Semester System:</strong> If you receive an 'F' grade in an odd semester course (Sem 1, 3, 5, 7), you may re-appear for the external examination during the subsequent odd semester carry-over examination. Even semester backlogs are similarly cleared during even semester cycles.</li>
+<li><strong>Year-Back (Academic Promotion) Criteria:</strong> To be promoted from the 1st year to the 2nd year, or from the 2nd year to the 3rd year, students must earn a minimum threshold of total accumulated credits (typically at least 50% of the total credits assigned for that academic year). Accumulating too many active backlogs will trigger a year-back.</li>
+</ul>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">Scrutiny & Re-Evaluation Procedures</h2>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">If you believe your answer sheet was evaluated incorrectly:</p>
+<ol class="list-decimal pl-6 space-y-2 text-slate-700 my-4">
+<li>Apply for <strong>Scrutiny / Re-checking</strong> through the university examination portal within 15 days of official result publication.</li>
+<li>Pay the prescribed scrutiny fee per subject online.</li>
+<li>Scrutiny involves re-totalling of marks, checking for unassessed answers, and verification against evaluation keys.</li>
+</ol>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">---</p>
+<h2 class="text-xl md:text-2xl font-black text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">Frequently Asked Questions (FAQs)</h2>
+<h3 class="text-lg md:text-xl font-black text-slate-900 mt-8 mb-3">Q1: If I score 24 marks in externals and 28 in internals, can a teacher give me 1 grace mark?</h3>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">Grace marks are governed strictly by university examination board statutes during moderation. Evaluators cannot arbitrarily add grace marks on individual sheets. If university moderation rules apply, minor shortfalls may be adjusted; otherwise, 24.5 marks is the non-negotiable floor.</p>
+<h3 class="text-lg md:text-xl font-black text-slate-900 mt-8 mb-3">Q2: Do backlog marks appear on the final degree certificate?</h3>
+<p class="text-slate-700 leading-relaxed text-sm md:text-base my-4">Your final 4-year degree certificate lists your overall division and cumulative CGPA. Detailed semester-wise grade sheets reflect the semester in which each course was successfully cleared.</p>
+        </div>
+
+        <!-- Author Bio Box (E-E-A-T) -->
+        <div class="mt-12 p-6 md:p-8 bg-slate-50 border border-slate-200 rounded-3xl flex flex-col sm:flex-row gap-5 items-start">
+          <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-xl shrink-0 shadow-md">
+            PK
+          </div>
+          <div class="space-y-2 text-xs">
+            <h3 class="text-base font-black text-slate-900">Er. Prince Kumar (BEU Mentor & ACB Team)</h3>
+            <p class="text-slate-600 leading-relaxed font-medium">
+              Er. Prince Kumar is an engineering educator and Bihar Engineering University (BEU) alumnus. He leads the technical and academic content initiatives at Apna College Bihar, helping tens of thousands of engineering scholars across Bihar excel in semester exams, UGEAC counselling, and national coding hackathons.
+            </p>
+            <div class="flex items-center gap-4 pt-1 font-bold text-blue-600">
+              <a href="/about" class="hover:underline">Meet the Editorial Board &rarr;</a>
+              <a href="/contact" class="hover:underline">Report Correction / Feedback &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Articles Section -->
+        <div class="mt-12 pt-8 border-t border-slate-200">
+          <h3 class="text-lg font-black text-slate-900 uppercase tracking-tight mb-4">Recommended Articles & Guides</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+    <a href="/blog/top-10-government-engineering-colleges-in-bihar-ugeac" class="p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-blue-500 transition-all group block">
+      <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest block mb-1">Article</span>
+      <h4 class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors line-clamp-2 mb-2">Top 10 Government Engineering Colleges in Bihar under UGEAC</h4>
+      <p class="text-xs text-slate-500 line-clamp-2">Comprehensive ranking, JEE Main cutoffs, branch-wise placement statistics, and campus infrastructure guide for the top 10 government engineering colleges in Bihar under BCECEB UGEAC counselling.</p>
+    </a>
+  
+    <a href="/blog/how-to-prepare-for-beu-semester-exams" class="p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-blue-500 transition-all group block">
+      <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest block mb-1">Article</span>
+      <h4 class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors line-clamp-2 mb-2">How to Prepare for BEU (Bihar Engineering University) Semester Exams</h4>
+      <p class="text-xs text-slate-500 line-clamp-2">The definitive 60-day roadmap, official answer presentation techniques, question pattern breakdown, and internal assessment strategy to score a 9+ CGPA in BEU examinations.</p>
+    </a>
+  
+    <a href="/blog/complete-guide-to-ugeac-counselling-process" class="p-5 bg-slate-50 border border-slate-200 rounded-2xl hover:border-blue-500 transition-all group block">
+      <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest block mb-1">Article</span>
+      <h4 class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors line-clamp-2 mb-2">Complete Guide to UGEAC Counselling Process</h4>
+      <p class="text-xs text-slate-500 line-clamp-2">Step-by-step walkthrough of Bihar BCECEB UGEAC engineering counselling: online registration, rank cards, choice filling strategies, document verification checklist, and mop-up rules.</p>
+    </a>
+  
+          </div>
+        </div>
+      </article>
+    </main>
+
+    
+<footer class="bg-slate-900 text-white pt-16 pb-12 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800 text-xs">
+      <div class="space-y-3 md:col-span-1">
+        <div class="flex items-center gap-2">
+          <img src="/logo-acb.png" alt="ACB Logo" class="w-7 h-7 rounded" />
+          <span class="font-black text-sm uppercase tracking-wider">Apna College <span class="text-blue-400">Bihar</span></span>
+        </div>
+        <p class="text-slate-400 leading-relaxed">
+          The premier digital study engine and guidance platform for Bihar Engineering University (BEU) scholars across 38 government colleges.
+        </p>
+        <p class="text-slate-500 font-bold">Patna, Bihar 800001, India</p>
+        <p class="text-slate-500">Contact: <a href="mailto:prince86944@gmail.com" class="text-blue-400 hover:underline">prince86944@gmail.com</a></p>
+      </div>
+      <div>
+        <h4 class="font-black uppercase tracking-widest text-slate-300 mb-3">Academic Tools</h4>
+        <ul class="space-y-2 text-slate-400 font-medium">
+          <li><a href="/notes" class="hover:text-white transition-colors">BEU Semester Notes</a></li>
+          <li><a href="/pyq" class="hover:text-white transition-colors">Previous Year Questions</a></li>
+          <li><a href="/syllabus" class="hover:text-white transition-colors">Official B.Tech Syllabus</a></li>
+          <li><a href="/cgpa" class="hover:text-white transition-colors">BEU CGPA Calculator</a></li>
+          <li><a href="/ugeac-predictor" class="hover:text-white transition-colors">UGEAC College Predictor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black uppercase tracking-widest text-slate-300 mb-3">Quick Navigation</h4>
+        <ul class="space-y-2 text-slate-400 font-medium">
+          <li><a href="/blog" class="hover:text-white transition-colors">Engineering Blog & Guides</a></li>
+          <li><a href="/colleges" class="hover:text-white transition-colors">Bihar GEC Directory</a></li>
+          <li><a href="/hackathons" class="hover:text-white transition-colors">Hackathon Hub</a></li>
+          <li><a href="/lecture-finder" class="hover:text-white transition-colors">YouTube Lecture Finder</a></li>
+          <li><a href="/directory" class="hover:text-white transition-colors">Sitemap Directory</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-black uppercase tracking-widest text-slate-300 mb-3">Institutional & Legal</h4>
+        <ul class="space-y-2 text-slate-400 font-medium">
+          <li><a href="/author" class="hover:text-white transition-colors">Author & Founder</a></li>
+          <li><a href="/about" class="hover:text-white transition-colors">About Our Platform</a></li>
+          <li><a href="/contact" class="hover:text-white transition-colors">Contact Support Center</a></li>
+          <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+          <li><a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a></li>
+          <li><a href="/dmca" class="hover:text-white transition-colors">DMCA Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 Apna College Bihar. All rights reserved. Built with dedication for Bihar Engineering Scholars.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://whatsapp.com/channel/0029VbC6FsH3wtb5UEDvrW0a" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">WhatsApp Channel</a>
+        <a href="https://youtube.com/@apnacollegebihar" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </div>
+  
+</div><noscript>
+      <div
+         style="padding: 20px; font-family: sans-serif; text-align: center; max-width: 800px; margin: 0 auto; color: #333;">
+         <h1>Apna College Bihar - The Ultimate Engineering Study Hub</h1>
+         <p>Please enable JavaScript to access the official BEU study resources, PYQs, and tools.</p>
+         <p>Welcome to <strong>Apna College Bihar</strong>, the premier digital learning platform dedicated specifically
+            to students of <strong>Bihar Engineering University (BEU)</strong>. Whether you are pursuing Computer
+            Science (CSE), Civil Engineering, Mechanical Engineering, or Electrical Engineering, finding structured,
+            high-quality study materials can be challenging. Our mission is to bridge this gap by providing
+            comprehensive, easy-to-understand resources that align perfectly with the official BEU B.Tech syllabus.</p>
+         <h2>Comprehensive BEU Notes and Study Materials</h2>
+         <p>One of the biggest hurdles engineering students face is the lack of concise and accurate study notes. At
+            Apna College Bihar, we offer meticulously crafted <strong>BEU Notes</strong> that cover every unit of your
+            semester. These notes are designed by top-performing students and subject matter experts to ensure that you
+            grasp complex engineering concepts quickly.</p>
+         <h2>Mastering Exams with BEU Previous Year Questions (PYQs)</h2>
+         <p>It is a well-known fact that analyzing <strong>BEU Previous Year Question Papers (PYQs)</strong> is the most
+            effective strategy for exam preparation. The university exam patterns often repeat crucial concepts and
+            question formats. Our platform provides a vast, organized repository of BEU PYQs for all branches and
+            semesters.</p>
+         <h2>Advanced Tools: CGPA Calculator, Syllabus, and Timetable</h2>
+         <p>Beyond study materials, Apna College Bihar equips you with powerful digital tools to manage your academic
+            life. Our <strong>BEU CGPA Calculator</strong> allows you to accurately track your academic performance. We
+            also provide an easily navigable version of the <strong>BEU B.Tech Syllabus</strong> so you never miss a
+            topic.</p>
+         <a href="/directory">View Sitemap Directory</a>
+      </div>
+   </noscript>
+
+   <script>
+      (function () {
+         document.addEventListener('click', function (e) {
+            try {
+               const a = e.target.closest && e.target.closest('a');
+               if (!a) return;
+               const href = a.getAttribute && a.getAttribute('href');
+               if (!href) return;
+               if (href.startsWith('/') && !a.hasAttribute('download') && a.target !== '_blank' && !href.startsWith('//')) {
+                  if (href.startsWith('#')) return;
+                  e.preventDefault();
+                  if (window.location.pathname + window.location.search !== href) {
+                     history.pushState({}, '', href);
+                  }
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+               }
+            } catch (err) { }
+         }, false);
+      })();
+   </script>
+   
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+# Dependencies
+node_modules/
+
+# Local Netlify and Firebase folders
+.netlify/
+.firebase/
+firebase-debug.log*
+
+# IDE/Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*firebase-service-account*.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+*credentials*.js
+*credentials*.json
+
+# Personal data dumps, contacts, and backup files
+*.csv
+*.vcf
+*.bak
+*.log
+!acb mentorship/*.csv
+!acb mentorship/*.vcf
+!acb mentorship/*.html
+!acb mentorship/*.py
+
+# Build output directories
+dist/
+build/
+dist-electron/
+electron-workspace/
+out/
+
+# Android build outputs inside client
+client/android/app/build/
+client/android/.gradle/
+client/android/local.properties
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Temporary/Backup files
+old.jsx
+old2.jsx
+diff.txt
+diff2.txt
+log.txt
+upload_res.json
+scratch/
+server/.wpp_session/
+.wpp_session/
+
+# Ignore all APKs, AABs, PDFs, and ZIPs by default to prevent repository bloat
+*.apk
+*.aab
+*.pdf
+*.zip
+*.exe
+*.mp4
+*.webm
+*.mkv
+*.part
+*.ytdl
+
+# EXCEPTIONS: Allow committing hosting assets in the server folder so they deploy to Render
+!server/public/*.apk
+!server/public/**/*.apk
+!server/public/*.aab
+!server/public/**/*.aab
+!server/public/**/*.pdf
+!server/public/Apna-College-Bihar-Setup.exe
+!server/public/Apna-College-Bihar-Linux-x64.tar.gz
+!server/public/Apna-College-Bihar-macOS.zip
+!server/public/Apna-College-Bihar-macOS-Intel.zip
+
+# EXCEPTIONS: Allow committing APK/AAB and Windows Setup files in the client public folder for Vercel/Netlify hosting
+!client/public/*.apk
+!client/public/**/*.apk
+!client/public/*.aab
+!client/public/**/*.aab
+!client/public/Apna-College-Bihar-Setup.exe
+!client/public/Apna-College-Bihar-Linux-x64.tar.gz
+!client/public/Apna-College-Bihar-macOS.zip
+!client/public/Apna-College-Bihar-macOS-Intel.zip
+client/public/Apna-College-Bihar-Windows.zip
+server/public/Apna-College-Bihar-Windows.zip
+desktop/cache/
+!desktop/build-mac.py
+
+# -----------------------------------------------------
+# Ignored for not being part of the website source code
+# -----------------------------------------------------
+# Document generation scripts & files
+*.py
+*.pyc
+*.pptx
+*.docx
+*.txt
+!client/public/robots.txt
+!client/public/ads.txt
+!client/public/llms.txt
+!server/public/robots.txt
+!server/public/ads.txt
+!server/public/llms.txt
+*.png
+*.bat
+syllabus ist sem/
+server/.cache/
+
+# Ignore scraped notice downloads
+server/downloads/
+downloads/
+
+
+.vercel
+.env*
