@@ -75,7 +75,7 @@ export default function Notes() {
 
   const filterValidNotes = (rawList) => {
     if (!Array.isArray(rawList)) return [];
-    return rawList.filter(d => String(d.semester) !== '1');
+    return rawList;
   };
 
   const [docs, setDocs] = useState(() => {
