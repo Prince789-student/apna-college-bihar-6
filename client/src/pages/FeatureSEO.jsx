@@ -120,7 +120,6 @@ export default function FeatureSEO() {
         title={seoTitle}
         description={`${config.description}${decoded ? ' Related: ' + decoded + '.' : ''}`}
         keywords={`${config.keywords}${decoded ? ', ' + decoded : ''}`}
-        noindex={!!keyword}
       />
       {/* SEO Breadcrumb */}
       <div className={`bg-gradient-to-r ${config.color} text-white px-4 py-3`}>

@@ -16,24 +16,7 @@ export default function SEO({
   
   let canonicalUrl = canonical;
   if (!canonicalUrl) {
-    let cleanPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/$/, '');
-    
-    // Canonicalize /college/:slug/:section -> /college/:slug
-    if (/^\/college\/[^\/]+\/[^\/]+$/.test(cleanPath)) {
-      cleanPath = cleanPath.replace(/^(\/college\/[^\/]+)\/.*$/, '$1');
-    }
-    // Canonicalize /branch/:branchId/:section -> /branch/:branchId
-    if (/^\/branch\/[^\/]+\/[^\/]+$/.test(cleanPath)) {
-      cleanPath = cleanPath.replace(/^(\/branch\/[^\/]+)\/.*$/, '$1');
-    }
-    // Canonicalize /beu/:tool/:keyword -> /beu/:tool
-    if (/^\/beu\/[^\/]+\/[^\/]+$/.test(cleanPath)) {
-      cleanPath = cleanPath.replace(/^(\/beu\/[^\/]+)\/.*$/, '$1');
-    }
-    // Canonicalize /feature/:feature/:keyword -> /feature/:feature
-    if (/^\/feature\/[^\/]+\/[^\/]+$/.test(cleanPath)) {
-      cleanPath = cleanPath.replace(/^(\/feature\/[^\/]+)\/.*$/, '$1');
-    }
+    const cleanPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/$/, '');
     canonicalUrl = `https://www.apnacollegebihar.online${cleanPath}`;
   }
 

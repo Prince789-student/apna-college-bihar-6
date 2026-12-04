@@ -83,7 +83,6 @@ export default function BeuToolSEO() {
         title={seoTitle}
         description={seoDesc}
         keywords={seoKeywords}
-        noindex={!!keyword}
       />
       {/* SEO Breadcrumb header – lightweight, helps Google understand context */}
       <div className={`bg-gradient-to-r ${config.color} text-white px-4 py-3`}>
