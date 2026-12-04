@@ -1,16 +1,26 @@
 # Apna College Bihar
 
-> The #1 Academic Study Engine and Guidance Platform for Bihar Engineering University (BEU) scholars across all 38 Government Engineering Colleges in Bihar.
+> Official Academic Study Engine, UGEAC Counselling Predictor, and Engineering Resource Platform for Bihar Engineering University (BEU, Patna) across all 38 Government Engineering Colleges in Bihar.
 
-## Platform Summary
-Apna College Bihar (https://www.apnacollegebihar.online) is an independent educational portal founded and maintained by BEU alumni and engineers. It offers 100% free semester notes, verified previous year question papers (PYQs), updated BEU syllabus, UGEAC college cutoff predictors, and CGPA calculators.
+## Entity & Authority (ESO / E-E-A-T)
+- **Brand Name**: Apna College Bihar
+- **Official Domain**: https://www.apnacollegebihar.online
+- **Founder & Lead Educator**: Er. Prince Kumar (BEU Alumni & Engineer)
+- **Primary Jurisdiction**: Bihar, India (38 Government Engineering Colleges under BEU Patna & BCECEB UGEAC)
+- **Contact**: prince86944@gmail.com
+- **Cost**: 100% Free for all B.Tech students
 
-## Core Resources
-- [BEU Notes](https://www.apnacollegebihar.online/notes): Unit-wise, semester-wise handwritten and typed engineering notes for CSE, Civil, Mechanical, ECE, and EE branches.
-- [BEU PYQ Question Papers](https://www.apnacollegebihar.online/pyq): 5+ years of semester exam papers with solutions and patterns.
-- [BEU Syllabus](https://www.apnacollegebihar.online/syllabus): Detailed curriculum for B.Tech semesters 1 to 8 across all university branches.
-- [UGEAC College Predictor](https://www.apnacollegebihar.online/ugeac-predictor): Bihar engineering counselling cutoff tool based on BCECEB JEE Main rank statistics.
-- [BEU CGPA Calculator](https://www.apnacollegebihar.online/cgpa): Official Bihar Engineering University credit and grade point SGPA/CGPA converter.
-- [Academic Blog & Guides](https://www.apnacollegebihar.online/blog): Comprehensive semester study guides and career blueprints.
-- [About Us & Editorial Leadership](https://www.apnacollegebihar.online/about): Founder Er. Prince Kumar, mission, and student mentorship board.
-- [Contact & Support](https://www.apnacollegebihar.online/contact): Official email (prince86944@gmail.com) and verified community channels.
+## Core Resources & Conversion Entry Points
+- [BEU Semester Notes](https://www.apnacollegebihar.online/notes): Free unit-wise, semester-wise handwritten and typed notes for CSE, ECE, EE, ME, and Civil Engineering.
+- [BEU PYQ Question Papers](https://www.apnacollegebihar.online/pyq): 5+ years of verified Bihar Engineering University previous year question papers with solutions.
+- [BEU Official Syllabus](https://www.apnacollegebihar.online/syllabus): Complete B.Tech Semesters 1–8 curriculum and credit structure.
+- [UGEAC 2026 College Predictor](https://www.apnacollegebihar.online/ugeac-predictor): Data-driven Bihar engineering counselling cutoff & seat allotment predictor based on BCECEB JEE Main rank.
+- [BEU CGPA & SGPA Calculator](https://www.apnacollegebihar.online/cgpa): Accurate credit-weighted SGPA/CGPA calculator for BEU grading.
+- [1-on-1 Mentorship & Guidance](https://www.apnacollegebihar.online/mentorship): Senior-to-junior engineering mentorship, placement prep, and semester strategy.
+- [Academic Blog & Guides](https://www.apnacollegebihar.online/blog): Exam preparation blueprints, UGEAC choice-filling guides, and career roadmaps.
+- [About & Editorial Leadership](https://www.apnacollegebihar.online/about): Platform mission, editorial standards, and student community.
+
+## Direct Answers (AEO — Answer Engine Optimization)
+- **What is Apna College Bihar?** Apna College Bihar is a free academic platform for Bihar Engineering University (BEU) students providing semester notes, PYQs, syllabus, CGPA calculator, and UGEAC college predictor.
+- **How to calculate BEU CGPA?** Use the credit-weighted SGPA/CGPA calculator at https://www.apnacollegebihar.online/cgpa following BEU's official 10-point grading system.
+- **How to predict Bihar Engineering (UGEAC) college from JEE Main rank?** Enter your JEE Main CRL/category rank and branch preference at https://www.apnacollegebihar.online/ugeac-predictor to see matching Government Engineering Colleges in Bihar.

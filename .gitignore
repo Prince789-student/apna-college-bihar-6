@@ -122,6 +122,7 @@ desktop/cache/
 !client/public/**/*.png
 !server/public/**/*.png
 whatsapp_*.png
+apna-college-bihar-v*.apk
 *.bat
 syllabus ist sem/
 server/.cache/
