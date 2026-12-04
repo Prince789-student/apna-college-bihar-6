@@ -2,33 +2,6 @@
   "buildCommand": "node generate-sitemap.js && vite build && node generate-static-pages.js",
   "headers": [
     {
-      "source": "/(.*cutoff.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/colleges-at-(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/compare/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
       "source": "/search/(.*)",
       "headers": [
         {
