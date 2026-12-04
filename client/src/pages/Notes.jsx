@@ -75,16 +75,7 @@ export default function Notes() {
 
   const filterValidNotes = (rawList) => {
     if (!Array.isArray(rawList)) return [];
-    // For semester 1, keep strictly the subjects aligned with BEU syllabus:
-    // ENGINEERING PHYSICS, ENGINEERING CHEMISTRY, INTRODUCTION TO AI
-    const validSem1Subjects = ['ENGINEERING PHYSICS', 'ENGINEERING CHEMISTRY', 'INTRODUCTION TO AI'];
-    return rawList.filter(d => {
-      if (String(d.semester) === '1') {
-        const subj = (d.subject || d.subjectFolder || d.title || '').toUpperCase();
-        return validSem1Subjects.some(s => subj.includes(s));
-      }
-      return true;
-    });
+    return rawList.filter(d => String(d.semester) !== '1');
   };
 
   const [docs, setDocs] = useState(() => {
