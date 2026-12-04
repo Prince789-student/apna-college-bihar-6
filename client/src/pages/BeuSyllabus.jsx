@@ -183,6 +183,18 @@ function splitIntoTopics(text, isNewSyllabus = false) {
   t = t.replace(/(?<=\S)\s+(\([ivxlcdm]+\)|\([a-z]\))\s*/gi, '; $1 ');
   t = t.replace(/(?<=\S)\s+(LE[-–\s]*\d+)\b/gi, '; $1');
 
+  // If the unit uses numbered topics (e.g. "1.1 ...", "1.2 ..."), keep each numbered topic whole
+  if (/(?:^|\s)\d+\.\d+\s+/m.test(t)) {
+    const withNewlines = t.replace(/(?<=\S)\s+(\d+\.\d+\s+)/g, '\n$1');
+    return withNewlines.split('\n').map(s => {
+      let r = s.trim();
+      abbrevs.forEach((abb, idx) => { r = r.split(`__ABB${idx}__`).join(abb); });
+      r = r.split('__ZERO_ONE_KNAPSACK__').join('0/1 Knapsack');
+      r = r.replace(/^\d+\.\d+(?:\.\d+)?\s+/, '').trim();
+      return r.length >= 2 ? r.charAt(0).toUpperCase() + r.slice(1) : r;
+    }).filter(s => s.length >= 2);
+  }
+
   const rawParts = [];
   let depth = 0;
   let current = '';
@@ -364,8 +376,8 @@ function parseSyllabusIntoSubjects(rawText, isNewSyllabus = false) {
           continue;
         }
 
-        if (/^\d+\s*\\?\.\s*(.+?)/.test(trimmed)) {
-          const text = trimmed.replace(/^\d+\s*\\?\.\s*/, '').replace(/\*\*/g, '').trim();
+        if (/^\d+\s*\\?\.(?!\d)\s*(.+?)/.test(trimmed)) {
+          const text = trimmed.replace(/^\d+\s*\\?\.(?!\d)\s*/, '').replace(/\*\*/g, '').trim();
           if (text.length > 3) {
             currentUnit.topics.push({ text, isHeading: false });
           }
@@ -793,7 +805,7 @@ export default function BeuSyllabus() {
   useScrollToTop([selectedSubjectIndex, selectedSem, selectedBranch]);
 
   const semesters = [
-    { id: 'sem1_new', label: '1st Semester' },
+    { id: 'sem1', label: '1st Semester' },
     { id: 'sem2', label: '2nd Semester' },
     { id: 'sem3', label: '3rd Semester' },
     { id: 'sem4', label: '4th Semester' },
@@ -872,7 +884,7 @@ export default function BeuSyllabus() {
       currentSyllabus = syllabusData.find(s => s.semester === selectedSem && s.branch === 'civil');
     }
   }
-  const isNewSyllabus = selectedSem === 'sem1_new';
+  const isNewSyllabus = selectedSem === 'sem1' || selectedSem === 'sem1_new';
   const subjects = currentSyllabus ? parseSyllabusIntoSubjects(currentSyllabus.content, isNewSyllabus) : [];
   const semBranchKey = `${selectedSem}_${syllabusBranchQuery}`;
 
