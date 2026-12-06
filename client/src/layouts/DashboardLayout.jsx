@@ -12,6 +12,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { AdMob, BannerAdSize, BannerAdPosition } from '@capacitor-community/admob';
+import BrandFilmBackground from '../components/BrandFilmBackground';
 
 const AppBlocker = registerPlugin('AppBlocker');
 import { doc, updateDoc, collection, query, where, onSnapshot, getDocs } from 'firebase/firestore';
@@ -338,11 +339,16 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className="flex flex-col h-[100dvh] min-h-[100dvh] w-full max-w-[100vw] bg-[#f8fafc] bg-mesh-light text-slate-900 overflow-x-clip overflow-y-hidden font-['Inter'] selection:bg-cyan-500/30 relative">
+    <div className={`flex flex-col h-[100dvh] min-h-[100dvh] w-full max-w-[100vw] ${
+      isMobileScreen ? 'bg-[#f8fafc] bg-mesh-light text-slate-900' : 'bg-[#070b14] text-white'
+    } overflow-x-clip overflow-y-hidden font-['Inter'] selection:bg-cyan-500/30 relative`}>
       <SEO 
         title={pageTitle} 
         url={window.location.href} 
       />
+
+      {/* ── Global Full-Page Brand Film Video Background across ALL pages (Laptop & Tablet only) ── */}
+      {!isMobileScreen && <BrandFilmBackground />}
 
       {/* Global Native Header (for Mobile Phone only - Sub-pages only; Home page has its own app header) */}
       {(isMobileApp || isMobileScreen) && !isHomePage && (
