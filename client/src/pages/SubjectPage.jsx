@@ -226,7 +226,7 @@ export default function SubjectPage() {
   const seoKeywords = `${subjectInfo.name} notes, ${subjectInfo.name} pyq, ${subjectInfo.name} syllabus BEU, Bihar Engineering study material`;
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-['Inter'] relative overflow-hidden">
+    <div className="min-h-screen bg-[#070b14] md:bg-transparent text-slate-100 font-['Inter'] relative overflow-hidden">
       <SEO 
         title={seoTitle}
         description={seoDescription}

@@ -244,36 +244,36 @@ export default function UgeacInfo() {
   }, [page]);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] md:bg-transparent text-slate-900 font-sans relative overflow-hidden">
       <SEO 
         title={activePage.title}
         description={activePage.description}
       />
       
-      {/* Background ambient accents */}
-      <div className="absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
-      <div className="absolute top-20 right-10 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl pointer-events-none"></div>
+      {/* Background ambient accents (mobile light only) */}
+      <div className="md:hidden absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
+      <div className="md:hidden absolute top-20 right-10 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl pointer-events-none"></div>
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 relative z-10">
         
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[10px] font-heading font-black uppercase tracking-widest text-slate-400 mb-6">
-          <Link to="/" className="hover:text-blue-600 transition-colors">Home</Link>
+        <div className="flex items-center gap-2 text-[10px] font-heading font-black uppercase tracking-widest text-slate-400 md:text-slate-300 mb-6">
+          <Link to="/" className="hover:text-blue-600 md:hover:text-cyan-300 transition-colors">Home</Link>
           <ChevronRight size={10} />
-          <Link to="/ugeac-predictor" className="hover:text-blue-600 transition-colors">UGEAC</Link>
+          <Link to="/ugeac-predictor" className="hover:text-blue-600 md:hover:text-cyan-300 transition-colors">UGEAC</Link>
           <ChevronRight size={10} />
-          <span className="text-slate-700">{page || 'Guide'}</span>
+          <span className="text-slate-700 md:text-white">{page || 'Guide'}</span>
         </div>
 
         {/* Hero Header */}
-        <div className="bg-white border border-slate-200/90 p-6 sm:p-8 rounded-3xl shadow-sm mb-8">
-          <span className="px-3 py-1 bg-blue-50 border border-blue-200/80 text-blue-700 rounded-xl text-[10px] font-heading font-black uppercase tracking-wider block w-fit mb-3">
+        <div className="bg-white md:bg-black/35 border border-slate-200/90 md:border-white/15 p-6 sm:p-8 rounded-3xl shadow-sm mb-8 md:text-white">
+          <span className="px-3 py-1 bg-blue-50 md:bg-cyan-500/20 border border-blue-200/80 md:border-cyan-400/30 text-blue-700 md:text-cyan-300 rounded-xl text-[10px] font-heading font-black uppercase tracking-wider block w-fit mb-3">
             Official BCECEB Info Guide
           </span>
-          <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-2">
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 md:text-white tracking-tight leading-tight mb-2">
             {activePage.heading}
           </h1>
-          <p className="text-xs text-slate-500 font-heading font-bold uppercase tracking-wider">
+          <p className="text-xs text-slate-500 md:text-slate-300 font-heading font-bold uppercase tracking-wider">
             Verified guidance for Bihar Engineering University (BEU) aspirants
           </p>
         </div>

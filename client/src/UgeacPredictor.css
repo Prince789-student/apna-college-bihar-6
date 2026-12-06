@@ -32,22 +32,10 @@
   --radius-3xl: 2rem;
 }
 
-* {
-  margin: 0;
-  padding: 0;
+.main-app-container,
+.main-app-container * {
   box-sizing: border-box;
   font-family: 'Outfit', sans-serif;
-}
-
-body {
-  background-color: var(--bg-main);
-  background-image: 
-    radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.02) 0%, transparent 50%),
-    radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.02) 0%, transparent 50%);
-  color: var(--slate-800);
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
 }
 
 .main-app-container {
@@ -230,7 +218,7 @@ body {
 }
 
 /* Buttons */
-.btn-primary {
+.main-app-container .btn-primary {
   width: 100%;
   background: var(--primary);
   color: white;
@@ -248,7 +236,7 @@ body {
   text-transform: uppercase;
 }
 
-.btn-primary:hover {
+.main-app-container .btn-primary:hover {
   background: #4338ca;
   transform: translateY(-1px);
 }
@@ -480,49 +468,88 @@ body {
 .selection-card:hover { border-color: var(--primary); background: var(--slate-50); }
 .selection-card.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.05); }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--slate-100); }
-::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--slate-400); }
+.main-app-container .empty-state {
+  background: white;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-2xl);
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
 
 @media (max-width: 768px) {
   .glass-panel { padding: 1.5rem; }
   .modal-box { padding: 1.5rem; }
 }
 
-/* Desktop / Tablet Frosted Dark Cinema Mode (Zero change on Mobile) */
+/* Desktop / Tablet Translucent Cinema Mode (Zero change on Mobile, lets BrandFilmBackground shine cleanly) */
 @media (min-width: 768px) {
-  .glass-panel {
-    background: rgba(15, 23, 42, 0.85) !important;
-    backdrop-filter: blur(14px) !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
-    color: #f8fafc !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+  .main-app-container .app-header {
+    background: rgba(2, 6, 23, 0.42) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
   }
-  .section-title {
+  .main-app-container .app-header h1 {
     color: #ffffff !important;
   }
-  .premium-label {
+  .main-app-container .highlight-text {
+    color: #38bdf8 !important;
+  }
+  .main-app-container .app-header p {
     color: #cbd5e1 !important;
   }
-  .premium-input {
-    background: rgba(2, 6, 23, 0.6) !important;
-    border-color: rgba(255, 255, 255, 0.2) !important;
+  .main-app-container .glass-panel,
+  .main-app-container .empty-state {
+    background: rgba(2, 6, 23, 0.42) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
+  }
+  .main-app-container .empty-state p {
+    color: #cbd5e1 !important;
+  }
+  .main-app-container .section-title {
     color: #ffffff !important;
   }
-  .premium-input:focus {
-    background: rgba(15, 23, 42, 0.9) !important;
+  .main-app-container .premium-label {
+    color: #cbd5e1 !important;
+  }
+  .main-app-container .premium-input {
+    background: rgba(2, 6, 23, 0.55) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+  .main-app-container .premium-input:focus {
+    background: rgba(15, 23, 42, 0.85) !important;
     border-color: #38bdf8 !important;
   }
-  .premium-table-container {
-    background: rgba(15, 23, 42, 0.85) !important;
-    backdrop-filter: blur(14px) !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
+  .main-app-container .premium-table-container {
+    background: rgba(2, 6, 23, 0.45) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
     color: #ffffff !important;
   }
+  .main-app-container .premium-table th {
+    background: rgba(15, 23, 42, 0.85) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  .main-app-container .premium-table td {
+    background: rgba(2, 6, 23, 0.32) !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .main-app-container .premium-table tr:nth-child(even) td {
+    background: rgba(15, 23, 42, 0.38) !important;
+  }
+  .main-app-container .college-name {
+    color: #ffffff !important;
+  }
+  .main-app-container .branch-name {
+    color: #38bdf8 !important;
+  }
   .selection-card {
-    background: rgba(15, 23, 42, 0.75) !important;
+    background: rgba(15, 23, 42, 0.85) !important;
     border-color: rgba(255, 255, 255, 0.15) !important;
     color: #ffffff !important;
   }

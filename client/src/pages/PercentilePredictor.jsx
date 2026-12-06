@@ -94,7 +94,7 @@ export default function PercentilePredictor() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-['Inter'] p-6 md:p-12 relative overflow-hidden">
+    <div className="min-h-screen bg-[#070b14] md:bg-transparent text-slate-100 font-['Inter'] p-6 md:p-12 relative overflow-hidden">
       <SEO 
         title="JEE Main Percentile Predictor | Apna College Bihar"
         description="Predict your Bihar Engineering college dynamically based on JEE Main percentile." />

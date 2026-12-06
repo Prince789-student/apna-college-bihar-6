@@ -395,7 +395,7 @@ export default function DashboardLayout() {
 
       {/* Top Header Navigation (Desktop Web, Laptop & Tablet) */}
       {!(isMobileApp || isMobileScreen) && (
-        <header className="backdrop-blur-sm border-b border-white/10 shadow-[0_2px_15px_rgba(0,0,0,0.5)] z-[200] shrink-0 sticky top-0 transition-all pt-[max(env(safe-area-inset-top,0px),0px)] bg-black/80 text-white">
+        <header className="border-b border-white/10 shadow-[0_2px_15px_rgba(0,0,0,0.5)] z-[200] shrink-0 sticky top-0 transition-all pt-[max(env(safe-area-inset-top,0px),0px)] bg-slate-950/95 text-white">
           <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/80 to-transparent"></div>
           <div className="max-w-[1440px] mx-auto px-3 sm:px-4 md:px-8 py-2.5 sm:py-3 flex items-center justify-between">
             

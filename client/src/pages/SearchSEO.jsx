@@ -101,7 +101,7 @@ export default function SearchSEO() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-['Inter'] pb-24">
+    <div className="min-h-screen bg-slate-50 md:bg-transparent font-['Inter'] pb-24 text-slate-900">
       <SEO 
         title={`${decodedKeyword.toUpperCase()} B.Tech Notes & PYQ Download | Apna College Bihar`}
         description={`Download free ${decodedKeyword} study material, previous year questions (PYQ), and notes for Bihar Engineering University (BEU) students.`}

@@ -106,7 +106,7 @@ export default function Notifications() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 font-['Inter'] pb-20 md:pb-10 pt-6 px-4 md:px-8">
+    <div className="min-h-screen bg-slate-50 md:bg-transparent md:text-white font-['Inter'] pb-20 md:pb-10 pt-6 px-4 md:px-8">
       <SEO 
         title="BEU Notifications | Apna College Bihar" 
         description="View the latest official notifications and updates from Bihar Engineering University (BEU)." />
@@ -114,16 +114,16 @@ export default function Notifications() {
       <div className="max-w-5xl mx-auto space-y-6">
         
         {/* Header */}
-        <div className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div className="bg-white md:bg-black/35 p-6 md:p-8 rounded-3xl border border-slate-200 md:border-white/15 shadow-sm flex flex-col md:flex-row gap-6 items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center shadow-inner">
+            <div className="w-14 h-14 bg-red-50 md:bg-rose-500/20 text-red-600 md:text-rose-400 rounded-2xl flex items-center justify-center shadow-inner">
               <span className="text-3xl">🔥</span>
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-[1000] tracking-tighter uppercase text-slate-900">
+              <h1 className="text-2xl md:text-3xl font-[1000] tracking-tighter uppercase text-slate-900 md:text-white">
                 BEU Notifications
               </h1>
-              <p className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">
+              <p className="text-[10px] md:text-xs font-bold text-slate-500 md:text-slate-300 uppercase tracking-widest mt-1">
                 Official Updates • Results • Exam Schedules
               </p>
             </div>
@@ -136,7 +136,7 @@ export default function Notifications() {
               placeholder="Search notifications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full md:w-80 pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all placeholder:text-slate-400"
+              className="w-full md:w-80 pl-11 pr-4 py-3 bg-slate-50 md:bg-black/45 border border-slate-200 md:border-white/15 rounded-xl text-sm font-bold text-slate-900 md:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white md:focus:bg-black/60 transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -154,20 +154,20 @@ export default function Notifications() {
                 href={(notice.pdfUrl || (notice.link && notice.link.startsWith('http') ? notice.link : `https://beu-bih.ac.in/backend/${encodeURI((notice.link || '').replace(/^\/+/, ''))}`)).replace(/%2F/gi, '/')}
                 target="_blank"
                 rel="noreferrer"
-                className="block p-5 bg-white border border-slate-200 hover:border-blue-400 rounded-2xl shadow-sm hover:shadow-lg transition-all group relative overflow-hidden"
+                className="block p-5 bg-white md:bg-black/35 border border-slate-200 md:border-white/15 hover:border-blue-400 md:hover:border-cyan-400/60 rounded-2xl shadow-sm hover:shadow-lg transition-all group relative overflow-hidden md:text-white"
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-blue-50 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-blue-50 md:from-cyan-500/15 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div className="flex items-start gap-4 md:gap-5 relative z-10">
-                  <div className="w-12 h-12 shrink-0 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-12 shrink-0 bg-blue-50 md:bg-cyan-500/20 text-blue-600 md:text-cyan-300 rounded-xl flex items-center justify-center shadow-sm">
                     <FileText size={20} />
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className={`px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md border ${notice.isCollegeNotice ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-blue-50 text-blue-700 border-blue-200'}`}>
+                      <span className={`px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md border ${notice.isCollegeNotice ? 'bg-indigo-50 md:bg-indigo-500/20 text-indigo-700 md:text-indigo-300 border-indigo-200 md:border-indigo-400/30' : 'bg-blue-50 md:bg-cyan-500/20 text-blue-700 md:text-cyan-300 border-blue-200 md:border-cyan-400/30'}`}>
                         🏛️ {notice.shortName || (notice.isCollegeNotice ? 'COLLEGE NOTICE' : 'BEU PATNA')}
                       </span>
                       {notice.district && (
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                        <span className="text-[10px] font-bold text-slate-500 md:text-slate-300 uppercase tracking-widest">
                           📍 {notice.district}
                         </span>
                       )}
@@ -178,11 +178,11 @@ export default function Notifications() {
                         <Calendar size={12} /> {notice.date || notice.noticedate ? (notice.date?.includes('/') ? notice.date : new Date(notice.date || notice.noticedate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })) : 'Unknown Date'}
                       </div>
                     </div>
-                    <h3 className="text-sm font-bold text-slate-800 leading-snug group-hover:text-indigo-600 transition-colors line-clamp-3 pr-16">
+                    <h3 className="text-sm font-bold text-slate-800 md:text-white leading-snug group-hover:text-indigo-600 md:group-hover:text-cyan-300 transition-colors line-clamp-3 pr-16">
                       {notice.title || notice.board}
                     </h3>
                   </div>
-                  <div className="hidden md:flex w-10 h-10 shrink-0 bg-slate-50 text-slate-400 group-hover:bg-blue-600 group-hover:text-white rounded-xl items-center justify-center transition-all">
+                  <div className="hidden md:flex w-10 h-10 shrink-0 bg-slate-50 md:bg-white/10 text-slate-400 md:text-cyan-300 group-hover:bg-blue-600 md:group-hover:bg-cyan-500 group-hover:text-white rounded-xl items-center justify-center transition-all">
                     <ArrowUpRight size={18} />
                   </div>
                 </div>
@@ -197,9 +197,9 @@ export default function Notifications() {
               </a>
             ))
           ) : (
-            <div className="p-10 text-center bg-white border border-slate-200 rounded-3xl">
+            <div className="p-10 text-center bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-3xl">
               <span className="text-4xl mb-4 block">🔍</span>
-              <p className="text-slate-500 font-bold uppercase tracking-widest text-[11px]">No notifications found matching "{searchQuery}"</p>
+              <p className="text-slate-500 md:text-slate-300 font-bold uppercase tracking-widest text-[11px]">No notifications found matching "{searchQuery}"</p>
             </div>
           )}
         </div>

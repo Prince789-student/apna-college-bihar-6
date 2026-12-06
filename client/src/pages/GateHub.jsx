@@ -214,7 +214,7 @@ export default function GateHub() {
 
       {/* Hero Header (Full on /gate, Compact when a specific ?tab= feature is opened) */}
       {urlTab ? (
-        <section className="rounded-2xl bg-slate-950 text-white border border-slate-800 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+        <section className="rounded-2xl bg-slate-950 md:bg-black/45 text-white border border-slate-800 md:border-white/15 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3 min-w-0">
             <div className="p-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 shrink-0">
               <GraduationCap size={18} />
@@ -256,7 +256,7 @@ export default function GateHub() {
           </div>
         </section>
       ) : (
-        <section className="relative overflow-hidden rounded-3xl bg-slate-950 text-white border border-slate-800 p-5 sm:p-8 shadow-xl">
+        <section className="relative overflow-hidden rounded-3xl bg-slate-950 md:bg-black/45 text-white border border-slate-800 md:border-white/15 p-5 sm:p-8 shadow-xl">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
@@ -337,8 +337,8 @@ export default function GateHub() {
                 onClick={() => setActiveTab(t.id)}
                 className={`min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-2 transition-all cursor-pointer border ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-md'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-slate-900 md:bg-cyan-600 text-white border-slate-900 md:border-cyan-400 shadow-md'
+                    : 'bg-white md:bg-black/35 text-slate-600 md:text-slate-200 border-slate-200 md:border-white/15 hover:bg-slate-50 md:hover:bg-white/10 hover:text-slate-900 md:hover:text-white'
                 }`}
               >
                 <Icon size={15} className={active ? 'text-cyan-400' : 'text-slate-400'} />
@@ -353,7 +353,7 @@ export default function GateHub() {
       {activeTab === 'syllabus' && (
         <div className="space-y-6">
           {/* Search & Branch Filter */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-4 shadow-sm">
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-4 space-y-4 shadow-sm">
             <div className="flex flex-col md:flex-row gap-3">
               <div className="relative flex-1">
                 <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -362,14 +362,14 @@ export default function GateHub() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search paper by code or name (e.g. CS, DA, EC, EE, ME, CE, RA)..."
-                  className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500"
+                  className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 md:border-white/15 bg-white md:bg-black/45 text-sm text-slate-900 md:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500"
                 />
               </div>
               <Link
                 to="/study"
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition-colors shrink-0"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 md:bg-white/10 hover:bg-slate-200 md:hover:bg-white/20 text-slate-800 md:text-white border border-transparent md:border-white/15 text-xs font-bold flex items-center justify-center gap-2 transition-colors shrink-0"
               >
-                <Clock size={14} className="text-cyan-600" />
+                <Clock size={14} className="text-cyan-600 md:text-cyan-400" />
                 <span>Open Focus Study Timer</span>
               </Link>
             </div>
@@ -382,7 +382,7 @@ export default function GateHub() {
                   className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                     branchFilter === branch
                       ? 'bg-cyan-600 text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-slate-100 md:bg-white/10 text-slate-600 md:text-slate-200 hover:bg-slate-200 md:hover:bg-white/20'
                   }`}
                 >
                   {branch}
@@ -396,31 +396,31 @@ export default function GateHub() {
             {filteredPapers.map((paper) => (
               <div
                 key={paper.code}
-                className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-cyan-400/60 hover:shadow-md transition-all"
+                className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-cyan-400/60 hover:shadow-md transition-all md:text-white"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-black tracking-wide">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-900 md:bg-cyan-500/20 md:border md:border-cyan-400/30 text-white md:text-cyan-300 text-xs font-black tracking-wide">
                         {paper.code}
                       </span>
                       {paper.isNew && (
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase">
+                        <span className="px-2 py-0.5 rounded-md bg-emerald-100 md:bg-emerald-500/20 text-emerald-700 md:text-emerald-300 text-[10px] font-black uppercase">
                           New 2027
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-500">{paper.branchGroup}</span>
+                    <span className="text-[11px] font-semibold text-slate-500 md:text-slate-300">{paper.branchGroup}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900 leading-snug">{paper.name}</h3>
+                  <h3 className="text-sm font-bold text-slate-900 md:text-white leading-snug">{paper.name}</h3>
                   {paper.twoPaperOptions?.length > 0 && (
-                    <p className="text-[11px] text-slate-500">
-                      2nd Paper Options: <span className="font-semibold text-slate-700">{paper.twoPaperOptions.join(', ')}</span>
+                    <p className="text-[11px] text-slate-500 md:text-slate-300">
+                      2nd Paper Options: <span className="font-semibold text-slate-700 md:text-cyan-300">{paper.twoPaperOptions.join(', ')}</span>
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 md:border-white/10">
                   <a
                     href={paper.syllabusUrl}
                     target="_blank"
@@ -440,10 +440,10 @@ export default function GateHub() {
                           url: paper.mockTests[0].url,
                         });
                       }}
-                      className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 md:bg-white/10 hover:bg-slate-200 md:hover:bg-white/20 text-slate-800 md:text-white border border-transparent md:border-white/15 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       title="Open Mock Test Inside Website"
                     >
-                      <Play size={13} className="text-cyan-600" />
+                      <Play size={13} className="text-cyan-600 md:text-cyan-400" />
                       <span>Mock</span>
                     </button>
                   )}
@@ -453,16 +453,16 @@ export default function GateHub() {
           </div>
 
           {filteredPapers.length === 0 && (
-            <div className="text-center py-12 bg-white border border-slate-200 rounded-2xl">
-              <p className="text-sm font-bold text-slate-600">No GATE paper matched "{searchQuery}"</p>
+            <div className="text-center py-12 bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl">
+              <p className="text-sm font-bold text-slate-600 md:text-slate-300">No GATE paper matched "{searchQuery}"</p>
             </div>
           )}
 
           {/* Sectional Papers (XE / XH / XL) */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4 md:text-white">
             <div>
-              <h2 className="text-base font-black text-slate-900">Sectional Syllabi (XE, XH &amp; XL)</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-black text-slate-900 md:text-white">Sectional Syllabi (XE, XH &amp; XL)</h2>
+              <p className="text-xs text-slate-500 md:text-slate-300 mt-0.5">
                 Download individual section PDFs for Engineering Sciences (XE), Humanities (XH), and Life Sciences (XL).
               </p>
             </div>
@@ -473,8 +473,8 @@ export default function GateHub() {
                   onClick={() => setExpandedSectional(expandedSectional === grp ? '' : grp)}
                   className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border transition-colors ${
                     expandedSectional === grp
-                      ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-slate-900 md:bg-cyan-600 text-white border-slate-900 md:border-cyan-400'
+                      : 'bg-slate-50 md:bg-white/10 text-slate-700 md:text-slate-200 border-slate-200 md:border-white/15 hover:bg-slate-100 md:hover:bg-white/20'
                   }`}
                 >
                   <span>{grp} Sections ({sectionalPapers[grp]?.length || 0})</span>
@@ -491,13 +491,13 @@ export default function GateHub() {
                     href={sec.syllabusUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] p-3 rounded-xl border border-slate-200 hover:border-cyan-500 hover:bg-cyan-50/30 flex items-center justify-between gap-2 transition-colors"
+                    className="min-h-[44px] p-3 rounded-xl border border-slate-200 md:border-white/15 bg-white md:bg-black/30 hover:border-cyan-500 hover:bg-cyan-50/30 md:hover:bg-white/10 flex items-center justify-between gap-2 transition-colors"
                   >
                     <div className="min-w-0">
-                      <span className="text-xs font-black text-cyan-700">{sec.code}</span>
-                      <p className="text-xs font-semibold text-slate-800 truncate">{sec.name}</p>
+                      <span className="text-xs font-black text-cyan-700 md:text-cyan-300">{sec.code}</span>
+                      <p className="text-xs font-semibold text-slate-800 md:text-white truncate">{sec.name}</p>
                     </div>
-                    <Download size={14} className="text-slate-400 shrink-0" />
+                    <Download size={14} className="text-slate-400 md:text-cyan-400 shrink-0" />
                   </a>
                 ))}
               </div>
@@ -510,14 +510,14 @@ export default function GateHub() {
       {activeTab === 'pyqs' && (
         <div className="space-y-5">
           {/* Sample QP Highlight for Robotics & Automation */}
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-emerald-50 md:bg-emerald-950/50 border border-emerald-200 md:border-emerald-400/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <div className="p-2.5 rounded-xl bg-emerald-600 text-white shrink-0">
                 <Sparkles size={18} />
               </div>
               <div>
-                <h3 className="text-sm font-black text-emerald-950">New Paper: Robotics &amp; Automation (RA) Sample QP</h3>
-                <p className="text-xs text-emerald-800 mt-0.5">
+                <h3 className="text-sm font-black text-emerald-950 md:text-emerald-200">New Paper: Robotics &amp; Automation (RA) Sample QP</h3>
+                <p className="text-xs text-emerald-800 md:text-emerald-300/90 mt-0.5">
                   Official IIT Madras sample question paper for the newly introduced RA paper in GATE 2027.
                 </p>
               </div>
@@ -534,17 +534,17 @@ export default function GateHub() {
           </div>
 
           {/* Year Selector & Search */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-4">
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-4 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 mr-1">Select Year:</span>
+              <span className="text-xs font-bold text-slate-500 md:text-slate-300 mr-1">Select Year:</span>
               {pyqYears.map((yr) => (
                 <button
                   key={yr}
                   onClick={() => setSelectedYear(yr)}
                   className={`min-h-[40px] px-4 py-1.5 rounded-xl text-xs font-black cursor-pointer transition-colors ${
                     selectedYear === yr
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? 'bg-slate-900 md:bg-cyan-600 text-white shadow-sm'
+                      : 'bg-slate-100 md:bg-white/10 text-slate-700 md:text-slate-200 hover:bg-slate-200 md:hover:bg-white/20'
                   }`}
                 >
                   GATE {yr}
@@ -559,7 +559,7 @@ export default function GateHub() {
                 value={pyqSearch}
                 onChange={(e) => setPyqSearch(e.target.value)}
                 placeholder={`Filter ${selectedYear} papers by code or subject (e.g. CS, EC, EE, ME, CE)...`}
-                className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500"
+                className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl border border-slate-200 md:border-white/15 bg-white md:bg-black/45 text-sm text-slate-900 md:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500"
               />
             </div>
           </div>
@@ -569,16 +569,16 @@ export default function GateHub() {
             {filteredPyqs.map((item) => (
               <div
                 key={`${selectedYear}-${item.code}`}
-                className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-cyan-400/60 transition-colors"
+                className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-cyan-400/60 transition-colors"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-black">
+                    <span className="px-2 py-0.5 rounded-md bg-slate-900 md:bg-cyan-500/20 md:border md:border-cyan-400/30 text-white md:text-cyan-300 text-xs font-black">
                       {item.code}
                     </span>
-                    <span className="text-xs font-bold text-slate-500">GATE {selectedYear}</span>
+                    <span className="text-xs font-bold text-slate-500 md:text-slate-300">GATE {selectedYear}</span>
                   </div>
-                  <p className="text-sm font-bold text-slate-900 truncate mt-1">
+                  <p className="text-sm font-bold text-slate-900 md:text-white truncate mt-1">
                     {item.name !== item.code ? item.name : `${item.code} Question Paper`}
                   </p>
                 </div>
@@ -600,9 +600,9 @@ export default function GateHub() {
                       href={item.keyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-slate-100 md:bg-white/10 hover:bg-slate-200 md:hover:bg-white/20 text-slate-800 md:text-white border border-transparent md:border-white/15 text-xs font-bold flex items-center gap-1.5 transition-colors"
                     >
-                      <CheckCircle2 size={13} className="text-emerald-600" />
+                      <CheckCircle2 size={13} className="text-emerald-600 md:text-emerald-400" />
                       <span>Key</span>
                     </a>
                   )}
@@ -624,36 +624,36 @@ export default function GateHub() {
               { label: 'Total Questions', value: '65 Questions' },
               { label: 'Total Marks', value: '100 Marks' },
             ].map((stat) => (
-              <div key={stat.label} className="bg-white border border-slate-200 rounded-2xl p-4">
-                <p className="text-xs font-semibold text-slate-500">{stat.label}</p>
-                <p className="text-lg font-black text-slate-900 mt-1">{stat.value}</p>
+              <div key={stat.label} className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-4">
+                <p className="text-xs font-semibold text-slate-500 md:text-slate-300">{stat.label}</p>
+                <p className="text-lg font-black text-slate-900 md:text-white mt-1">{stat.value}</p>
               </div>
             ))}
           </div>
 
           {/* Question Types & Negative Marking */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-            <h2 className="text-base font-black text-slate-900">Question Types &amp; Negative Marking</h2>
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4">
+            <h2 className="text-base font-black text-slate-900 md:text-white">Question Types &amp; Negative Marking</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {pattern.questionTypes.map((qt) => (
-                <div key={qt.type} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div key={qt.type} className="p-4 rounded-xl bg-slate-50 md:bg-black/35 border border-slate-200 md:border-white/10 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-black text-slate-900">{qt.type}</h3>
-                    <span className="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 text-[11px] font-bold">{qt.marks}</span>
+                    <h3 className="text-sm font-black text-slate-900 md:text-white">{qt.type}</h3>
+                    <span className="px-2 py-0.5 rounded bg-cyan-100 md:bg-cyan-500/20 text-cyan-800 md:text-cyan-300 text-[11px] font-bold">{qt.marks}</span>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">{qt.negative}</p>
+                  <p className="text-xs text-slate-600 md:text-slate-300 leading-relaxed">{qt.negative}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Marks Distribution */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-            <h2 className="text-base font-black text-slate-900">Marks Distribution (100 Marks)</h2>
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-3">
+            <h2 className="text-base font-black text-slate-900 md:text-white">Marks Distribution (100 Marks)</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500">
+                  <tr className="border-b border-slate-200 md:border-white/15 text-slate-500 md:text-slate-300">
                     <th className="py-2.5 pr-4 font-bold">Paper Group</th>
                     <th className="py-2.5 px-3 font-bold">General Aptitude</th>
                     <th className="py-2.5 px-3 font-bold">Engg. Maths</th>
@@ -661,14 +661,14 @@ export default function GateHub() {
                     <th className="py-2.5 pl-3 font-bold">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 md:divide-white/10">
                   {pattern.marksDistribution.map((row) => (
                     <tr key={row.group}>
-                      <td className="py-3 pr-4 font-semibold text-slate-800">{row.group}</td>
-                      <td className="py-3 px-3 text-slate-700">{row.ga}</td>
-                      <td className="py-3 px-3 text-slate-700">{row.math}</td>
-                      <td className="py-3 px-3 text-slate-700">{row.core}</td>
-                      <td className="py-3 pl-3 font-black text-slate-900">{row.total}</td>
+                      <td className="py-3 pr-4 font-semibold text-slate-800 md:text-white">{row.group}</td>
+                      <td className="py-3 px-3 text-slate-700 md:text-slate-300">{row.ga}</td>
+                      <td className="py-3 px-3 text-slate-700 md:text-slate-300">{row.math}</td>
+                      <td className="py-3 px-3 text-slate-700 md:text-slate-300">{row.core}</td>
+                      <td className="py-3 pl-3 font-black text-slate-900 md:text-cyan-300">{row.total}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -677,10 +677,10 @@ export default function GateHub() {
           </div>
 
           {/* Interactive Two-Paper Combination Checker */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4">
             <div>
-              <h2 className="text-base font-black text-slate-900">Two-Paper Combination Checker</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-black text-slate-900 md:text-white">Two-Paper Combination Checker</h2>
+              <p className="text-xs text-slate-500 md:text-slate-300 mt-0.5">
                 Select your Primary Paper to see which Secondary Papers are permitted in GATE 2027.
               </p>
             </div>
@@ -688,10 +688,10 @@ export default function GateHub() {
               <select
                 value={selectedPrimaryPaper}
                 onChange={(e) => setSelectedPrimaryPaper(e.target.value)}
-                className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                className="min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 md:border-white/15 text-sm font-bold text-slate-900 md:text-white bg-white md:bg-black/45 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
               >
                 {papers.map((p) => (
-                  <option key={p.code} value={p.code}>
+                  <option key={p.code} value={p.code} className="text-slate-900 bg-white">
                     {p.code} — {p.name}
                   </option>
                 ))}
@@ -702,13 +702,13 @@ export default function GateHub() {
                   primaryPaperObj.twoPaperOptions.map((sec) => (
                     <span
                       key={sec}
-                      className="px-3 py-2 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-900 text-xs font-black"
+                      className="px-3 py-2 rounded-xl bg-cyan-50 md:bg-cyan-500/20 border border-cyan-200 md:border-cyan-400/30 text-cyan-900 md:text-cyan-300 text-xs font-black"
                     >
                       {sec}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs font-semibold text-slate-500">
+                  <span className="text-xs font-semibold text-slate-500 md:text-slate-300">
                     No secondary paper combination listed for {primaryPaperObj?.code}.
                   </span>
                 )}
@@ -722,10 +722,10 @@ export default function GateHub() {
       {activeTab === 'mocks' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Official Mock Tests */}
-          <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white md:bg-black/35 text-slate-900 md:text-white border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4">
             <div>
-              <h2 className="text-base font-black text-slate-900">Official GATE Mock Tests (TCS iON)</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-black text-slate-900 md:text-white">Official GATE Mock Tests (TCS iON)</h2>
+              <p className="text-xs text-slate-500 md:text-slate-300 mt-0.5">
                 Practice with the exact official computer-based exam interface &amp; virtual scientific calculator.
               </p>
             </div>
@@ -742,15 +742,15 @@ export default function GateHub() {
                         url: m.url,
                       });
                     }}
-                    className="w-full text-left min-h-[44px] p-3 rounded-xl border border-slate-200 hover:border-cyan-500 hover:bg-cyan-50/40 flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                    className="w-full text-left min-h-[44px] p-3 rounded-xl border border-slate-200 md:border-white/15 bg-white md:bg-black/30 hover:border-cyan-500 hover:bg-cyan-50/40 md:hover:bg-white/10 flex items-center justify-between gap-3 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="px-2 py-0.5 rounded bg-slate-900 text-white text-xs font-black shrink-0">
+                      <span className="px-2 py-0.5 rounded bg-slate-900 md:bg-cyan-500/20 md:border md:border-cyan-400/30 text-white md:text-cyan-300 text-xs font-black shrink-0">
                         {p.code}
                       </span>
-                      <span className="text-xs font-bold text-slate-800 truncate">{m.label}</span>
+                      <span className="text-xs font-bold text-slate-800 md:text-white truncate">{m.label}</span>
                     </div>
-                    <span className="text-xs font-bold text-cyan-600 flex items-center gap-1 shrink-0">
+                    <span className="text-xs font-bold text-cyan-600 md:text-cyan-300 flex items-center gap-1 shrink-0">
                       <Play size={12} /> Start
                     </span>
                   </button>
@@ -760,25 +760,25 @@ export default function GateHub() {
           </div>
 
           {/* Important Dates */}
-          <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl p-5 space-y-4 h-fit">
+          <div className="bg-white md:bg-black/35 text-slate-900 md:text-white border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4 h-fit">
             <div>
-              <h2 className="text-base font-black text-slate-900">GATE 2027 Important Dates</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-black text-slate-900 md:text-white">GATE 2027 Important Dates</h2>
+              <p className="text-xs text-slate-500 md:text-slate-300 mt-0.5">
                 Official schedule published by {meta.organizingInstitute}.
               </p>
             </div>
             <div className="space-y-2.5">
               {importantDates.map((d, idx) => (
-                <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                  <p className="text-xs font-bold text-slate-900">{d.activity}</p>
+                <div key={idx} className="p-3 rounded-xl bg-slate-50 md:bg-black/30 border border-slate-200/80 md:border-white/10 space-y-1">
+                  <p className="text-xs font-bold text-slate-900 md:text-white">{d.activity}</p>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-cyan-700">{d.date}</span>
-                    {d.day && <span className="text-slate-500">{d.day}</span>}
+                    <span className="font-semibold text-cyan-700 md:text-cyan-300">{d.date}</span>
+                    {d.day && <span className="text-slate-500 md:text-slate-400">{d.day}</span>}
                   </div>
                 </div>
               ))}
             </div>
-            <div className="p-3 rounded-xl bg-slate-900 text-slate-200 text-xs flex flex-wrap items-center justify-between gap-2">
+            <div className="p-3 rounded-xl bg-slate-900 md:bg-black/50 border border-transparent md:border-white/10 text-slate-200 text-xs flex flex-wrap items-center justify-between gap-2">
               <span>Helpdesk: {meta.helpdeskEmail}</span>
               <span>Phone: {meta.helpdeskPhone}</span>
             </div>
@@ -790,11 +790,11 @@ export default function GateHub() {
       {activeTab === 'calculator' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Marks Calculator */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4 md:text-white">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-black text-slate-900">GATE Net Marks Calculator</h2>
-                <p className="text-xs text-slate-500">Applies -1/3 for 1M MCQ and -2/3 for 2M MCQ automatically.</p>
+                <h2 className="text-base font-black text-slate-900 md:text-white">GATE Net Marks Calculator</h2>
+                <p className="text-xs text-slate-500 md:text-slate-300">Applies -1/3 for 1M MCQ and -2/3 for 2M MCQ automatically.</p>
               </div>
               <button
                 onClick={() => {
@@ -805,7 +805,7 @@ export default function GateHub() {
                   setNonNeg1Correct('');
                   setNonNeg2Correct('');
                 }}
-                className="min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                className="min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-100 md:bg-white/10 hover:bg-slate-200 md:hover:bg-white/20 text-slate-700 md:text-white text-xs font-bold flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw size={13} /> Reset
               </button>
@@ -821,7 +821,7 @@ export default function GateHub() {
                 { label: '2-Mark MSQ/NAT Correct', val: nonNeg2Correct, set: setNonNeg2Correct },
               ].map((field) => (
                 <div key={field.label} className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 block">{field.label}</label>
+                  <label className="text-xs font-bold text-slate-700 md:text-slate-300 block">{field.label}</label>
                   <input
                     type="number"
                     min="0"
@@ -829,22 +829,22 @@ export default function GateHub() {
                     value={field.val}
                     onChange={(e) => field.set(e.target.value)}
                     placeholder="0"
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
+                    className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 md:border-white/15 bg-white md:bg-black/45 text-sm font-bold text-slate-900 md:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/30"
                   />
                 </div>
               ))}
             </div>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                <p className="text-[11px] font-bold text-emerald-700">Positive</p>
-                <p className="text-lg font-black text-emerald-900">+{marksSummary.positive}</p>
+              <div className="p-3 rounded-xl bg-emerald-50 md:bg-emerald-950/50 border border-emerald-200 md:border-emerald-400/30">
+                <p className="text-[11px] font-bold text-emerald-700 md:text-emerald-300">Positive</p>
+                <p className="text-lg font-black text-emerald-900 md:text-emerald-200">+{marksSummary.positive}</p>
               </div>
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200">
-                <p className="text-[11px] font-bold text-rose-700">Negative</p>
-                <p className="text-lg font-black text-rose-900">-{marksSummary.negative}</p>
+              <div className="p-3 rounded-xl bg-rose-50 md:bg-rose-950/50 border border-rose-200 md:border-rose-400/30">
+                <p className="text-[11px] font-bold text-rose-700 md:text-rose-300">Negative</p>
+                <p className="text-lg font-black text-rose-900 md:text-rose-200">-{marksSummary.negative}</p>
               </div>
-              <div className="p-3 rounded-xl bg-slate-900 text-white">
+              <div className="p-3 rounded-xl bg-slate-900 md:bg-black/60 border border-transparent md:border-cyan-400/30 text-white">
                 <p className="text-[11px] font-bold text-cyan-300">Net Score</p>
                 <p className="text-lg font-black">{marksSummary.net} / 100</p>
               </div>
@@ -852,30 +852,30 @@ export default function GateHub() {
           </div>
 
           {/* Personal Prep Tracker */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 rounded-2xl p-5 space-y-4 md:text-white">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-black text-slate-900">Personal Prep Checklist</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-base font-black text-slate-900 md:text-white">Personal Prep Checklist</h2>
+                <p className="text-xs text-slate-500 md:text-slate-300">
                   {completedCount} of {prepChecklistItems.length} milestones completed (saved locally)
                 </p>
               </div>
               <select
                 value={prepState.targetPaper}
                 onChange={(e) => setPrepState((prev) => ({ ...prev, targetPaper: e.target.value }))}
-                className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 bg-white"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 md:border-white/15 text-xs font-bold text-slate-900 md:text-white bg-white md:bg-black/45"
               >
                 {papers.map((p) => (
-                  <option key={p.code} value={p.code}>
+                  <option key={p.code} value={p.code} className="text-slate-900 bg-white">
                     Target: {p.code}
                   </option>
                 ))}
               </select>
             </div>
 
-            <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-slate-100 md:bg-white/10 overflow-hidden">
               <div
-                className="h-full bg-cyan-600 transition-all duration-300"
+                className="h-full bg-cyan-600 md:bg-cyan-400 transition-all duration-300"
                 style={{ width: `${(completedCount / prepChecklistItems.length) * 100}%` }}
               />
             </div>
@@ -890,15 +890,15 @@ export default function GateHub() {
                     onClick={() => togglePrepItem(key)}
                     className={`w-full min-h-[44px] p-3 rounded-xl border text-left flex items-center gap-3 transition-colors cursor-pointer ${
                       checked
-                        ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
-                        : 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100'
+                        ? 'bg-emerald-50/70 md:bg-emerald-950/45 border-emerald-200 md:border-emerald-400/35 text-emerald-950 md:text-emerald-200'
+                        : 'bg-slate-50 md:bg-black/30 border-slate-200 md:border-white/10 text-slate-800 md:text-slate-200 hover:bg-slate-100 md:hover:bg-white/10'
                     }`}
                   >
                     <ShieldCheck
                       size={18}
-                      className={checked ? 'text-emerald-600 shrink-0' : 'text-slate-300 shrink-0'}
+                      className={checked ? 'text-emerald-600 md:text-emerald-400 shrink-0' : 'text-slate-300 md:text-slate-500 shrink-0'}
                     />
-                    <span className={`text-xs font-semibold ${checked ? 'line-through text-emerald-800' : ''}`}>
+                    <span className={`text-xs font-semibold ${checked ? 'line-through text-emerald-800 md:text-emerald-300' : ''}`}>
                       {item.label}
                     </span>
                   </button>

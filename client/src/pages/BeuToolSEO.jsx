@@ -78,7 +78,7 @@ export default function BeuToolSEO() {
   const seoUrl = `https://www.apnacollegebihar.online/beu/${tool}${keyword ? '/' + keyword : ''}`;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 md:bg-transparent">
       <SEO
         title={seoTitle}
         description={seoDesc}

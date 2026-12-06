@@ -49,8 +49,8 @@ export default function BranchShortcutGrid({ onSelect }) {
   const renderSection = (title, items) => (
     <div>
       <div className="flex items-center gap-2 mb-3.5 px-1">
-        <span className="text-slate-500 text-[11px] font-black uppercase tracking-[0.2em]">{title}</span>
-        <div className="h-px flex-1 bg-slate-200" />
+        <span className="text-slate-500 md:text-cyan-300 text-[11px] font-black uppercase tracking-[0.2em]">{title}</span>
+        <div className="h-px flex-1 bg-slate-200 md:bg-white/15" />
       </div>
       <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3">
         {items.map((b) => {
@@ -61,8 +61,8 @@ export default function BranchShortcutGrid({ onSelect }) {
               key={b.id}
               type="button"
               onClick={() => handlePick(b)}
-              className={`relative min-h-[112px] bg-white hover:bg-slate-50 border rounded-2xl flex flex-col items-center justify-center gap-2 py-3 px-1.5 shadow-2xs cursor-pointer transition-all active:scale-95 group ${
-                isMyBranch ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-slate-200/80 hover:border-blue-300'
+              className={`relative min-h-[112px] bg-white md:bg-black/35 hover:bg-slate-50 md:hover:bg-white/10 border rounded-2xl flex flex-col items-center justify-center gap-2 py-3 px-1.5 shadow-2xs cursor-pointer transition-all active:scale-95 group ${
+                isMyBranch ? 'border-indigo-500 md:border-cyan-400 ring-2 ring-indigo-500/20 md:ring-cyan-400/25' : 'border-slate-200/80 md:border-white/15 hover:border-blue-300 md:hover:border-cyan-400/60'
               }`}
             >
               {isMyBranch && (
@@ -71,7 +71,7 @@ export default function BranchShortcutGrid({ onSelect }) {
                 </span>
               )}
               <AppIconTile image={imgSrc} alt={b.short} size="lg" />
-              <span className="text-[9.5px] sm:text-xs font-black text-slate-900 tracking-tight text-center leading-tight break-words w-full px-0.5">
+              <span className="text-[9.5px] sm:text-xs font-black text-slate-900 md:text-white tracking-tight text-center leading-tight break-words w-full px-0.5">
                 {b.short}
               </span>
             </button>
@@ -84,12 +84,12 @@ export default function BranchShortcutGrid({ onSelect }) {
   return (
     <div className="space-y-6">
       {/* My Branch Selector (Synced across Syllabus, Notes & PYQ) */}
-      <div className="p-3.5 sm:p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-3.5 sm:p-4 rounded-2xl bg-indigo-50/80 md:bg-black/35 border border-indigo-200/80 md:border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-black uppercase tracking-wider shrink-0">
             My Branch
           </span>
-          <span className="text-xs sm:text-sm font-bold text-slate-800 truncate">
+          <span className="text-xs sm:text-sm font-bold text-slate-800 md:text-white truncate">
             {savedBranch ? savedBranch.label : 'Select once for Syllabus, Notes & PYQ'}
           </span>
         </div>
@@ -98,11 +98,11 @@ export default function BranchShortcutGrid({ onSelect }) {
             value={savedBranch?.id || ''}
             onChange={handleMyBranchDropdown}
             aria-label="Select My Branch"
-            className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white md:bg-black/45 border border-indigo-200 md:border-white/15 text-xs font-bold text-slate-800 md:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
           >
-            <option value="">{savedBranch ? 'Change My Branch...' : 'Choose My Branch...'}</option>
+            <option value="" className="bg-white text-slate-900">{savedBranch ? 'Change My Branch...' : 'Choose My Branch...'}</option>
             {BRANCHES.map((b) => (
-              <option key={b.id} value={b.id}>
+              <option key={b.id} value={b.id} className="bg-white text-slate-900">
                 {b.short} · {b.label}
               </option>
             ))}

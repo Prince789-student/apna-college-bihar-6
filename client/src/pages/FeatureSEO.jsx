@@ -115,7 +115,7 @@ export default function FeatureSEO() {
   const seoUrl = `https://www.apnacollegebihar.online/feature/${feature}${keyword ? '/' + keyword : ''}`;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 md:bg-transparent">
       <SEO
         title={seoTitle}
         description={`${config.description}${decoded ? ' Related: ' + decoded + '.' : ''}`}

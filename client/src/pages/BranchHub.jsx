@@ -138,26 +138,26 @@ export default function BranchHub() {
   const seoKeywords = `${meta.name} scope, ${meta.name} career options, ${meta.name} salary in India, Bihar Engineering branches`;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans relative overflow-hidden py-10 px-4 sm:px-6 md:px-12">
+    <div className="min-h-screen bg-[#f8fafc] md:bg-transparent text-slate-900 md:text-white font-sans relative overflow-hidden py-10 px-4 sm:px-6 md:px-12">
       <SEO 
         title={seoTitle}
         description={seoDescription}
         keywords={seoKeywords}
       />
       
-      {/* Background ambient accents */}
-      <div className="absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
-      <div className="absolute top-20 right-10 w-96 h-96 bg-indigo-100/30 rounded-full blur-3xl pointer-events-none"></div>
+      {/* Background ambient accents (Mobile light only; desktop uses BrandFilmBackground) */}
+      <div className="md:hidden absolute top-0 left-0 w-full h-[350px] bg-gradient-to-b from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
+      <div className="md:hidden absolute top-20 right-10 w-96 h-96 bg-indigo-100/30 rounded-full blur-3xl pointer-events-none"></div>
       
-      <div className="max-w-6xl mx-auto relative z-10 space-y-8">
+      <div className="max-w-6xl mx-auto relative z-10 space-y-8 text-slate-900">
         
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[10px] font-heading font-black uppercase tracking-widest text-slate-400">
-          <Link to="/" className="hover:text-blue-600 transition-colors">Home</Link>
+        <div className="flex items-center gap-2 text-[10px] font-heading font-black uppercase tracking-widest text-slate-400 md:text-slate-300">
+          <Link to="/" className="hover:text-blue-600 md:hover:text-cyan-300 transition-colors">Home</Link>
           <ChevronRight size={10} />
-          <Link to="/branches" className="hover:text-blue-600 transition-colors">Branches</Link>
+          <Link to="/branches" className="hover:text-blue-600 md:hover:text-cyan-300 transition-colors">Branches</Link>
           <ChevronRight size={10} />
-          <span className="text-slate-700">{currentBranchId.toUpperCase()}</span>
+          <span className="text-slate-700 md:text-white">{currentBranchId.toUpperCase()}</span>
         </div>
 
         {/* Branch Switcher Pill Bar */}

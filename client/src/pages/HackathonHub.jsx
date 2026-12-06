@@ -200,31 +200,31 @@ export default function HackathonHub() {
   const activeTabTitle = tabTitles[activeTab] || 'Hackathons & Fests';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-['Inter'] relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 md:bg-transparent text-slate-900 md:text-white font-['Inter'] relative overflow-hidden">
       <SEO 
         title={`${activeTabTitle} | Apna College Bihar`}
         description="Discover active online hackathons and GEC techfests in Bihar. Find coding teammates across colleges, get SIH preparation templates, and access prototyping resources."
         keywords="Bihar engineering hackathon, Smart India Hackathon GEC, GEC techfest, coding teammates Bihar, BEU hackathon, Apna College Bihar hackathon"
       />
       
-      {/* Background gradients */}
-      <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-indigo-600/10 via-transparent to-transparent pointer-events-none"></div>
+      {/* Background gradients (mobile only) */}
+      <div className="md:hidden absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-indigo-600/10 via-transparent to-transparent pointer-events-none"></div>
       
       <div className="max-w-7xl mx-auto px-4 py-8 relative z-10">
         
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 mb-6">
-          <Link to="/hub" className="hover:text-blue-500 transition-colors">Home</Link>
+        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 md:text-slate-300 mb-6">
+          <Link to="/hub" className="hover:text-blue-500 md:hover:text-cyan-300 transition-colors">Home</Link>
           <ChevronRight size={10} />
-          <span className="text-slate-700">Hackathon Portal</span>
+          <span className="text-slate-700 md:text-white">Hackathon Portal</span>
         </div>
 
         {/* Hero Header */}
-        <div className="bg-white backdrop-blur-md border border-slate-200 p-6 md:p-8 rounded-[2rem] shadow-2xl mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 p-6 md:p-8 rounded-[2rem] shadow-2xl mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="px-2.5 py-1 bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 rounded-lg text-[9px] font-black uppercase tracking-widest block w-fit mb-3">Innovation Hub</span>
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter text-slate-900 uppercase leading-none mb-3">Bihar Engineering Hackathon Hub</h1>
-            <p className="text-xs text-slate-500 font-semibold max-w-xl">Find teammates across Bihar GECs, register for coding fests, and master Smart India Hackathon (SIH) screening rounds.</p>
+            <span className="px-2.5 py-1 bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 md:text-cyan-300 rounded-lg text-[9px] font-black uppercase tracking-widest block w-fit mb-3">Innovation Hub</span>
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter text-slate-900 md:text-white uppercase leading-none mb-3">Bihar Engineering Hackathon Hub</h1>
+            <p className="text-xs text-slate-500 md:text-slate-300 font-semibold max-w-xl">Find teammates across Bihar GECs, register for coding fests, and master Smart India Hackathon (SIH) screening rounds.</p>
           </div>
           {activeTab === 'team' && (
             <button 
@@ -236,7 +236,7 @@ export default function HackathonHub() {
                   setShowForm(true);
                 }
               }} 
-              className="flex items-center gap-2 px-5 py-3.5 bg-blue-600 hover:bg-blue-500 text-slate-900 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all shadow-lg shadow-blue-500/20"
+              className="flex items-center gap-2 px-5 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-black text-[10px] uppercase tracking-widest transition-all shadow-lg shadow-blue-500/20"
             >
               <Plus size={14} /> Post Teammate Request
             </button>
@@ -244,15 +244,15 @@ export default function HackathonHub() {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex overflow-x-auto pb-1 mb-8 gap-2 border-b border-slate-200 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
+        <div className="flex overflow-x-auto pb-1 mb-8 gap-2 border-b border-slate-200 md:border-white/15 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent">
           {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-6 py-4 text-xs font-black uppercase tracking-widest rounded-t-xl transition-all whitespace-nowrap border-b-2 ${
                 activeTab === tab.id 
-                  ? 'bg-indigo-600/10 text-indigo-500 border-indigo-600' 
-                  : 'text-slate-500 border-transparent hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-indigo-600/10 md:bg-cyan-500/20 text-indigo-500 md:text-cyan-300 border-indigo-600 md:border-cyan-400' 
+                  : 'text-slate-500 md:text-slate-300 border-transparent hover:text-slate-900 md:hover:text-white hover:bg-slate-100 md:hover:bg-white/10'
               }`}
             >
               {tab.icon} {tab.name}

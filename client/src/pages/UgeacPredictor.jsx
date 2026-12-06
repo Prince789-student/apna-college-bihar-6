@@ -655,35 +655,35 @@ function UgeacPredictor() {
         {mode === 'guide' ? (
           <div className="space-y-12 animate-in fade-in">
              {/* Hero Info Banner */}
-             <div className="glass-panel border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-indigo-50/50 p-8 md:p-10 relative overflow-hidden shadow-xl">
+             <div className="glass-panel border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-indigo-50/50 md:bg-none p-8 md:p-10 relative overflow-hidden shadow-xl">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
                 <div className="max-w-3xl space-y-4 relative z-10">
-                   <h2 className="text-2xl md:text-4xl font-black text-slate-900 uppercase tracking-tight leading-tight">
+                   <h2 className="text-2xl md:text-4xl font-black text-slate-900 md:text-white uppercase tracking-tight leading-tight">
                       BCECEB Bihar Engineering <br className="hidden md:block" />
-                      <span className="text-indigo-600">Admission Counselling Guide</span>
+                      <span className="text-indigo-600 md:text-cyan-400">Admission Counselling Guide</span>
                    </h2>
-                   <p className="text-xs md:text-sm text-slate-600 font-medium leading-relaxed">
+                   <p className="text-xs md:text-sm text-slate-600 md:text-slate-300 font-medium leading-relaxed">
                       Complete official roadmap, eligibility criteria, category reservation matrix, and document checklist derived directly from the BCECEB UGEAC-2026 Prospectus.
                    </p>
                 </div>
 
                 {/* Important Dates Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-slate-200 relative z-10">
-                   <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Registration Starts</span>
-                      <span className="text-sm md:text-base font-black text-slate-900 uppercase tracking-tight block mt-1">13 May 2026</span>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-slate-200 md:border-white/15 relative z-10">
+                   <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 p-4 rounded-2xl shadow-sm">
+                      <span className="text-[10px] font-bold text-slate-500 md:text-slate-300 uppercase tracking-widest block">Registration Starts</span>
+                      <span className="text-sm md:text-base font-black text-slate-900 md:text-white uppercase tracking-tight block mt-1">13 May 2026</span>
                    </div>
-                   <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Registration Closes</span>
-                      <span className="text-sm md:text-base font-black text-slate-900 uppercase tracking-tight block mt-1">05 June 2026</span>
+                   <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 p-4 rounded-2xl shadow-sm">
+                      <span className="text-[10px] font-bold text-slate-500 md:text-slate-300 uppercase tracking-widest block">Registration Closes</span>
+                      <span className="text-sm md:text-base font-black text-slate-900 md:text-white uppercase tracking-tight block mt-1">05 June 2026</span>
                    </div>
-                   <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Merit List Publication</span>
-                      <span className="text-sm md:text-base font-black text-indigo-600 uppercase tracking-tight block mt-1">08 June 2026</span>
+                   <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 p-4 rounded-2xl shadow-sm">
+                      <span className="text-[10px] font-bold text-slate-500 md:text-slate-300 uppercase tracking-widest block">Merit List Publication</span>
+                      <span className="text-sm md:text-base font-black text-indigo-600 md:text-cyan-300 uppercase tracking-tight block mt-1">08 June 2026</span>
                    </div>
-                   <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Online Counselling</span>
-                      <span className="text-sm md:text-base font-black text-emerald-600 uppercase tracking-tight block mt-1">10 June 2026</span>
+                   <div className="bg-white md:bg-black/35 border border-slate-200 md:border-white/15 p-4 rounded-2xl shadow-sm">
+                      <span className="text-[10px] font-bold text-slate-500 md:text-slate-300 uppercase tracking-widest block">Online Counselling</span>
+                      <span className="text-sm md:text-base font-black text-emerald-600 md:text-emerald-300 uppercase tracking-tight block mt-1">10 June 2026</span>
                    </div>
                 </div>
              </div>
@@ -691,56 +691,56 @@ function UgeacPredictor() {
              {/* Two Column Grid: Eligibility & Fees */}
              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="glass-panel border-slate-200 space-y-6 shadow-xl bg-white p-8 rounded-[2.5rem]">
-                   <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                      <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center border border-indigo-100 text-indigo-600">
+                   <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
+                      <div className="w-10 h-10 bg-indigo-50 md:bg-cyan-500/20 rounded-xl flex items-center justify-center border border-indigo-100 md:border-cyan-400/30 text-indigo-600 md:text-cyan-300">
                          <GraduationCap size={20} />
                       </div>
                       <div>
-                         <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">Official Eligibility (Clause 5.1)</h3>
-                         <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">AICTE APH 2026-27 Norms</p>
+                         <h3 className="text-base font-black text-slate-900 md:text-white uppercase tracking-tight">Official Eligibility (Clause 5.1)</h3>
+                         <p className="text-[10px] font-bold text-indigo-600 md:text-cyan-300 uppercase tracking-widest">AICTE APH 2026-27 Norms</p>
                       </div>
                    </div>
-                   <ul className="space-y-4 text-xs font-medium text-slate-600 leading-relaxed">
-                      <li className="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                         <CheckCircle2 className="text-indigo-600 mt-0.5 shrink-0" size={16} />
-                         <span><strong className="text-slate-900">Academic Qualification:</strong> Passed 10+2 examination with Physics, Mathematics, and Chemistry/Computer Science/Electronics/IT/Biology/Informatics Practices/Vocational subjects.</span>
+                   <ul className="space-y-4 text-xs font-medium text-slate-600 md:text-slate-300 leading-relaxed">
+                      <li className="flex items-start gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-2xl border border-slate-100 md:border-white/10">
+                         <CheckCircle2 className="text-indigo-600 md:text-cyan-400 mt-0.5 shrink-0" size={16} />
+                         <span><strong className="text-slate-900 md:text-white">Academic Qualification:</strong> Passed 10+2 examination with Physics, Mathematics, and Chemistry/Computer Science/Electronics/IT/Biology/Informatics Practices/Vocational subjects.</span>
                       </li>
-                      <li className="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                         <CheckCircle2 className="text-indigo-600 mt-0.5 shrink-0" size={16} />
-                         <span><strong className="text-slate-900">Minimum Marks:</strong> Obtained at least 45% marks (40% marks in case of candidates belonging to reserved categories SC/ST/EBC/BC/RCG) in the above subjects taken together.</span>
+                      <li className="flex items-start gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-2xl border border-slate-100 md:border-white/10">
+                         <CheckCircle2 className="text-indigo-600 md:text-cyan-400 mt-0.5 shrink-0" size={16} />
+                         <span><strong className="text-slate-900 md:text-white">Minimum Marks:</strong> Obtained at least 45% marks (40% marks in case of candidates belonging to reserved categories SC/ST/EBC/BC/RCG) in the above subjects taken together.</span>
                       </li>
-                      <li className="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                         <CheckCircle2 className="text-indigo-600 mt-0.5 shrink-0" size={16} />
-                         <span><strong className="text-slate-900">Valid Entrance Score:</strong> Must possess a valid NTA JEE (Main) 2026 Paper-1 score for B.Tech admission (or NATA 2026 for B.Arch).</span>
+                      <li className="flex items-start gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-2xl border border-slate-100 md:border-white/10">
+                         <CheckCircle2 className="text-indigo-600 md:text-cyan-400 mt-0.5 shrink-0" size={16} />
+                         <span><strong className="text-slate-900 md:text-white">Valid Entrance Score:</strong> Must possess a valid NTA JEE (Main) 2026 Paper-1 score for B.Tech admission (or NATA 2026 for B.Arch).</span>
                       </li>
-                      <li className="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                         <CheckCircle2 className="text-indigo-600 mt-0.5 shrink-0" size={16} />
-                         <span><strong className="text-slate-900">Domicile Requirement:</strong> Must be a permanent resident of Bihar OR parents are serving employees of Bihar Govt / Central Govt posted in Bihar.</span>
+                      <li className="flex items-start gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-2xl border border-slate-100 md:border-white/10">
+                         <CheckCircle2 className="text-indigo-600 md:text-cyan-400 mt-0.5 shrink-0" size={16} />
+                         <span><strong className="text-slate-900 md:text-white">Domicile Requirement:</strong> Must be a permanent resident of Bihar OR parents are serving employees of Bihar Govt / Central Govt posted in Bihar.</span>
                       </li>
                    </ul>
                 </div>
 
                 <div className="glass-panel border-slate-200 space-y-6 flex flex-col justify-between shadow-xl bg-white p-8 rounded-[2.5rem]">
                    <div>
-                      <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                         <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center border border-emerald-100 text-emerald-600">
+                      <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
+                         <div className="w-10 h-10 bg-emerald-50 md:bg-emerald-500/20 rounded-xl flex items-center justify-center border border-emerald-100 md:border-emerald-400/30 text-emerald-600 md:text-emerald-300">
                             <Zap size={20} />
                          </div>
                          <div>
-                            <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">Registration Fees & Modes</h3>
-                            <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Non-Refundable Counselling Fee</p>
+                            <h3 className="text-base font-black text-slate-900 md:text-white uppercase tracking-tight">Registration Fees & Modes</h3>
+                            <p className="text-[10px] font-bold text-emerald-600 md:text-emerald-300 uppercase tracking-widest">Non-Refundable Counselling Fee</p>
                          </div>
                       </div>
                       <div className="grid grid-cols-2 gap-4 mt-6">
-                         <div className="bg-slate-50 border border-slate-100 p-6 rounded-2xl text-center space-y-2 shadow-sm">
-                            <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">General / BC / EBC</span>
-                            <span className="text-3xl font-[1000] text-slate-900 block">â‚¹1200</span>
-                            <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest block">Net Banking / UPI / Card</span>
+                         <div className="bg-slate-50 md:bg-black/30 border border-slate-100 md:border-white/10 p-6 rounded-2xl text-center space-y-2 shadow-sm">
+                            <span className="text-[10px] font-black text-slate-500 md:text-slate-300 uppercase tracking-widest block">General / BC / EBC</span>
+                            <span className="text-3xl font-[1000] text-slate-900 md:text-white block">₹1200</span>
+                            <span className="text-[9px] font-bold text-emerald-600 md:text-emerald-300 uppercase tracking-widest block">Net Banking / UPI / Card</span>
                          </div>
-                         <div className="bg-slate-50 border border-slate-100 p-6 rounded-2xl text-center space-y-2 shadow-sm">
-                            <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest block">SC / ST / DQ (PwD)</span>
-                            <span className="text-3xl font-[1000] text-indigo-600 block">â‚¹600</span>
-                            <span className="text-[9px] font-bold text-indigo-600 uppercase tracking-widest block">Net Banking / UPI / Card</span>
+                         <div className="bg-slate-50 md:bg-black/30 border border-slate-100 md:border-white/10 p-6 rounded-2xl text-center space-y-2 shadow-sm">
+                            <span className="text-[10px] font-black text-slate-500 md:text-slate-300 uppercase tracking-widest block">SC / ST / DQ (PwD)</span>
+                            <span className="text-3xl font-[1000] text-indigo-600 md:text-cyan-300 block">₹600</span>
+                            <span className="text-[9px] font-bold text-indigo-600 md:text-cyan-300 uppercase tracking-widest block">Net Banking / UPI / Card</span>
                          </div>
                       </div>
                    </div>
@@ -765,13 +765,13 @@ function UgeacPredictor() {
              {/* Two Column Grid: Steps & Documents */}
              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="glass-panel border-slate-200 space-y-6 shadow-xl bg-white p-8 rounded-[2.5rem]">
-                   <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                      <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center border border-indigo-100 text-indigo-600">
+                   <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
+                      <div className="w-10 h-10 bg-indigo-50 md:bg-cyan-500/20 rounded-xl flex items-center justify-center border border-indigo-100 md:border-cyan-400/30 text-indigo-600 md:text-cyan-300">
                          <Layers size={20} />
                       </div>
                       <div>
-                         <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">5-Step Counselling Roadmap</h3>
-                         <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">From Registration to College Admission</p>
+                         <h3 className="text-base font-black text-slate-900 md:text-white uppercase tracking-tight">5-Step Counselling Roadmap</h3>
+                         <p className="text-[10px] font-bold text-indigo-600 md:text-cyan-300 uppercase tracking-widest">From Registration to College Admission</p>
                       </div>
                    </div>
                    <div className="space-y-6 pt-2">
@@ -782,11 +782,11 @@ function UgeacPredictor() {
                          { step: "04", title: "Document Verification (DV)", desc: "Report physically to the designated Nodal Centre with all original certificates, allotment order, and 6 photographs." },
                          { step: "05", title: "Final Admission / Fee Payment", desc: "Complete the admission formalities at the allotted college by submitting the required verification slip and admission fees." }
                       ].map(s => (
-                         <div key={s.step} className="flex gap-5 items-start bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors shadow-sm">
-                            <div className="text-3xl font-[1000] text-indigo-600 font-mono leading-none pt-0.5">{s.step}</div>
+                         <div key={s.step} className="flex gap-5 items-start bg-slate-50 md:bg-black/30 p-5 rounded-2xl border border-slate-100 md:border-white/10 hover:border-indigo-200 md:hover:border-cyan-400/40 transition-colors shadow-sm">
+                            <div className="text-3xl font-[1000] text-indigo-600 md:text-cyan-400 font-mono leading-none pt-0.5">{s.step}</div>
                             <div className="space-y-1">
-                               <h4 className="text-slate-900 font-black text-xs uppercase tracking-wider">{s.title}</h4>
-                               <p className="text-xs text-slate-600 leading-relaxed font-medium">{s.desc}</p>
+                               <h4 className="text-slate-900 md:text-white font-black text-xs uppercase tracking-wider">{s.title}</h4>
+                               <p className="text-xs text-slate-600 md:text-slate-300 leading-relaxed font-medium">{s.desc}</p>
                             </div>
                          </div>
                       ))}
@@ -795,39 +795,39 @@ function UgeacPredictor() {
 
                 <div className="glass-panel border-slate-200 space-y-6 flex flex-col justify-between shadow-xl bg-white p-8 rounded-[2.5rem]">
                    <div>
-                      <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                         <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center border border-emerald-100 text-emerald-600">
+                      <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
+                         <div className="w-10 h-10 bg-emerald-50 md:bg-emerald-500/20 rounded-xl flex items-center justify-center border border-emerald-100 md:border-emerald-400/30 text-emerald-600 md:text-emerald-300">
                             <ShieldCheck size={20} />
                          </div>
                          <div>
-                             <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">Mandatory Document Checklist</h3>
-                            <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Originals Required at Nodal Centre</p>
+                             <h3 className="text-base font-black text-slate-900 md:text-white uppercase tracking-tight">Mandatory Document Checklist</h3>
+                            <p className="text-[10px] font-bold text-emerald-600 md:text-emerald-300 uppercase tracking-widest">Originals Required at Nodal Centre</p>
                          </div>
                       </div>
-                      <ul className="space-y-3.5 text-xs font-medium text-slate-600 pt-6">
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">Application Form:</span> Downloaded Print of Online Filled Application Form (Part A & Part B)</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">Rank Card:</span> UGEAC 2026 Official Rank Card</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">JEE Score:</span> JEE Main 2026 Admit Card & NTA Score Card</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">10th Certificate:</span> Class 10th Marksheet, Passing Certificate & Admit Card (for Age Proof)</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">12th Certificate:</span> Class 12th (Intermediate) Marksheet & Passing Certificate</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">Domicile:</span> Bihar Permanent Residence (Domicile) Certificate</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">Caste Certificate:</span> Caste / Category Certificate (SC/ST/BC/EBC/EWS) issued by CO/SDO</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">Photographs:</span> Six Copies of Passport Size Photographs (same as pasted on JEE Main Admit Card)</li>
-                         <li className="flex items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm"><CheckCircle2 className="text-emerald-600 shrink-0" size={18} /> <span className="text-slate-900 font-bold">ID & Allotment:</span> Aadhar Card & Allotment Order (3 copies)</li>
+                      <ul className="space-y-3.5 text-xs font-medium text-slate-600 md:text-slate-300 pt-6">
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">Application Form:</span> Downloaded Print of Online Filled Application Form (Part A & Part B)</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">Rank Card:</span> UGEAC 2026 Official Rank Card</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">JEE Score:</span> JEE Main 2026 Admit Card & NTA Score Card</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">10th Certificate:</span> Class 10th Marksheet, Passing Certificate & Admit Card (for Age Proof)</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">12th Certificate:</span> Class 12th (Intermediate) Marksheet & Passing Certificate</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">Domicile:</span> Bihar Permanent Residence (Domicile) Certificate</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">Caste Certificate:</span> Caste / Category Certificate (SC/ST/BC/EBC/EWS) issued by CO/SDO</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">Photographs:</span> Six Copies of Passport Size Photographs (same as pasted on JEE Main Admit Card)</li>
+                         <li className="flex items-center gap-3 bg-slate-50 md:bg-black/30 p-4 rounded-xl border border-slate-100 md:border-white/10 shadow-sm"><CheckCircle2 className="text-emerald-600 md:text-emerald-400 shrink-0" size={18} /> <span className="text-slate-900 md:text-white font-bold">ID & Allotment:</span> Aadhar Card & Allotment Order (3 copies)</li>
                       </ul>
                    </div>
                 </div>
              </div>
 
              {/* Live Support Banner */}
-             <div className="glass-panel border-emerald-200 bg-emerald-50/50 p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+             <div className="glass-panel border-emerald-200 bg-emerald-50/50 md:bg-none p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
                 <div className="flex items-center gap-6">
-                   <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center border border-emerald-200 shadow-inner">
-                      <Send size={32} className="text-emerald-600" />
+                   <div className="w-16 h-16 bg-emerald-100 md:bg-emerald-500/20 rounded-2xl flex items-center justify-center border border-emerald-200 md:border-emerald-400/30 shadow-inner">
+                      <Send size={32} className="text-emerald-600 md:text-emerald-400" />
                    </div>
                    <div>
-                      <h3 className="text-xl font-black text-slate-900 uppercase tracking-tighter">Live Support Community</h3>
-                      <p className="text-[10px] text-slate-600 font-bold uppercase tracking-widest mt-1">Join 5000+ Bihar Students for Real-time Help</p>
+                      <h3 className="text-xl font-black text-slate-900 md:text-white uppercase tracking-tighter">Live Support Community</h3>
+                      <p className="text-[10px] text-slate-600 md:text-slate-300 font-bold uppercase tracking-widest mt-1">Join 5000+ Bihar Students for Real-time Help</p>
                    </div>
                 </div>
                 <div className="flex gap-4 w-full md:w-auto">
@@ -839,13 +839,13 @@ function UgeacPredictor() {
         ) : mode === 'predictor' ? (
           <div className="space-y-8 animate-in fade-in max-w-4xl mx-auto">
              <div className="glass-panel bg-white border-slate-200 p-8 rounded-[2.5rem] shadow-xl space-y-6">
-                <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                   <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center border border-indigo-100 text-indigo-600">
+                <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
+                   <div className="w-10 h-10 bg-indigo-50 md:bg-cyan-500/20 rounded-xl flex items-center justify-center border border-indigo-100 md:border-cyan-400/30 text-indigo-600 md:text-cyan-300">
                       <Calculator size={20} />
                    </div>
                    <div>
-                      <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">UGEAC Rank Predictor</h3>
-                      <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Predict your State & Category Merit Ranks</p>
+                      <h3 className="text-base font-black text-slate-900 md:text-white uppercase tracking-tight">UGEAC Rank Predictor</h3>
+                      <p className="text-[10px] font-bold text-indigo-600 md:text-cyan-300 uppercase tracking-widest">Predict your State & Category Merit Ranks</p>
                    </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -974,9 +974,9 @@ function UgeacPredictor() {
                  <h2 className="section-title text-indigo-600"><Calculator size={18} /> Candidate Info</h2>
                                  <div className="space-y-6">
                     {/* Information Guide Card */}
-                    <div className="flex items-start gap-2.5 p-3.5 bg-indigo-50 border border-indigo-100 rounded-2xl shadow-sm">
-                      <Info size={16} className="text-indigo-600 shrink-0 mt-0.5" />
-                      <p className="text-[10px] text-indigo-750 font-bold uppercase tracking-wider leading-relaxed">
+                    <div className="flex items-start gap-2.5 p-3.5 bg-indigo-50 md:bg-cyan-500/15 border border-indigo-100 md:border-cyan-400/30 rounded-2xl shadow-sm">
+                      <Info size={16} className="text-indigo-600 md:text-cyan-300 shrink-0 mt-0.5" />
+                      <p className="text-[10px] text-indigo-750 md:text-cyan-100 font-bold uppercase tracking-wider leading-relaxed">
                         Enter your UGEAC State Merit Rank (UR Rank) and Category Rank to calculate college admission chances.
                       </p>
                     </div>
@@ -1090,25 +1090,25 @@ function UgeacPredictor() {
                    
                    <div className="mb-6">
                       <label className="premium-label">Result Sorting Priority</label>
-                      <div className="flex bg-slate-100 p-1 rounded-xl gap-1">
-                         <button onClick={() => setFinderPriority('college')} className={`flex-1 py-2 text-[9px] font-black uppercase rounded-lg transition-all ${finderPriority === 'college' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:bg-white'}`}>Prefer College</button>
-                         <button onClick={() => setFinderPriority('branch')} className={`flex-1 py-2 text-[9px] font-black uppercase rounded-lg transition-all ${finderPriority === 'branch' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:bg-white'}`}>Prefer Branch</button>
+                      <div className="flex bg-slate-100 md:bg-black/40 p-1 rounded-xl gap-1">
+                         <button onClick={() => setFinderPriority('college')} className={`flex-1 py-2 text-[9px] font-black uppercase rounded-lg transition-all ${finderPriority === 'college' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 md:text-slate-300 hover:bg-white md:hover:bg-white/10'}`}>Prefer College</button>
+                         <button onClick={() => setFinderPriority('branch')} className={`flex-1 py-2 text-[9px] font-black uppercase rounded-lg transition-all ${finderPriority === 'branch' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 md:text-slate-300 hover:bg-white md:hover:bg-white/10'}`}>Prefer Branch</button>
                       </div>
                    </div>
 
                    <div className="space-y-4">
                       <div>
                         <label className="premium-label">Institutes Selection</label>
-                        <button onClick={() => setIsFinderCollegeOpen(true)} className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 rounded-2xl text-slate-600 hover:border-indigo-500/30 transition-all group shadow-sm">
+                        <button onClick={() => setIsFinderCollegeOpen(true)} className="w-full flex items-center justify-between p-4 bg-white md:bg-black/40 border border-slate-200 md:border-white/15 rounded-2xl text-slate-600 md:text-slate-200 hover:border-indigo-500/30 md:hover:border-cyan-400/50 transition-all group shadow-sm">
                            <span className="text-[10px] font-black uppercase tracking-widest">{targetColleges.length > 0 ? `${targetColleges.length} Selected` : 'All Institutes'}</span>
-                           <Building2 size={14} className="group-hover:text-indigo-600 transition-colors" />
+                           <Building2 size={14} className="group-hover:text-indigo-600 md:group-hover:text-cyan-400 transition-colors" />
                         </button>
                       </div>
                       <div>
                         <label className="premium-label">Branch Filtering</label>
-                        <button onClick={() => setIsFinderBranchOpen(true)} className="w-full flex items-center justify-between p-4 bg-white border border-slate-200 rounded-2xl text-slate-600 hover:border-indigo-500/30 transition-all group shadow-sm">
+                        <button onClick={() => setIsFinderBranchOpen(true)} className="w-full flex items-center justify-between p-4 bg-white md:bg-black/40 border border-slate-200 md:border-white/15 rounded-2xl text-slate-600 md:text-slate-200 hover:border-indigo-500/30 md:hover:border-cyan-400/50 transition-all group shadow-sm">
                            <span className="text-[10px] font-black uppercase tracking-widest">{targetBranches.length > 0 ? `${targetBranches.length} Selected` : 'All Branches'}</span>
-                           <GraduationCap size={14} className="group-hover:text-indigo-600 transition-colors" />
+                           <GraduationCap size={14} className="group-hover:text-indigo-600 md:group-hover:text-cyan-400 transition-colors" />
                         </button>
                       </div>
                    </div>
@@ -1165,10 +1165,10 @@ function UgeacPredictor() {
            <div className="lg:col-span-8">
               {!hasPredicted && mode !== 'wizard' ? (
                  <div className="empty-state">
-                    <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-indigo-100">
-                      <ShieldCheck size={40} className="text-indigo-600" />
+                    <div className="w-20 h-20 bg-indigo-50 md:bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border border-indigo-100 md:border-cyan-400/30">
+                      <ShieldCheck size={40} className="text-indigo-600 md:text-cyan-400" />
                     </div>
-                    <h3 className="text-slate-900">Analysis Ready</h3>
+                    <h3 className="text-slate-900 md:text-white">Analysis Ready</h3>
                     <p>Enter your credentials to evaluate 38+ Bihar Engineering Colleges instantly.</p>
                  </div>
               ) : (
@@ -1511,8 +1511,8 @@ function UgeacPredictor() {
       )}
       
       {/* ── Educational SEO Content ── */}
-      <div className="bg-white p-8 md:p-12 rounded-[2.5rem] border border-slate-200/50 mt-12 mx-auto max-w-4xl prose prose-slate max-w-none shadow-sm mb-12 text-left">
-        <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-4">Ultimate UGEAC College Predictor Tool for BCECEB Counselling</h2>
+      <div className="bg-white md:bg-black/35 p-8 md:p-12 rounded-[2.5rem] border border-slate-200/50 md:border-white/15 mt-12 mx-auto max-w-4xl prose prose-slate md:prose-invert max-w-none shadow-sm mb-12 text-left">
+        <h2 className="text-2xl font-black text-slate-900 md:text-white uppercase tracking-tighter mb-4">Ultimate UGEAC College Predictor Tool for BCECEB Counselling</h2>
         <p>
           The <strong>UGEAC College Predictor</strong> is an advanced, data-driven tool designed specifically for Bihar Engineering aspirants. It utilizes official UGEAC cutoff data from previous counseling years (2024, 2025) released by BCECEB to estimate your chances of admission into all 38+ Government Engineering Colleges (GECs) in Bihar, based entirely on your JEE Main AIR (All India Rank).
         </p>

@@ -36,7 +36,7 @@ export default function CollegeDirectory() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-['Inter'] relative overflow-hidden">
+    <div className="min-h-screen bg-[#f8fafc] md:bg-transparent md:text-white font-['Inter'] relative overflow-hidden">
       <SEO 
         title="38+ Bihar Government Engineering Colleges | BEU List | Apna College Bihar"
         description="Complete list of all 38 government engineering colleges in Bihar. View UGEAC cutoffs, fees, placements, and campus details for MIT, BCE, GCE and all GECs."
@@ -44,7 +44,7 @@ export default function CollegeDirectory() {
         schema={[seoSchema]}
       />
 
-      <section className="bg-slate-900 pt-24 pb-20 px-6 md:px-16 relative overflow-hidden">
+      <section className="bg-slate-900 md:bg-black/40 border-b border-transparent md:border-white/10 pt-24 pb-20 px-6 md:px-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-10"></div>
         <div className="container mx-auto max-w-6xl relative z-10 text-center">
           <span className="px-4 py-1.5 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-full text-[10px] font-black uppercase tracking-widest inline-flex items-center gap-2 mb-6">
@@ -74,7 +74,7 @@ export default function CollegeDirectory() {
       <section className="py-16 px-6 md:px-16">
         <div className="container mx-auto max-w-6xl">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-lg font-[1000] text-slate-900 uppercase tracking-tighter">
+            <h2 className="text-lg font-[1000] text-slate-900 md:text-white uppercase tracking-tighter">
               Showing {filteredColleges.length} Colleges
             </h2>
           </div>
@@ -82,7 +82,7 @@ export default function CollegeDirectory() {
           {filteredColleges.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredColleges.map(([slug, college]) => (
-                <Link to={`/college/${slug}`} key={slug} className="group bg-white rounded-[2rem] border border-slate-200 hover:border-blue-500/50 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                <Link to={`/college/${slug}`} key={slug} className="group bg-white md:bg-black/35 rounded-[2rem] border border-slate-200 md:border-white/15 hover:border-blue-500/50 md:hover:border-cyan-400/60 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
                   <div className="h-48 overflow-hidden relative">
                     <img 
                       src={college.gallery?.[0] || '/logo-acb.png'} 
@@ -109,27 +109,27 @@ export default function CollegeDirectory() {
                         />
                       </div>
                       <div>
-                        <h3 className="font-[900] text-slate-900 uppercase tracking-tight text-[15px] leading-tight group-hover:text-blue-600 transition-colors line-clamp-2">
+                        <h3 className="font-[900] text-slate-900 md:text-white uppercase tracking-tight text-[15px] leading-tight group-hover:text-blue-600 md:group-hover:text-cyan-300 transition-colors line-clamp-2">
                           {college.name}
                         </h3>
                       </div>
                     </div>
 
                     <div className="space-y-2 mb-6">
-                       <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                       <div className="flex items-center gap-2 text-xs font-bold text-slate-500 md:text-slate-300">
                          <MapPin size={14} className="text-rose-500"/> {college.location}
                        </div>
-                       <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-                         <Layers size={14} className="text-blue-500"/> {college.branches?.length || 4} B.Tech Branches
+                       <div className="flex items-center gap-2 text-xs font-bold text-slate-500 md:text-slate-300">
+                         <Layers size={14} className="text-blue-500 md:text-cyan-400"/> {college.branches?.length || 4} B.Tech Branches
                        </div>
-                       <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-                         <CheckCircle size={14} className="text-emerald-500"/> {college.approval}
+                       <div className="flex items-center gap-2 text-xs font-bold text-slate-500 md:text-slate-300">
+                         <CheckCircle size={14} className="text-emerald-500 md:text-emerald-400"/> {college.approval}
                        </div>
                     </div>
 
-                    <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-blue-600">
+                    <div className="mt-auto pt-4 border-t border-slate-100 md:border-white/10 flex items-center justify-between text-blue-600 md:text-cyan-300">
                       <span className="text-[10px] font-black uppercase tracking-widest">View Profile</span>
-                      <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                      <div className="w-8 h-8 rounded-full bg-blue-50 md:bg-white/10 flex items-center justify-center group-hover:bg-blue-600 md:group-hover:bg-cyan-500 group-hover:text-white transition-colors">
                         <ChevronRight size={16} />
                       </div>
                     </div>
@@ -138,19 +138,19 @@ export default function CollegeDirectory() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-20 bg-white rounded-3xl border border-slate-200">
-              <Building2 size={48} className="text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-[1000] text-slate-900 uppercase tracking-tight">No Colleges Found</h3>
-              <p className="text-slate-500 text-sm font-medium mt-2">Try adjusting your search keywords.</p>
+            <div className="text-center py-20 bg-white md:bg-black/35 rounded-3xl border border-slate-200 md:border-white/15">
+              <Building2 size={48} className="text-slate-300 md:text-slate-500 mx-auto mb-4" />
+              <h3 className="text-xl font-[1000] text-slate-900 md:text-white uppercase tracking-tight">No Colleges Found</h3>
+              <p className="text-slate-500 md:text-slate-300 text-sm font-medium mt-2">Try adjusting your search keywords.</p>
             </div>
           )}
         </div>
       </section>
 
       {/* ── Educational SEO Content ── */}
-      <section className="py-16 px-6 md:px-12 bg-white border-t border-slate-200">
-        <div className="container mx-auto max-w-5xl prose prose-slate max-w-none text-left">
-          <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tighter mb-4">Complete Directory of Bihar Engineering Colleges</h2>
+      <section className="py-16 px-6 md:px-12 bg-white md:bg-black/35 border-t border-slate-200 md:border-white/15">
+        <div className="container mx-auto max-w-5xl prose prose-slate md:prose-invert max-w-none text-left">
+          <h2 className="text-2xl md:text-3xl font-black text-slate-900 md:text-white uppercase tracking-tighter mb-4">Complete Directory of Bihar Engineering Colleges</h2>
           <p>
             Welcome to the most comprehensive and updated directory of <strong>Engineering Colleges under Bihar Engineering University (BEU)</strong>. Whether you are a JEE Main aspirant preparing for UGEAC Counselling or a parent looking for the best technical institutions in Bihar, this directory provides detailed, verified profiles of all 38+ Government Engineering Colleges (GECs) and private institutes affiliated with BEU and approved by AICTE.
           </p>

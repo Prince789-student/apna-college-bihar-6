@@ -220,7 +220,7 @@ export default function CollegeProfile() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-['Inter']">
+    <div className="min-h-screen bg-[#f8fafc] md:bg-transparent font-['Inter']">
       <SEO 
         title={`${college.name} - Admission, Cutoff, Fees & Placement | Apna College Bihar`}
         description={college.description}
@@ -232,7 +232,7 @@ export default function CollegeProfile() {
       {/* ═══════════════════════════════════════════ */}
       {/* 1. HERO SECTION */}
       {/* ═══════════════════════════════════════════ */}
-      <section className="bg-slate-900 pt-24 pb-20 px-6 md:px-16 relative overflow-hidden">
+      <section className="bg-slate-900 md:bg-black/40 border-b border-transparent md:border-white/10 pt-24 pb-20 px-6 md:px-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-10"></div>
         <div className="container mx-auto max-w-6xl relative z-10">
           

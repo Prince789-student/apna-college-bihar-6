@@ -32,18 +32,18 @@ const LectureFinder = () => {
         keywords="BEU video lectures, engineering lectures, Apna College Bihar, BEU syllabus, B.Tech lectures, unit-wise videos, engineering physics, basic electrical"
       />
       
-      <div className="min-h-screen bg-slate-50 pb-24 text-slate-900">
+      <div className="min-h-screen bg-slate-50 md:bg-transparent pb-24 text-slate-900">
         {/* Header Section */}
-        <div className="bg-white border-b border-slate-200 pt-12 pb-8 px-4 sm:px-6 lg:px-8 shadow-sm">
+        <div className="bg-white md:bg-black/35 border-b border-slate-200 md:border-white/15 md:rounded-3xl pt-12 pb-8 px-4 sm:px-6 lg:px-8 shadow-sm">
           <div className="max-w-5xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-black uppercase tracking-widest mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 md:bg-cyan-500/20 border border-blue-200 md:border-cyan-400/30 text-blue-700 md:text-cyan-300 text-xs font-black uppercase tracking-widest mb-4">
               <Youtube size={14} /> Smart Study Tool
             </div>
-            <h1 className="text-3xl font-black text-slate-900 uppercase tracking-tight sm:text-5xl md:text-6xl flex flex-col">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">BEU Lecture</span>
-              <span className="text-slate-800">Finder</span>
+            <h1 className="text-3xl font-black text-slate-900 md:text-white uppercase tracking-tight sm:text-5xl md:text-6xl flex flex-col">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 md:from-cyan-400 md:to-blue-400">BEU Lecture</span>
+              <span className="text-slate-800 md:text-white">Finder</span>
             </h1>
-            <p className="max-w-2xl text-lg text-slate-600 font-medium">
+            <p className="max-w-2xl text-lg text-slate-600 md:text-slate-300 font-medium">
               Find exact topic-wise video lectures for your Bihar Engineering University syllabus. Stop wasting hours searching YouTube for specific engineering topics.
             </p>
             

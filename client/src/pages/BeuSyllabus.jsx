@@ -1087,11 +1087,11 @@ export default function BeuSyllabus() {
       <div className={`max-w-4xl mx-auto mt-3 md:mt-5 relative z-20 ${selectedBranch && !selectedSem ? 'min-h-[62vh] flex flex-col justify-center' : ''}`}>
 
         {/* Step-by-Step Shortcut Flow: Branch -> 8 Semesters -> Syllabus (Matches Notes) */}
-        <div className="bg-white text-slate-900 p-4 sm:p-6 rounded-[2rem] shadow-xl border border-slate-100 mb-6 space-y-5">
+        <div className="bg-white md:bg-black/35 text-slate-900 md:text-white p-4 sm:p-6 rounded-[2rem] shadow-xl border border-slate-100 md:border-white/15 mb-6 space-y-5">
           {!selectedBranch ? (
             /* STEP 1: Select Branch */
             <div>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 px-1">
+              <p className="text-[10px] font-black text-slate-400 md:text-cyan-300 uppercase tracking-widest mb-3 px-1">
                 Step 1 • Select Your Engineering Branch
               </p>
               <BranchShortcutGrid
@@ -1387,51 +1387,51 @@ export default function BeuSyllabus() {
       </div>
 
       {/* ── Educational SEO Content ── */}
-      <div className="bg-white p-8 md:p-12 rounded-[2.5rem] border border-slate-200/50 mt-12 max-w-4xl mx-auto prose prose-slate max-w-none shadow-sm mb-12 relative z-20 text-left">
-        <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tighter mb-6">Official Bihar Engineering University (BEU) {selectedBranch ? branches.find(b => b.id === selectedBranch)?.label + ' ' : ''}{selectedSem ? semesters.find(s => s.id === selectedSem)?.label + ' ' : ''}B.Tech Syllabus</h2>
+      <div className="bg-white md:bg-black/35 p-8 md:p-12 rounded-[2.5rem] border border-slate-200/50 md:border-white/15 mt-12 max-w-4xl mx-auto prose prose-slate md:prose-invert max-w-none shadow-sm mb-12 relative z-20 text-left">
+        <h2 className="text-2xl md:text-3xl font-black text-slate-900 md:text-white uppercase tracking-tighter mb-6">Official Bihar Engineering University (BEU) {selectedBranch ? branches.find(b => b.id === selectedBranch)?.label + ' ' : ''}{selectedSem ? semesters.find(s => s.id === selectedSem)?.label + ' ' : ''}B.Tech Syllabus</h2>
         
-        <p className="text-slate-700 text-lg leading-relaxed mb-6">
-          Welcome to the most advanced and user-friendly syllabus tracking tool for the <strong>B.Tech Syllabus under Bihar Engineering University (BEU) {selectedBranch ? `for ${branches.find(b => b.id === selectedBranch)?.label} ` : ''}{selectedSem ? semesters.find(s => s.id === selectedSem)?.label : ''}</strong>. Whether you are a first-year student navigating the common curriculum or a final-year senior preparing for specialized electives, our platform provides a smart, interactive syllabus tracker. We have painstakingly digitized the massive, hard-to-read official PDF syllabus files into a trackable checklist so you never miss an important academic topic or module during your exam preparation.
+        <p className="text-slate-700 md:text-slate-200 text-lg leading-relaxed mb-6">
+          Welcome to the most advanced and user-friendly syllabus tracking tool for the <strong className="md:text-cyan-300">B.Tech Syllabus under Bihar Engineering University (BEU) {selectedBranch ? `for ${branches.find(b => b.id === selectedBranch)?.label} ` : ''}{selectedSem ? semesters.find(s => s.id === selectedSem)?.label : ''}</strong>. Whether you are a first-year student navigating the common curriculum or a final-year senior preparing for specialized electives, our platform provides a smart, interactive syllabus tracker. We have painstakingly digitized the massive, hard-to-read official PDF syllabus files into a trackable checklist so you never miss an important academic topic or module during your exam preparation.
         </p>
 
-        <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-2xl my-8">
-          <h3 className="text-xl font-bold text-blue-900 mt-0 mb-3">Why is Following the BEU Syllabus Strictly Necessary for {selectedBranch ? branches.find(b => b.id === selectedBranch)?.label : 'Engineering'}?</h3>
-          <p className="text-blue-800 mb-0">
+        <div className="bg-blue-50 md:bg-cyan-950/50 border-l-4 border-blue-500 md:border-cyan-400 p-6 rounded-r-2xl my-8">
+          <h3 className="text-xl font-bold text-blue-900 md:text-cyan-300 mt-0 mb-3">Why is Following the BEU Syllabus Strictly Necessary for {selectedBranch ? branches.find(b => b.id === selectedBranch)?.label : 'Engineering'}?</h3>
+          <p className="text-blue-800 md:text-slate-200 mb-0">
             BEU adheres rigidly to the AICTE model curriculum across all 38+ engineering colleges in Bihar, including BCE, MIT, DCE, and others. The {selectedSem ? semesters.find(s => s.id === selectedSem)?.label + ' ' : ''}End Semester examination question papers (worth 70 external marks) are framed exactly according to the module weightage and specific topics explicitly listed in the official syllabus. Studying topics out of the syllabus is a massive waste of your limited study time. By tracking your academic progress using our tool, you ensure that you comprehensively cover 100% of the topics that will appear in your exams. For maximum scoring potential, we highly advise combining your syllabus tracking with our curated BEU Notes and PYQs.
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold text-slate-800 mt-10 mb-5">How to Use the Smart Syllabus Tracker Effectively</h3>
-        <p className="text-slate-700 mb-4">
+        <h3 className="text-2xl font-bold text-slate-800 md:text-white mt-10 mb-5">How to Use the Smart Syllabus Tracker Effectively</h3>
+        <p className="text-slate-700 md:text-slate-200 mb-4">
           Our tracker is designed to keep you organized and motivated:
         </p>
-        <ol className="space-y-4 text-slate-700 mb-8">
-          <li><strong>Step 1: Branch Selection</strong> - Select your specific Engineering Branch from the dropdown (e.g., Computer Science Engineering (CSE), Civil, Mechanical, Electrical, ECE, AI, Data Science).</li>
-          <li><strong>Step 2: Semester Selection</strong> - Choose your current Semester (Sem 1 to Sem 8) to load your specific curriculum.</li>
-          <li><strong>Step 3: Explore Subjects</strong> - Click on any theory or lab subject (e.g., Physics, Engineering Chemistry, Data Structures, Machine Learning) to expand the units and see the highly detailed chapter-wise topics breakdown.</li>
-          <li><strong>Step 4: Track Progress</strong> - Click the checkboxes next to topics as you study and master them. Watch your real-time progress bar increase, which provides psychological momentum and keeps you on track for your End Semester Exams.</li>
+        <ol className="space-y-4 text-slate-700 md:text-slate-200 mb-8">
+          <li><strong className="md:text-cyan-300">Step 1: Branch Selection</strong> - Select your specific Engineering Branch from the dropdown (e.g., Computer Science Engineering (CSE), Civil, Mechanical, Electrical, ECE, AI, Data Science).</li>
+          <li><strong className="md:text-cyan-300">Step 2: Semester Selection</strong> - Choose your current Semester (Sem 1 to Sem 8) to load your specific curriculum.</li>
+          <li><strong className="md:text-cyan-300">Step 3: Explore Subjects</strong> - Click on any theory or lab subject (e.g., Physics, Engineering Chemistry, Data Structures, Machine Learning) to expand the units and see the highly detailed chapter-wise topics breakdown.</li>
+          <li><strong className="md:text-cyan-300">Step 4: Track Progress</strong> - Click the checkboxes next to topics as you study and master them. Watch your real-time progress bar increase, which provides psychological momentum and keeps you on track for your End Semester Exams.</li>
         </ol>
 
-        <h3 className="text-2xl font-bold text-slate-800 mt-10 mb-6">Frequently Asked Questions (FAQs)</h3>
+        <h3 className="text-2xl font-bold text-slate-800 md:text-white mt-10 mb-6">Frequently Asked Questions (FAQs)</h3>
         
         <div className="space-y-6">
-          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-            <h4 className="text-lg font-bold text-slate-900 mb-2">Can I Download the BEU {selectedBranch ? branches.find(b => b.id === selectedBranch)?.label : ''} Syllabus as a PDF?</h4>
-            <p className="text-slate-600 mb-0">
-              Yes! We understand that sometimes you need physical copies or offline access. We have built a custom, high-speed PDF generator specifically for BEU students. Once you select your branch and semester, simply click the <strong>Download PDF</strong> button at the top of the tracker page. It will instantly generate a clean, well-formatted, and branded PDF of your exact syllabus that you can print out or save to your mobile device.
+          <div className="bg-slate-50 md:bg-black/40 p-6 rounded-2xl border border-slate-100 md:border-white/15">
+            <h4 className="text-lg font-bold text-slate-900 md:text-white mb-2">Can I Download the BEU {selectedBranch ? branches.find(b => b.id === selectedBranch)?.label : ''} Syllabus as a PDF?</h4>
+            <p className="text-slate-600 md:text-slate-300 mb-0">
+              Yes! We understand that sometimes you need physical copies or offline access. We have built a custom, high-speed PDF generator specifically for BEU students. Once you select your branch and semester, simply click the <strong className="text-slate-900 md:text-cyan-300">Download PDF</strong> button at the top of the tracker page. It will instantly generate a clean, well-formatted, and branded PDF of your exact syllabus that you can print out or save to your mobile device.
             </p>
           </div>
 
-          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-            <h4 className="text-lg font-bold text-slate-900 mb-2">Is this {selectedSem ? semesters.find(s => s.id === selectedSem)?.label : ''} syllabus up to date with the latest AICTE guidelines?</h4>
-            <p className="text-slate-600 mb-0">
+          <div className="bg-slate-50 md:bg-black/40 p-6 rounded-2xl border border-slate-100 md:border-white/15">
+            <h4 className="text-lg font-bold text-slate-900 md:text-white mb-2">Is this {selectedSem ? semesters.find(s => s.id === selectedSem)?.label : ''} syllabus up to date with the latest AICTE guidelines?</h4>
+            <p className="text-slate-600 md:text-slate-300 mb-0">
               Absolutely. We continuously monitor official university announcements and AICTE curriculum revisions. Whenever the Bihar Engineering University introduces a syllabus change (such as the recent updates to emerging branches like AI/ML and Data Science), our academic team immediately digitizes the new curriculum and pushes it live to our tracker. You can always trust that you are studying the correct material.
             </p>
           </div>
           
-          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
-            <h4 className="text-lg font-bold text-slate-900 mb-2">How does the Credit System (L-T-P) work?</h4>
-            <p className="text-slate-600 mb-0">
+          <div className="bg-slate-50 md:bg-black/40 p-6 rounded-2xl border border-slate-100 md:border-white/15">
+            <h4 className="text-lg font-bold text-slate-900 md:text-white mb-2">How does the Credit System (L-T-P) work?</h4>
+            <p className="text-slate-600 md:text-slate-300 mb-0">
               In the syllabus, you will see 'L-T-P' which stands for Lectures, Tutorials, and Practicals per week. The number of credits a subject carries determines its weightage in your overall SGPA/CGPA calculation. A 4-credit theory subject heavily impacts your grade compared to a 1-credit lab. Always prioritize high-credit subjects during your exam preparation!
             </p>
           </div>
