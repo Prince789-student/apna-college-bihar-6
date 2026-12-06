@@ -4,7 +4,7 @@ import {
   ChevronLeft, Shield, Timer, X, LayoutDashboard, Library, BookOpen, Calendar, 
   Clock, FileText, GraduationCap, Calculator, User, LogOut, Menu, UserCheck, 
   Flame, Send, ChevronDown, Globe, Award, Link2, ArrowRight, UserX, Youtube,
-  Layers, Download, Sparkles, Building2, Smartphone, Laptop, Copy, Heart
+  Layers, Download, Sparkles, Building2, Smartphone, Laptop, Copy, Heart, Bell, Users
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStudy } from '../context/StudyContext';
@@ -19,7 +19,6 @@ import { getFirebaseMessaging, VAPID_KEY, db } from '../firebase';
 import SEO from '../components/SEO';
 import Footer from '../components/Footer';
 import MobileBottomNav from '../components/MobileBottomNav';
-import BrandFilmBackground from '../components/BrandFilmBackground';
 import { toast } from 'react-hot-toast';
 
 export default function DashboardLayout() {
@@ -90,7 +89,7 @@ export default function DashboardLayout() {
     if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('standalone') === 'true') {
       try { sessionStorage.setItem('standalone', 'true'); } catch {}
     }
-    if (isMobileApp) {
+    if (isMobileScreen) {
       document.body.classList.add('app-light-mode');
     } else {
       document.body.classList.remove('app-light-mode');
@@ -98,7 +97,7 @@ export default function DashboardLayout() {
     return () => {
       document.body.classList.remove('app-light-mode');
     };
-  }, [isMobileApp]);
+  }, [isMobileScreen]);
 
   useEffect(() => {
     if (isNative) {
@@ -157,6 +156,7 @@ export default function DashboardLayout() {
         { name: 'Focus Study Timer', path: '/study', icon: <Timer size={16} /> },
         { name: 'Scientific Calc', path: '/calculator', icon: <Calculator size={16} /> },
         { name: 'Study Resources', path: '/study-resources', icon: <Link2 size={16} /> },
+        { name: 'GATE 2027 Hub', path: '/gate', icon: <GraduationCap size={16} /> },
         { name: 'Blog & Guidance', path: '/blog', icon: <FileText size={16} /> },
         ...(!isNative ? [{ name: 'Download Apps', path: '/download', icon: <Download size={16} /> }] : []),
         { name: 'Achievements', path: '/achievements', icon: <Award size={16} /> },
@@ -286,6 +286,7 @@ export default function DashboardLayout() {
   const getPageTitle = (pathname) => {
     if (pathname === '/') return 'Home';
     if (pathname.includes('/study-resources')) return 'Study Resources';
+    if (pathname.includes('/gate')) return 'GATE 2027';
     if (pathname.includes('/study')) return 'Study Zone';
     if (pathname.includes('/notes')) return 'B.Tech Notes';
     if (pathname.includes('/pyq')) return 'PYQ Papers';
@@ -337,16 +338,11 @@ export default function DashboardLayout() {
   };
 
   return (
-    <div className={`flex flex-col h-[100dvh] min-h-[100dvh] w-full max-w-[100vw] ${
-      isMobileScreen ? 'bg-[#f8fafc] bg-mesh-light text-slate-900' : 'bg-[#070b14] text-white'
-    } overflow-x-clip overflow-y-hidden font-['Inter'] selection:bg-cyan-500/30 relative`}>
+    <div className="flex flex-col h-[100dvh] min-h-[100dvh] w-full max-w-[100vw] bg-[#f8fafc] bg-mesh-light text-slate-900 overflow-x-clip overflow-y-hidden font-['Inter'] selection:bg-cyan-500/30 relative">
       <SEO 
         title={pageTitle} 
         url={window.location.href} 
       />
-
-      {/* ── Global Full-Page Brand Film Video Background across ALL pages (Laptop & Tablet only) ── */}
-      {!isMobileScreen && <BrandFilmBackground />}
 
       {/* Global Native Header (for Mobile Phone only - Sub-pages only; Home page has its own app header) */}
       {(isMobileApp || isMobileScreen) && !isHomePage && (
@@ -392,68 +388,121 @@ export default function DashboardLayout() {
             </div>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center gap-1.5 text-xs font-heading font-bold">
-              <Link to="/" className="px-3 py-2 rounded-xl transition-colors text-slate-300 hover:text-cyan-400 hover:bg-white/10">
+            <nav className="hidden lg:flex items-center gap-1.5 text-xs font-heading font-bold">
+              <Link
+                to="/"
+                onClick={() => setActiveFeatureIndex(null)}
+                className={`px-3 py-2 rounded-xl transition-colors ${
+                  location.pathname === '/'
+                    ? 'text-cyan-400 bg-white/10'
+                    : 'text-slate-300 hover:text-cyan-400 hover:bg-white/10'
+                }`}
+              >
                 Home
               </Link>
-              <Link to="/notes" className="px-3 py-2 rounded-xl transition-colors text-slate-300 hover:text-cyan-400 hover:bg-white/10">
-                Notes
-              </Link>
-              <Link to="/pyq" className="px-3 py-2 rounded-xl transition-colors text-slate-300 hover:text-cyan-400 hover:bg-white/10">
-                PYQ
-              </Link>
-              <Link to="/ugeac-predictor?tab=finder" className="px-3 py-2 rounded-xl transition-colors text-slate-300 hover:text-cyan-400 hover:bg-white/10">
-                Predictor
-              </Link>
-              <Link to="/compare-colleges" className="px-3 py-2 rounded-xl transition-colors whitespace-nowrap text-slate-300 hover:text-cyan-400 hover:bg-white/10">
-                Compare Colleges
-              </Link>
-              <Link to="/mentorship" className="px-3 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-400 hover:bg-white/10">
-                <span>Mentorship</span>
-                <span className="px-1.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 border border-blue-400/30 text-cyan-300">Free</span>
-              </Link>
-              <Link to="/blog" className="px-3 py-2 rounded-xl transition-colors text-slate-300 hover:text-cyan-400 hover:bg-white/10">
-                Blog &amp; Guides
-              </Link>
 
-              {/* All Tools Dropdown */}
-              <div className="relative ml-1">
-                <button
-                  onClick={() => setActiveFeatureIndex(activeFeatureIndex === 0 ? null : 0)}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl transition-colors text-xs font-heading font-bold cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15"
-                >
-                  <span>All Tools</span>
-                  <ChevronDown size={14} className={`transition-transform duration-200 ${activeFeatureIndex === 0 ? 'rotate-180' : ''}`} />
-                </button>
+              {[
+                {
+                  id: 'beu',
+                  label: 'BEU Material',
+                  active: ['/notes', '/pyq', '/syllabus', '/cgpa', '/lecture-finder', '/attendance', '/timetable', '/notifications'].some((p) => location.pathname.startsWith(p)),
+                  items: [
+                    { name: 'Notes Hub', desc: 'Unit-wise B.Tech notes', path: '/notes', icon: <BookOpen size={15} /> },
+                    { name: 'PYQ Papers', desc: '5+ years university papers', path: '/pyq', icon: <FileText size={15} /> },
+                    { name: 'BEU Syllabus', desc: '1st to 8th sem curriculum', path: '/syllabus', icon: <Library size={15} /> },
+                    { name: 'SGPA / CGPA', desc: '10-point credit calculator', path: '/cgpa', icon: <GraduationCap size={15} /> },
+                    { name: 'Lecture Finder', desc: 'Syllabus-mapped videos', path: '/lecture-finder', icon: <Youtube size={15} /> },
+                    { name: 'Attendance Tracker', desc: '75% attendance guard', path: '/attendance', icon: <UserCheck size={15} /> },
+                    { name: 'Class Timetable', desc: 'Weekly branch routine', path: '/timetable', icon: <Calendar size={15} /> },
+                    { name: 'BEU Notices', desc: 'Live university circulars', path: '/notifications', icon: <Bell size={15} /> },
+                  ]
+                },
+                {
+                  id: 'study',
+                  label: 'Study',
+                  active: ['/study', '/study-resources', '/groups', '/mentorship', '/calculator', '/blog', '/achievements'].some((p) => location.pathname.startsWith(p)),
+                  items: [
+                    { name: 'Focus Study Timer', desc: 'Pomodoro & session tracker', path: '/study', icon: <Timer size={15} /> },
+                    { name: 'Study Resources', desc: 'Verified links & guides', path: '/study-resources', icon: <Link2 size={15} /> },
+                    { name: 'Study Groups', desc: 'Peer study rooms', path: '/groups', icon: <Users size={15} /> },
+                    { name: 'Senior Mentorship', desc: 'Free 1-on-1 guidance', path: '/mentorship', icon: <GraduationCap size={15} /> },
+                    { name: 'Scientific Calc', desc: 'Engineering calculator', path: '/calculator', icon: <Calculator size={15} /> },
+                    { name: 'Blog & Guidance', desc: 'Exam & career articles', path: '/blog', icon: <FileText size={15} /> },
+                    { name: 'Achievements', desc: 'Badges & study streaks', path: '/achievements', icon: <Award size={15} /> },
+                  ]
+                },
+                {
+                  id: 'gate',
+                  label: 'GATE 2027',
+                  badge: 'NEW',
+                  active: location.pathname.startsWith('/gate'),
+                  items: [
+                    { name: 'Syllabus & 30 Papers', desc: 'Revised 2027 PDFs + RA', path: '/gate?tab=syllabus', icon: <BookOpen size={15} /> },
+                    { name: 'Previous Year Papers', desc: '2021–2026 QPs & Keys', path: '/gate?tab=pyqs', icon: <FileText size={15} /> },
+                    { name: 'Pattern & 2-Paper', desc: 'MCQ/MSQ/NAT & combos', path: '/gate?tab=pattern', icon: <Library size={15} /> },
+                    { name: 'Mock Tests & Dates', desc: '65-Q CBT simulator', path: '/gate?tab=mocks', icon: <Timer size={15} /> },
+                    { name: 'Marks Calc & Tracker', desc: 'Score calc & checklist', path: '/gate?tab=calculator', icon: <Calculator size={15} /> },
+                  ]
+                },
+                {
+                  id: 'ugeac',
+                  label: 'UGEAC',
+                  active: ['/ugeac', '/compare-colleges', '/colleges'].some((p) => location.pathname.startsWith(p)),
+                  items: [
+                    { name: 'College Predictor', desc: 'BCECEB rank-based finder', path: '/ugeac-predictor?tab=finder', icon: <Send size={15} /> },
+                    { name: 'Rank Predictor', desc: 'Percentile to rank tool', path: '/ugeac-predictor?tab=predictor', icon: <Calculator size={15} /> },
+                    { name: 'Counselling Guide', desc: 'Step-by-step UGEAC help', path: '/ugeac-predictor?tab=guide', icon: <BookOpen size={15} /> },
+                    { name: 'Compare Colleges', desc: 'Side-by-side comparison', path: '/compare-colleges', icon: <Send size={15} /> },
+                    { name: '38+ Govt Colleges', desc: 'Official college directory', path: '/colleges', icon: <Building2 size={15} /> },
+                    { name: 'UGEAC Info', desc: 'Eligibility & documents', path: '/ugeac-info', icon: <FileText size={15} /> },
+                  ]
+                }
+              ].map((group) => {
+                const isOpen = activeFeatureIndex === group.id;
+                return (
+                  <div key={group.id} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setActiveFeatureIndex(isOpen ? null : group.id)}
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-colors text-xs font-heading font-bold cursor-pointer whitespace-nowrap ${
+                        isOpen || group.active
+                          ? 'bg-white/15 text-cyan-300 border border-cyan-400/30'
+                          : 'text-slate-200 hover:text-cyan-400 hover:bg-white/10 border border-transparent'
+                      }`}
+                    >
+                      <span>{group.label}</span>
+                      {group.badge && (
+                        <span className="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-amber-500 text-slate-950">
+                          {group.badge}
+                        </span>
+                      )}
+                      <ChevronDown size={13} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                    </button>
 
-                {activeFeatureIndex === 0 && (
-                  <>
-                    <div className="fixed inset-0 z-[1900]" onClick={() => setActiveFeatureIndex(null)} />
-                    <div className="absolute right-0 mt-3 w-80 bg-slate-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-2xl p-3.5 z-[2000] animate-in fade-in zoom-in-95 duration-150 origin-top-right text-white">
-                      {featureCategories.map((cat) => (
-                        <div key={cat.title} className="mb-3 last:mb-0">
-                          <span className="text-xs font-heading font-bold text-slate-400 px-3 py-1 block">
-                            {cat.title}
-                          </span>
-                          <div className="grid grid-cols-2 gap-1 mt-1">
-                            {cat.items.map((it) => (
-                              <Link
-                                key={it.name}
-                                to={it.path}
-                                onClick={() => setActiveFeatureIndex(null)}
-                                className="flex items-center gap-2 p-2 rounded-xl hover:bg-white/10 text-slate-200 hover:text-cyan-400 transition-colors text-xs font-heading font-semibold"
-                              >
-                                <span className="w-4 h-4 text-cyan-400 shrink-0">{it.icon}</span>
-                                <span className="truncate">{it.name}</span>
-                              </Link>
-                            ))}
-                          </div>
+                    {isOpen && (
+                      <>
+                        <div className="fixed inset-0 z-[1900]" onClick={() => setActiveFeatureIndex(null)} />
+                        <div className="absolute left-0 mt-3 w-72 bg-slate-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-2xl p-2.5 z-[2000] animate-in fade-in zoom-in-95 duration-150 origin-top-left text-white space-y-1">
+                          {group.items.map((it) => (
+                            <Link
+                              key={it.name}
+                              to={it.path}
+                              onClick={() => setActiveFeatureIndex(null)}
+                              className="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-white/10 text-slate-200 hover:text-cyan-400 transition-colors"
+                            >
+                              <span className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5">{it.icon}</span>
+                              <div className="min-w-0">
+                                <span className="text-xs font-heading font-bold block truncate">{it.name}</span>
+                                <span className="text-[10px] text-slate-400 block truncate">{it.desc}</span>
+                              </div>
+                            </Link>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
+                      </>
+                    )}
+                  </div>
+                );
+              })}
             </nav>
 
             {/* User Profile & Actions */}
@@ -714,13 +763,11 @@ export default function DashboardLayout() {
         </div>
       </aside>
       
-      {/* Native App-Style Mobile Bottom Navigation Bar (Mobile Website only, hidden in App View) */}
-      {!isMobileApp && (
-        <MobileBottomNav 
-          onOpenMenu={() => setMobileMenuOpen(true)} 
-          onOpenProfile={() => setMobileProfileOpen(true)}
-        />
-      )}
+      {/* Native App-Style Mobile Bottom Navigation Bar (Phone Web & App Phone View) */}
+      <MobileBottomNav 
+        onOpenMenu={() => setMobileMenuOpen(true)} 
+        onOpenProfile={() => setMobileProfileOpen(true)}
+      />
 
       {/* ── Native Mobile Profile Bottom Sheet / Modal ── */}
       {mobileProfileOpen && (

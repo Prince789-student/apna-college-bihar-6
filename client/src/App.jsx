@@ -35,6 +35,7 @@ const BeuSyllabus = React.lazy(() => import('./pages/BeuSyllabus'));
 const BeuCgpa = React.lazy(() => import('./pages/BeuCgpa'));
 const StudyDashboard = React.lazy(() => import('./pages/StudyDashboard'));
 const StudyResources = React.lazy(() => import('./pages/StudyResources'));
+const GateHub = React.lazy(() => import('./pages/GateHub'));
 const ScientificCalc = React.lazy(() => import('./pages/ScientificCalc'));
 const AdminPanel = React.lazy(() => import('./pages/AdminPanel'));
 const Achievements = React.lazy(() => import('./pages/Achievements'));
@@ -826,6 +827,7 @@ function App() {
               <Route path="/timetable" element={<Timetable />} />
               <Route path="/study" element={<StudyDashboard />} />
               <Route path="/study-resources" element={<StudyResources />} />
+              <Route path="/gate" element={<GateHub />} />
               <Route path="/calculator" element={<ScientificCalc />} />
               <Route path="/groups" element={<Group />} />
               <Route path="/groups/:groupId" element={<GroupDetail />} />

@@ -315,17 +315,17 @@ export default function DownloadPage() {
                 </a>
 
                 {/* macOS Simple 1-Click Guide */}
-                <div className="mt-4 p-4 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl text-left">
-                  <div className="flex items-center gap-2 text-emerald-950 font-bold text-xs mb-2">
-                    <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
+                <div className="mt-4 p-4 bg-emerald-50/70 md:bg-black/30 border border-emerald-200/80 md:border-emerald-500/30 rounded-2xl text-left">
+                  <div className="flex items-center gap-2 text-emerald-950 md:text-emerald-300 font-bold text-xs mb-2">
+                    <ShieldCheck size={16} className="text-emerald-600 md:text-emerald-400 shrink-0" />
                     <span>Mac Par Open Karne Ka Sabse Aasan Tarika (Zero Terminal):</span>
                   </div>
-                  <ol className="text-[11px] text-slate-700 leading-relaxed font-medium space-y-1.5 list-decimal list-inside">
+                  <ol className="text-[11px] text-slate-700 md:text-slate-200 leading-relaxed font-medium space-y-1.5 list-decimal list-inside">
                     <li>Zip download karke double-click se extract karein.</li>
                     <li><strong>Apna College Bihar.app</strong> ko apne <strong>Applications</strong> folder me drag karein.</li>
                     <li>Pehli baar open karne ke liye app par <strong>Right-Click (ya Control + Click) ➔ "Open"</strong> select karein.</li>
                   </ol>
-                  <p className="text-[10px] text-slate-500 font-medium mt-2 pt-2 border-t border-emerald-200/60">
+                  <p className="text-[10px] text-slate-500 md:text-slate-400 font-medium mt-2 pt-2 border-t border-emerald-200/60 md:border-emerald-500/20">
                     💡 <em>Tip: Ek baar Right-Click ➔ Open karne ke baad aap roz normal double-click se direct open kar sakte hain!</em>
                   </p>
                 </div>

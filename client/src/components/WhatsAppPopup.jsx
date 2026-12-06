@@ -6,6 +6,7 @@ export default function WhatsAppPopup() {
   const isAppMode = Capacitor.isNativePlatform()
     || (typeof window !== 'undefined' && (
       window.location.search.includes('standalone=true') ||
+      window.location.pathname.startsWith('/gate') ||
       sessionStorage.getItem('standalone') === 'true' ||
       sessionStorage.getItem('acb_app_mode') === 'true' ||
       document.body.classList.contains('app-light-mode')

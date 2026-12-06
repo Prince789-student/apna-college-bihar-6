@@ -20,6 +20,7 @@ import LoadingOverlay from '../components/LoadingOverlay';
 import AdminMentorship from '../components/AdminMentorship';
 import AdminBeuWhatsApp from '../components/AdminBeuWhatsApp';
 import AdminSyllabusManager from '../components/AdminSyllabusManager';
+import AdminGateManager from '../components/AdminGateManager';
 
 export default function AdminPanel() {
   const { user, ROLES, loading: authLoading } = useAuth();
@@ -1115,7 +1116,7 @@ export default function AdminPanel() {
           </div>
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 bg-slate-100/70 rounded-2xl border border-slate-200/70 whitespace-nowrap scroll-smooth max-w-full">
-           {['overview', 'mentorship', 'syllabus', 'users', 'groups', 'notes', 'broadcasts', 'ads', 'resources', 'beu_notices', 'beu_whatsapp', 'donors', 'shortlinks', 'beu_app'].map(t => {
+           {['overview', 'mentorship', 'syllabus', 'gate_2027', 'users', 'groups', 'notes', 'broadcasts', 'ads', 'resources', 'beu_notices', 'beu_whatsapp', 'donors', 'shortlinks', 'beu_app'].map(t => {
              const isActive = tab === t || (t === 'beu_notices' && tab === 'beu');
              return (
                <button key={t} onClick={()=>setTab(t)}
@@ -2243,6 +2244,11 @@ export default function AdminPanel() {
               </div>
            </div>
         </div>
+      )}
+
+      {/* ── GATE 2027 MANAGER TAB ── */}
+      {tab==='gate_2027' && (
+        <AdminGateManager />
       )}
 
       {/* ── STUDY RESOURCES TAB ── */}

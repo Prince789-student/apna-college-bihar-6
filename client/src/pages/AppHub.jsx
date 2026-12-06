@@ -150,6 +150,7 @@ export default function AppHub() {
         { name: 'Study Network', image: '/app-icons/study-groups.png', path: '/groups?standalone=true' },
         { name: 'Calculator', image: '/app-icons/calculator.png', path: '/calculator?standalone=true' },
         { name: 'Resources', image: '/app-icons/resources.png', path: '/study-resources?standalone=true' },
+        { name: 'GATE 2027', image: '/app-icons/syllabus.png', path: '/gate?standalone=true', badge: 'NEW' },
       ]
     },
     {

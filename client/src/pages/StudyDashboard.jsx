@@ -820,6 +820,26 @@ export default function StudyDashboard() {
       ))}
 
 
+      {/* ── GATE 2027 QUICK ACCESS BANNER ── */}
+      <Link
+        to="/gate"
+        className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-950 text-white border border-slate-800 hover:border-amber-400/50 transition-all shadow-sm group"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
+            <GraduationCap size={18} />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-black tracking-tight text-white">GATE 2027 Study Hub</span>
+              <span className="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-black uppercase">New</span>
+            </div>
+            <p className="text-[11px] text-slate-400 truncate">30 Paper Syllabi, PYQs (2021–2026), Mock Tests &amp; Marks Calc</p>
+          </div>
+        </div>
+        <ArrowRight size={16} className="text-amber-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+      </Link>
+
       {/* ── STICKY 4-TAB BAR ── */}
       <div className="sticky top-0 z-30 bg-white/90 backdrop-blur-lg pb-3 pt-1">
         <div className="grid grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
