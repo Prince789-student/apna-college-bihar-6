@@ -4,7 +4,7 @@ import {
   ChevronLeft, Shield, Timer, X, LayoutDashboard, Library, BookOpen, Calendar, 
   Clock, FileText, GraduationCap, Calculator, User, LogOut, Menu, UserCheck, 
   Flame, Send, ChevronDown, Globe, Award, Link2, ArrowRight, UserX, Youtube,
-  Layers, Download, Sparkles, Building2, Smartphone, Laptop, Copy, Heart, Bell, Users
+  Layers, Download, Sparkles, Building2, Smartphone, Laptop, Copy, Heart, Bell, Users, ArrowUp
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStudy } from '../context/StudyContext';
@@ -49,6 +49,7 @@ export default function DashboardLayout() {
   const [activeFeatureIndex, setActiveFeatureIndex] = useState(null);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showSupportModal, setShowSupportModal] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const isHomePage = location.pathname === '/';
 
   const userEmail = (user?.email || '').trim().toLowerCase();
@@ -262,6 +263,23 @@ export default function DashboardLayout() {
     }
   }, [isNative]);
 
+  useEffect(() => {
+    const scroller = document.getElementById('main-scroll-container');
+    if (!scroller) return;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setShowScrollTop(scroller.scrollTop > 260);
+        ticking = false;
+      });
+    };
+    onScroll();
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    return () => scroller.removeEventListener('scroll', onScroll);
+  }, [location.pathname, location.search]);
+
   const joinDate = user?.metadata?.creationTime 
     ? new Date(user.metadata.creationTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
     : 'Recently';
@@ -466,7 +484,12 @@ export default function DashboardLayout() {
               ].map((group) => {
                 const isOpen = activeFeatureIndex === group.id;
                 return (
-                  <div key={group.id} className="relative">
+                  <div
+                    key={group.id}
+                    className="relative"
+                    onMouseEnter={() => setActiveFeatureIndex(group.id)}
+                    onMouseLeave={() => setActiveFeatureIndex(null)}
+                  >
                     <button
                       type="button"
                       onClick={() => setActiveFeatureIndex(isOpen ? null : group.id)}
@@ -482,13 +505,12 @@ export default function DashboardLayout() {
                           {group.badge}
                         </span>
                       )}
-                      <ChevronDown size={13} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown size={13} className={`transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
 
                     {isOpen && (
-                      <>
-                        <div className="fixed inset-0 z-[1900]" onClick={() => setActiveFeatureIndex(null)} />
-                        <div className="absolute left-0 mt-3 w-72 bg-slate-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-2xl p-2.5 z-[2000] animate-in fade-in zoom-in-95 duration-150 origin-top-left text-white space-y-1">
+                      <div className="absolute left-0 top-full pt-2 w-72 z-[2000]">
+                        <div className="bg-slate-950/95 border border-white/15 rounded-2xl shadow-2xl p-2.5 text-white space-y-1">
                           {group.items.map((it) => (
                             <Link
                               key={it.name}
@@ -504,7 +526,7 @@ export default function DashboardLayout() {
                             </Link>
                           ))}
                         </div>
-                      </>
+                      </div>
                     )}
                   </div>
                 );
@@ -530,7 +552,11 @@ export default function DashboardLayout() {
                 <div className="flex items-center gap-2 md:gap-3">
                   <HeaderTimer />
                   
-                  <div className="relative">
+                  <div
+                    className="relative"
+                    onMouseEnter={() => setShowProfileMenu(true)}
+                    onMouseLeave={() => setShowProfileMenu(false)}
+                  >
                     <button 
                       onClick={() => setShowProfileMenu(!showProfileMenu)}
                       className="h-9 flex items-center gap-2 px-3 rounded-xl font-heading font-bold text-xs transition-all shadow-xs active:scale-95 group shrink-0 bg-white/10 hover:bg-white/20 border border-white/15 text-white"
@@ -539,13 +565,12 @@ export default function DashboardLayout() {
                         <img src="/logo-acb.png?v=99" alt="Profile" className="w-full h-full object-cover" />
                       </div>
                       <span className="hidden sm:inline">My Profile</span>
-                      <ChevronDown size={14} className={`transition-transform duration-300 ${showProfileMenu ? 'rotate-180' : ''}`} />
+                      <ChevronDown size={14} className={`transition-transform duration-200 ${showProfileMenu ? 'rotate-180' : ''}`} />
                     </button>
 
                     {showProfileMenu && (
-                      <>
-                        <div className="fixed inset-0 z-[1900]" onClick={() => setShowProfileMenu(false)}></div>
-                        <div className="absolute right-0 mt-3 w-64 bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-2xl p-2 z-[2000] animate-in fade-in zoom-in-95 duration-200 origin-top-right">
+                      <div className="absolute right-0 top-full pt-2 w-64 z-[2000]">
+                        <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 text-slate-900">
                           <div className="px-5 py-5 border-b border-slate-100 mb-2 text-center">
                             <div className="w-16 h-16 rounded-xl overflow-hidden mb-3 mx-auto border border-slate-100 shadow-md">
                               <img src="/logo-acb.png?v=99" alt="ACB" className="w-full h-full object-cover" />
@@ -628,7 +653,7 @@ export default function DashboardLayout() {
                             </button>
                           </div>
                         </div>
-                      </>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -680,6 +705,23 @@ export default function DashboardLayout() {
         {/* Global Footer */}
         <Footer />
       </main>
+
+      {/* Floating Scroll to Top Button (Clean contrast, zero overlap with WhatsApp/BottomNav) */}
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => {
+            const scroller = document.getElementById('main-scroll-container');
+            if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          aria-label="Scroll to top"
+          className="fixed bottom-[calc(4.85rem+env(safe-area-inset-bottom,0px))] left-4 md:left-auto md:bottom-24 md:right-7 z-[165] px-3.5 py-2.5 rounded-full bg-slate-900/95 hover:bg-cyan-600 text-white border border-cyan-400/50 shadow-xl flex items-center gap-1.5 text-xs font-black tracking-wide transition-all cursor-pointer active:scale-95"
+        >
+          <ArrowUp size={15} />
+          <span>Top</span>
+        </button>
+      )}
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (

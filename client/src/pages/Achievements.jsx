@@ -57,8 +57,8 @@ export default function Achievements() {
       <div className="flex items-center gap-3">
         <Trophy size={24} className="text-amber-500" />
         <div>
-          <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Achievements</h1>
-          <p className="text-[11px] text-slate-500">Aapki mehnat ke medals</p>
+          <h1 className="text-2xl font-black text-slate-900 md:text-white uppercase tracking-tight">Achievements</h1>
+          <p className="text-[11px] text-slate-500 md:text-slate-300">Aapki mehnat ke medals</p>
         </div>
       </div>
 

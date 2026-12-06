@@ -1065,7 +1065,7 @@ export default function BeuSyllabus() {
       />
       
       {/* Header */}
-      <div className="bg-indigo-600 md:bg-slate-900/85 md:backdrop-blur-md text-white rounded-2xl md:rounded-[2.5rem] p-4 sm:p-6 md:p-10 shadow-lg relative overflow-hidden border border-indigo-500/30 md:border-white/10">
+      <div className="bg-indigo-600 md:bg-slate-900/95 text-white rounded-2xl md:rounded-[2.5rem] p-4 sm:p-6 md:p-10 shadow-lg relative overflow-hidden border border-indigo-500/30 md:border-white/10">
         <div className="max-w-4xl mx-auto relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 md:w-14 md:h-14 bg-white/20 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0">
@@ -1087,7 +1087,7 @@ export default function BeuSyllabus() {
       <div className={`max-w-4xl mx-auto mt-3 md:mt-5 relative z-20 ${selectedBranch && !selectedSem ? 'min-h-[62vh] flex flex-col justify-center' : ''}`}>
 
         {/* Step-by-Step Shortcut Flow: Branch -> 8 Semesters -> Syllabus (Matches Notes) */}
-        <div className="bg-white p-4 sm:p-6 rounded-[2rem] shadow-xl border border-slate-100 mb-6 space-y-5">
+        <div className="bg-white text-slate-900 p-4 sm:p-6 rounded-[2rem] shadow-xl border border-slate-100 mb-6 space-y-5">
           {!selectedBranch ? (
             /* STEP 1: Select Branch */
             <div>

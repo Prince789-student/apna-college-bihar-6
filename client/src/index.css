@@ -51,17 +51,20 @@
     color: #ffffff;
   }
 
-  /* Custom Smooth Scrollbar for Premium Light Theme */
+  /* Visible Smooth Scrollbar across Dark Desktop & Light Cards */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: rgba(100, 116, 139, 0.55);
     border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.75);
   }
 }
 

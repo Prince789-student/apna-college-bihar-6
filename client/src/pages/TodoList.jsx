@@ -66,8 +66,8 @@ export default function TodoList() {
       <div className="flex items-center gap-3">
         <ClipboardList size={24} className="text-blue-500" />
         <div>
-          <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Aaj ka Plan</h1>
-          <p className="text-[11px] text-slate-500">Today's To-Do List - {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1 className="text-2xl font-black text-slate-900 md:text-white uppercase tracking-tight">Aaj ka Plan</h1>
+          <p className="text-[11px] text-slate-500 md:text-slate-300">Today's To-Do List - {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         </div>
       </div>
 

@@ -110,7 +110,7 @@ export default function GateHub() {
     }
   }, [prepState]);
 
-  useScrollToTop([activeTab]);
+  useScrollToTop([activeTab, activeMockTest]);
 
   const { meta, papers, sectionalPapers, pyqsByYear, importantDates, pattern } = GATE_2027_DATA;
   const pyqYears = useMemo(() => Object.keys(pyqsByYear).sort((a, b) => Number(b) - Number(a)), [pyqsByYear]);
@@ -722,14 +722,14 @@ export default function GateHub() {
       {activeTab === 'mocks' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Official Mock Tests */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl p-5 space-y-4">
             <div>
               <h2 className="text-base font-black text-slate-900">Official GATE Mock Tests (TCS iON)</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Practice with the exact official computer-based exam interface &amp; virtual scientific calculator.
               </p>
             </div>
-            <div className="space-y-2 max-h-[480px] overflow-y-auto pr-1">
+            <div className="space-y-2">
               {papers.map((p) =>
                 p.mockTests?.map((m, idx) => (
                   <button
@@ -760,14 +760,14 @@ export default function GateHub() {
           </div>
 
           {/* Important Dates */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div className="bg-white text-slate-900 border border-slate-200 rounded-2xl p-5 space-y-4 h-fit">
             <div>
               <h2 className="text-base font-black text-slate-900">GATE 2027 Important Dates</h2>
               <p className="text-xs text-slate-500 mt-0.5">
                 Official schedule published by {meta.organizingInstitute}.
               </p>
             </div>
-            <div className="space-y-2.5 max-h-[480px] overflow-y-auto pr-1">
+            <div className="space-y-2.5">
               {importantDates.map((d, idx) => (
                 <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
                   <p className="text-xs font-bold text-slate-900">{d.activity}</p>

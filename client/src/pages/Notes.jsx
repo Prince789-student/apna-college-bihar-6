@@ -551,7 +551,7 @@ export default function Notes() {
           {loading ? (
             <div className="py-16 text-center"><p className="text-slate-400 font-black uppercase tracking-widest animate-pulse text-sm">Loading subjects...</p></div>
           ) : subjectFolders.length === 0 && looseFiles.length === 0 ? (
-            <div className="py-12 px-6 text-center bg-white md:bg-slate-900/60 md:backdrop-blur-md rounded-[2rem] border border-slate-200 md:border-white/15">
+            <div className="py-12 px-6 text-center bg-white md:bg-slate-900/95 rounded-[2rem] border border-slate-200 md:border-white/15">
               <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500"><FolderOpen size={24} /></div>
               <p className="text-slate-800 md:text-white font-black text-base uppercase tracking-tight">Subjects Being Curated</p>
               <p className="text-slate-500 md:text-slate-300 text-xs font-medium mt-1 max-w-md mx-auto">Verified unit-wise PDFs for this semester are being organized. Meanwhile, explore the official BEU syllabus or previous year question papers.</p>

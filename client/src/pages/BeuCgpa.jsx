@@ -201,8 +201,8 @@ export default function BeuCgpa() {
       
       {/* ── Header ─── */}
       <div>
-        <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tight">BEU CGPA Calculator</h1>
-        <p className="text-[11px] text-slate-500 mt-1">Bihar Engineering University · Marks-based grading system · Semester wise</p>
+        <h1 className="text-2xl font-black text-slate-900 md:text-white uppercase tracking-tight">BEU CGPA Calculator</h1>
+        <p className="text-[11px] text-slate-500 md:text-slate-300 mt-1">Bihar Engineering University · Marks-based grading system · Semester wise</p>
         
         {!user && (
           <div className="mt-4 p-4 bg-orange-600/10 border border-orange-500/20 rounded-2xl flex items-center gap-3">
@@ -222,7 +222,7 @@ export default function BeuCgpa() {
           <div className="flex flex-wrap gap-2">
             {SEMESTERS.map(s => (
               <button key={s} onClick={() => setSemester(s)}
-                className={`w-12 h-12 rounded-2xl font-black text-sm transition-all ${semester === s ? 'bg-blue-600 text-slate-900 shadow-lg shadow-blue-900/30' : 'bg-slate-800/50 text-slate-500 hover:bg-slate-200'}`}>
+                className={`w-12 h-12 rounded-2xl font-black text-sm transition-all cursor-pointer ${semester === s ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
                 {s}
               </button>
             ))}

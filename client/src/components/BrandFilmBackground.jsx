@@ -22,6 +22,7 @@ export default function BrandFilmBackground() {
   const canvasRef = useRef(null);
   const ctxRef = useRef(null);
   const patchCanvasRef = useRef(null);
+  const maskCanvasRef = useRef(null);
   const imagesRef = useRef(new Array(TOTAL_FRAMES));
   const lastDrawnFrameRef = useRef(-1);
   const canvasReadyRef = useRef(false);
@@ -113,17 +114,26 @@ export default function BrandFilmBackground() {
         pCanvas.height = 80;
         patchCanvasRef.current = pCanvas;
       }
+      let mCanvas = maskCanvasRef.current;
+      if (!mCanvas) {
+        mCanvas = document.createElement('canvas');
+        mCanvas.width = 96;
+        mCanvas.height = 80;
+        const mCtx = mCanvas.getContext('2d');
+        const grad = mCtx.createRadialGradient(48, 40, 8, 48, 40, 46);
+        grad.addColorStop(0, 'rgba(0,0,0,1)');
+        grad.addColorStop(0.55, 'rgba(0,0,0,0.92)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        mCtx.fillStyle = grad;
+        mCtx.fillRect(0, 0, 96, 80);
+        maskCanvasRef.current = mCanvas;
+      }
       const pCtx = pCanvas.getContext('2d');
       pCtx.globalCompositeOperation = 'source-over';
       pCtx.clearRect(0, 0, 96, 80);
       pCtx.drawImage(img, sx, sy, sw, sh, 0, 0, 96, 80);
       pCtx.globalCompositeOperation = 'destination-in';
-      const grad = pCtx.createRadialGradient(48, 40, 8, 48, 40, 46);
-      grad.addColorStop(0, 'rgba(0,0,0,1)');
-      grad.addColorStop(0.55, 'rgba(0,0,0,0.92)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      pCtx.fillStyle = grad;
-      pCtx.fillRect(0, 0, 96, 80);
+      pCtx.drawImage(mCanvas, 0, 0);
 
       ctx.drawImage(pCanvas, patchX, patchY, patchW, patchH);
     } catch (e) {}
@@ -203,15 +213,16 @@ export default function BrandFilmBackground() {
       if (!mounted || startedCoarse) return;
       startedCoarse = true;
 
-      // Phase 2: 30 evenly-spaced keyframes (step = 8, ~1.1 MB) at concurrency 3
-      const coarse = [];
-      for (let i = 8; i < TOTAL_FRAMES; i += 8) coarse.push(i);
+      if (navigator.connection && navigator.connection.saveData) return;
 
-      runQueue(coarse, 3, () => {
+      // Phase 2: 20 evenly-spaced keyframes (step = 12) at low concurrency for snappy load
+      const coarse = [];
+      for (let i = 12; i < TOTAL_FRAMES; i += 12) coarse.push(i);
+
+      runQueue(coarse, 2, () => {
         if (!mounted) return;
-        // Phase 3: Upgrade to step = 4 (~30 more frames) gently after page settles
         const fine = [];
-        for (let i = 4; i < TOTAL_FRAMES; i += 8) fine.push(i);
+        for (let i = 6; i < TOTAL_FRAMES; i += 12) fine.push(i);
         const startFine = () => {
           if (!mounted) return;
           runQueue(fine, 2);
@@ -219,11 +230,11 @@ export default function BrandFilmBackground() {
         setTimeout(() => {
           if (!mounted) return;
           if (typeof window.requestIdleCallback === 'function') {
-            window.requestIdleCallback(startFine, { timeout: 2000 });
+            window.requestIdleCallback(startFine, { timeout: 2500 });
           } else {
             startFine();
           }
-        }, 1200);
+        }, 1500);
       });
     };
 
@@ -321,33 +332,32 @@ export default function BrandFilmBackground() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-transparent" style={{ backgroundColor: 'transparent' }}>
-      {/* Instant Fallback Poster Layer (Zero Black Screen Flash on Initial Load) */}
-      <img
-        src="/brand-film/frame_000.webp"
-        alt=""
-        fetchpriority="high"
-        loading="eager"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover scale-[1.07] pointer-events-none select-none z-0"
-      />
+      {/* Instant Fallback Poster Layer (Unmounted cleanly once canvas draws frame 0) */}
+      {!canvasReady && (
+        <>
+          <img
+            src="/brand-film/frame_000.webp"
+            alt=""
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover scale-[1.07] pointer-events-none select-none z-0"
+          />
+          <div className="absolute bottom-[13%] right-[7%] w-24 h-24 rounded-full bg-[#8b5a38]/85 blur-lg pointer-events-none z-5" />
+        </>
+      )}
 
-      {/* Fallback Poster Watermark Blocker (Conceals watermark star symbol before canvas boots) */}
-      <div className="absolute bottom-[13%] right-[7%] w-24 h-24 rounded-full bg-[#8b5a38]/85 blur-lg pointer-events-none z-5" />
-
-      {/* Fixed Fullscreen Video Canvas (Smoothly reveals when frame 0 is drawn) */}
+      {/* Fixed Fullscreen Video Canvas */}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 w-full h-full object-cover relative z-10 transition-opacity duration-300 ${
+        className={`absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-200 ${
           canvasReady ? 'opacity-100' : 'opacity-0'
         }`}
         style={{ willChange: 'transform', transform: 'translateZ(0)' }}
       />
 
-      {/* Ambient Contrast Veil (Tones down bright laptop glare so text is 100% visible) */}
-      <div className="absolute inset-0 bg-slate-950/45 pointer-events-none z-20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/50 pointer-events-none z-20" />
-      {/* Corner protection */}
-      <div className="absolute bottom-0 right-0 w-64 h-48 bg-gradient-to-tl from-slate-950/90 via-slate-950/50 to-transparent pointer-events-none z-20" />
+      {/* Single Lightweight Ambient Contrast Veil */}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/45 to-slate-950/55 pointer-events-none z-20" />
 
       {/* Global Bottom Scroll Progress Line (GPU scaleX, zero reflow) */}
       <div className="fixed bottom-0 left-0 right-0 h-1 bg-white/10 z-40 pointer-events-none">
