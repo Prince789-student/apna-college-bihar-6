@@ -34,7 +34,6 @@ export default function GateHub() {
   useEffect(() => {
     if (urlTab && TABS.some((t) => t.id === urlTab)) {
       setActiveTabState(urlTab);
-      setActiveMockTest(null);
     }
   }, [urlTab]);
 
