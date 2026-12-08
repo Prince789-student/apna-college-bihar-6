@@ -176,11 +176,19 @@ app.use('/api/tasks', require('./routes/taskRoutes'));
 // 5. Health Check & Debug (Without Information Leakage)
 app.get('/_health', (req, res) => res.json({ status: 'ok', serverTime: new Date() }));
 
+// Redirect 127.0.0.1 browser visits to localhost so Firebase Auth authorized domain works automatically
+app.use((req, res, next) => {
+    if (req.method === 'GET' && req.hostname === '127.0.0.1' && !req.path.startsWith('/api/')) {
+        return res.redirect(302, `http://localhost:${process.env.PORT || 5000}${req.originalUrl}`);
+    }
+    next();
+});
+
 let cachedPyqDocs = null;
 let cachedPyqTime = 0;
 app.get('/api/pyq-docs', async (req, res) => {
     try {
-        if (cachedPyqDocs && Date.now() - cachedPyqTime < 5 * 60 * 1000) {
+        if (cachedPyqDocs && Date.now() - cachedPyqTime < 60 * 60 * 1000) {
             return res.json({ success: true, docs: cachedPyqDocs });
         }
         const snap = await admin.firestore().collection('documents').where('category', '==', 'PYQ').get();

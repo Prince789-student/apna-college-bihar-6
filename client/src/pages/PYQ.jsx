@@ -108,9 +108,9 @@ export default function PYQ() {
   }, []);
 
   const fetchPYQs = async (force = false) => {
-    // 1. Instant load from local cache if available (0ms render, 100% offline support)
+    // 1. Instant load from local cache if available (0ms render, 0 Firestore reads for 24h)
     if (!force) {
-      const cached = getCachedData(CACHE_KEYS.PYQ, 30 * 60 * 1000); // 30 min cache
+      const cached = getCachedData(CACHE_KEYS.PYQ, 24 * 60 * 60 * 1000); // 24h cache
       if (cached && Array.isArray(cached.data) && cached.data.length > 0) {
         setDocs(cached.data);
         setLoading(false);
