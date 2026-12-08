@@ -53,8 +53,25 @@ export default function GateHub() {
   const [pyqSearch, setPyqSearch] = useState('');
   const [selectedPrimaryPaper, setSelectedPrimaryPaper] = useState('CS');
   const [expandedSectional, setExpandedSectional] = useState('XE');
-  const [activeMockTest, setActiveMockTest] = useState(null);
+  const [activeMockTest, setActiveMockTest] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('gate_active_mock');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [adminNotice, setAdminNotice] = useState('');
+
+  useEffect(() => {
+    try {
+      if (activeMockTest) {
+        sessionStorage.setItem('gate_active_mock', JSON.stringify(activeMockTest));
+      } else {
+        sessionStorage.removeItem('gate_active_mock');
+      }
+    } catch {}
+  }, [activeMockTest]);
 
   useEffect(() => {
     getDoc(doc(db, 'gateSettings', 'config'))
