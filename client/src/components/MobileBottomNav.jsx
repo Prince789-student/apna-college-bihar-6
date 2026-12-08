@@ -18,7 +18,6 @@ const CATEGORY_MENUS = {
       { name: 'Lecture Finder', path: '/lecture-finder', icon: Youtube },
       { name: 'Attendance', path: '/attendance', icon: UserCheck },
       { name: 'Timetable', path: '/timetable', icon: Calendar },
-      { name: 'BEU Notices', path: '/notifications', icon: Bell },
     ],
   },
   study: {

@@ -582,7 +582,6 @@ export default function Home() {
                   { name: 'UGEAC', path: '/ugeac-predictor', image: '/app-icons/rank-predictor.png' },
                   { name: 'Colleges', path: '/colleges', image: '/app-icons/colleges.png' },
                   { name: 'Mentorship', path: '/mentorship', image: '/app-icons/mentorship.png' },
-                  { name: 'BEU Notices', path: '/notifications', image: '/app-icons/notices.png' },
                   { name: 'Study Groups', path: '/groups', image: '/app-icons/study-groups.png' },
                   { name: 'Calculator', path: '/calculator', image: '/app-icons/calculator.png' },
                   { name: 'Resources', path: '/study-resources', image: '/app-icons/resources.png' },
