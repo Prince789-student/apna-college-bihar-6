@@ -18,6 +18,7 @@ import DonateModal from '../components/DonateModal';
 import SEO from '../components/SEO';
 import { toast } from 'react-hot-toast';
 import { Capacitor } from '@capacitor/core';
+import { showRewardedInterstitialOnAction } from '../utils/admobHelper';
 
 const BRANCHES = [
   // Core Branches
@@ -178,8 +179,10 @@ export default function PYQ() {
       toast.error('Ye link abhi active nahi hai. Admin se sampark karein.');
       return; 
     }
-    // Show Donate Modal before continuing
-    setDonateModal({ isOpen: true, mode: 'DOWNLOAD', onProceed: callback });
+    // Show Rewarded Interstitial Ad on native, then Donate Modal before continuing
+    showRewardedInterstitialOnAction(() => {
+      setDonateModal({ isOpen: true, mode: 'DOWNLOAD', onProceed: callback });
+    });
   };
 
   const handleEditPYQ = async (pyq) => {

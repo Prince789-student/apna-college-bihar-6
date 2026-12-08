@@ -340,14 +340,6 @@ export default function AppHub() {
                 </a>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <Link
-                    to="/notifications"
-                    className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-blue-50 text-blue-600 rounded-xl text-[9px] font-black uppercase tracking-wider whitespace-nowrap"
-                  >
-                    <span>View All</span>
-                    <ArrowRight size={11} />
-                  </Link>
-
                   {isAdmin && (
                     <button
                       onClick={(e) => handleDeleteNotice(notice, e)}

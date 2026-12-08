@@ -426,7 +426,7 @@ export default function DashboardLayout() {
                 {
                   id: 'beu',
                   label: 'BEU Material',
-                  active: ['/notes', '/pyq', '/syllabus', '/cgpa', '/lecture-finder', '/attendance', '/timetable', '/notifications'].some((p) => location.pathname.startsWith(p)),
+                  active: ['/notes', '/pyq', '/syllabus', '/cgpa', '/lecture-finder', '/attendance', '/timetable'].some((p) => location.pathname.startsWith(p)),
                   items: [
                     { name: 'Notes Hub', desc: 'Unit-wise B.Tech notes', path: '/notes', icon: <BookOpen size={15} /> },
                     { name: 'PYQ Papers', desc: '5+ years university papers', path: '/pyq', icon: <FileText size={15} /> },
@@ -435,7 +435,6 @@ export default function DashboardLayout() {
                     { name: 'Lecture Finder', desc: 'Syllabus-mapped videos', path: '/lecture-finder', icon: <Youtube size={15} /> },
                     { name: 'Attendance Tracker', desc: '75% attendance guard', path: '/attendance', icon: <UserCheck size={15} /> },
                     { name: 'Class Timetable', desc: 'Weekly branch routine', path: '/timetable', icon: <Calendar size={15} /> },
-                    { name: 'BEU Notices', desc: 'Live university circulars', path: '/notifications', icon: <Bell size={15} /> },
                   ]
                 },
                 {
