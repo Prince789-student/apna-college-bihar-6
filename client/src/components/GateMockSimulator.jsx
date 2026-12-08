@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Clock, Calculator, CheckCircle2, XCircle, RotateCcw,
-  ExternalLink, X, ChevronLeft, ChevronRight, Flag, Award, AlertCircle, ArrowLeft
+  ExternalLink, X, ChevronLeft, ChevronRight, ChevronDown, Flag, Award, AlertCircle, ArrowLeft
 } from 'lucide-react';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
@@ -16,6 +16,7 @@ function formatTimer(sec) {
 
 export default function GateMockSimulator({ paper, onClose }) {
   const [customQuestions, setCustomQuestions] = useState([]);
+  const [showPalette, setShowPalette] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -539,19 +540,31 @@ export default function GateMockSimulator({ paper, onClose }) {
                 <span>Marked</span>
               </div>
             </div>
-            <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">Question Palette (65)</h3>
-            <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-4 lg:grid-cols-5 gap-1.5">
-              {questions.map((q, idx) => (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => goToQuestion(idx)}
-                  className={`min-h-[34px] rounded-lg border text-xs font-black cursor-pointer transition-all ${paletteStyle(idx)}`}
-                >
-                  {idx + 1}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowPalette((prev) => !prev)}
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-xs font-black text-slate-900 uppercase tracking-wider shadow-2xs cursor-pointer transition-all"
+            >
+              <span>Question Palette (65) · Q.{currentIndex + 1}</span>
+              <ChevronDown size={15} className={`transition-transform duration-200 ${showPalette ? 'rotate-180' : ''}`} />
+            </button>
+            {showPalette && (
+              <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-4 lg:grid-cols-5 gap-1.5 pt-1">
+                {questions.map((q, idx) => (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => {
+                      goToQuestion(idx);
+                      setShowPalette(false);
+                    }}
+                    className={`min-h-[34px] rounded-lg border text-xs font-black cursor-pointer transition-all ${paletteStyle(idx)}`}
+                  >
+                    {idx + 1}
+                  </button>
+                ))}
+              </div>
+            )}
           </aside>
 
           {/* Floating Scientific Calculator */}
