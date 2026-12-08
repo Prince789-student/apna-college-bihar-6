@@ -812,7 +812,7 @@ export default function DashboardLayout() {
       </aside>
       
       {/* Mobile Website Bottom Navigation Bar (hidden in App / Standalone mode) */}
-      {!isMobileApp && !isStandaloneApp && (
+      {!isMobileApp && (
         <MobileBottomNav 
           onOpenMenu={() => setMobileMenuOpen(true)} 
           onOpenProfile={() => setMobileProfileOpen(true)}
