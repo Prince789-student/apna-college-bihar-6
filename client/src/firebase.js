@@ -18,8 +18,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Initialize App Check (ReCaptcha V3) ONLY on Web to prevent breaking native Android/Capacitor
-if (typeof window !== "undefined" && !Capacitor.isNativePlatform()) {
+// Initialize App Check (ReCaptcha V3) ONLY on production Web (skip on localhost/127.0.0.1 & native Capacitor)
+const isLocalhost = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+if (typeof window !== "undefined" && !Capacitor.isNativePlatform() && !isLocalhost) {
   try {
     initializeAppCheck(app, {
       provider: new ReCaptchaV3Provider('6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'), // Public test key for now
