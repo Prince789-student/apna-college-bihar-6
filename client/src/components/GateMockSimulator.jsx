@@ -335,6 +335,35 @@ export default function GateMockSimulator({ paper, onClose }) {
         <div className="flex flex-col md:flex-row min-h-[600px] relative bg-white">
           {/* Question Workspace */}
           <div className="flex-1 flex flex-col overflow-hidden bg-white">
+            {/* Top All Questions Menu (Directly below header, above Sections) */}
+            <div className="px-4 sm:px-6 py-2.5 bg-white border-b border-slate-200 space-y-2">
+              <button
+                type="button"
+                onClick={() => setShowPalette((prev) => !prev)}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black uppercase tracking-wider shadow-2xs cursor-pointer transition-all"
+              >
+                <span>All Questions ({questions.length}) · Q.{currentIdx + 1}</span>
+                <ChevronDown size={15} className={`transition-transform duration-200 ${showPalette ? 'rotate-180' : ''}`} />
+              </button>
+              {showPalette && (
+                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-6 sm:grid-cols-10 md:grid-cols-13 gap-1.5 max-h-52 overflow-y-auto">
+                  {questions.map((q, idx) => (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => {
+                        goToQuestion(idx);
+                        setShowPalette(false);
+                      }}
+                      className={`min-h-[32px] rounded-lg border text-xs font-black cursor-pointer transition-all ${paletteStyle(idx)}`}
+                    >
+                      {idx + 1}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Official Section Switcher Bar */}
             <div className="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Sections:</span>
@@ -358,47 +387,23 @@ export default function GateMockSimulator({ paper, onClose }) {
               </button>
             </div>
 
-            {/* Section & Question Meta + Top 65-Question Menu */}
-            <div className="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => setShowPalette((prev) => !prev)}
-                    className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <span>Q.{currentIdx + 1} / {questions.length}</span>
-                    <ChevronDown size={13} className={`transition-transform duration-200 ${showPalette ? 'rotate-180' : ''}`} />
-                  </button>
-                  <span className="px-2.5 py-1 rounded-lg bg-cyan-100 text-cyan-800 text-xs font-bold">
-                    {currentQ.section}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">
-                    {currentQ.type}
-                  </span>
-                </div>
-                <div className="text-xs font-bold text-slate-600">
-                  Marks: <span className="text-emerald-700">+{currentQ.marks}</span> • Negative:{' '}
-                  <span className="text-rose-700">{currentQ.negative > 0 ? `-${currentQ.negative.toFixed(2)}` : '0'}</span>
-                </div>
+            {/* Section & Question Meta */}
+            <div className="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-black">
+                  Q.{currentIdx + 1} / {questions.length}
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-cyan-100 text-cyan-800 text-xs font-bold">
+                  {currentQ.section}
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">
+                  {currentQ.type}
+                </span>
               </div>
-              {showPalette && (
-                <div className="p-2.5 rounded-xl bg-white border border-slate-200 shadow-sm grid grid-cols-6 sm:grid-cols-10 md:grid-cols-13 gap-1.5 max-h-52 overflow-y-auto">
-                  {questions.map((q, idx) => (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => {
-                        goToQuestion(idx);
-                        setShowPalette(false);
-                      }}
-                      className={`min-h-[32px] rounded-lg border text-xs font-black cursor-pointer transition-all ${paletteStyle(idx)}`}
-                    >
-                      {idx + 1}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="text-xs font-bold text-slate-600">
+                Marks: <span className="text-emerald-700">+{currentQ.marks}</span> • Negative:{' '}
+                <span className="text-rose-700">{currentQ.negative > 0 ? `-${currentQ.negative.toFixed(2)}` : '0'}</span>
+              </div>
             </div>
 
             {/* Question Body */}
