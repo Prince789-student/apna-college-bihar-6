@@ -134,7 +134,10 @@ export default function PYQ() {
     try {
       setIsRefreshing(true);
       const q = query(collection(db, 'documents'), where('category', '==', 'PYQ'));
-      const snap = await getDocs(q);
+      const snap = await Promise.race([
+        getDocs(q),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 6000))
+      ]);
       const freshDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       setDocs(freshDocs);
       setCachedData(CACHE_KEYS.PYQ, freshDocs);
