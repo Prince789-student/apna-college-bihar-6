@@ -54,7 +54,7 @@ const CATEGORY_MENUS = {
       { name: 'Counselling Guide', path: '/ugeac-predictor?tab=guide', icon: BookOpen },
       { name: 'Compare Colleges', path: '/compare-colleges', icon: Send },
       { name: '38+ Govt Colleges', path: '/colleges', icon: Building2 },
-      { name: 'UGEAC Info', path: '/ugeac-info', icon: FileText },
+      { name: 'UGEAC Info', path: '/ugeac/info', icon: FileText },
     ],
   },
 };

@@ -442,18 +442,18 @@ export default function BeuCgpa() {
         <p className="text-[9px] font-black uppercase tracking-widest text-slate-500 mb-4 flex items-center gap-2"><BarChart3 size={11}/>BEU Grading Scale</p>
         <div className="grid grid-cols-3 sm:grid-cols-7 gap-2">
           {[
-            {range:'≥90%', grade:'A+', point:10, color:'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'},
-            {range:'80–89', grade:'A', point:9, color:'bg-blue-500/20 text-blue-400 border-blue-500/30'},
-            {range:'70–79', grade:'B', point:8, color:'bg-cyan-500/20 text-cyan-400 border-cyan-500/30'},
-            {range:'60–69', grade:'C', point:7, color:'bg-yellow-500/20 text-yellow-400 border-yellow-500/30'},
-            {range:'50–59', grade:'D', point:6, color:'bg-orange-500/20 text-orange-400 border-orange-500/30'},
-            {range:'35–49', grade:'P', point:5, color:'bg-amber-500/20 text-amber-400 border-amber-500/30'},
-            {range:'<35%', grade:'F', point:0, color:'bg-red-500/20 text-red-400 border-red-500/30'},
+            {range:'≥90%', grade:'A+', point:10, color:'bg-emerald-500/20 text-emerald-800 md:text-emerald-400 border-emerald-500/30'},
+            {range:'80–89', grade:'A', point:9, color:'bg-blue-500/20 text-blue-800 md:text-blue-400 border-blue-500/30'},
+            {range:'70–79', grade:'B', point:8, color:'bg-cyan-500/20 text-cyan-800 md:text-cyan-400 border-cyan-500/30'},
+            {range:'60–69', grade:'C', point:7, color:'bg-yellow-500/20 text-yellow-800 md:text-yellow-400 border-yellow-500/30'},
+            {range:'50–59', grade:'D', point:6, color:'bg-orange-500/20 text-orange-800 md:text-orange-400 border-orange-500/30'},
+            {range:'35–49', grade:'P', point:5, color:'bg-amber-500/20 text-amber-800 md:text-amber-400 border-amber-500/30'},
+            {range:'<35%', grade:'F', point:0, color:'bg-red-500/20 text-red-800 md:text-red-400 border-red-500/30'},
           ].map(g => (
             <div key={g.grade} className={`border rounded-2xl p-3 text-center ${g.color}`}>
               <p className="text-lg font-black leading-none">{g.grade}</p>
-              <p className="text-[8px] font-bold mt-1 opacity-80">GP: {g.point}</p>
-              <p className="text-[7px] opacity-60 mt-0.5">{g.range}</p>
+              <p className="text-[8px] font-bold mt-1 opacity-90">GP: {g.point}</p>
+              <p className="text-[7px] opacity-85 mt-0.5">{g.range}</p>
             </div>
           ))}
         </div>

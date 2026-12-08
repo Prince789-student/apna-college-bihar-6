@@ -687,12 +687,17 @@ app.use((req, res, next) => {
     next();
 });
 
-// 6. SPA Catch-all with Dynamic SEO
+// 6. SPA Catch-all with Dynamic SEO (auto-refreshes when index.html is rebuilt)
 let cachedHtml = null;
+let cachedHtmlMtime = 0;
 app.get('*', (req, res) => {
     const indexPath = path.join(publicPath, 'index.html');
-    if (!cachedHtml && fs.existsSync(indexPath)) {
-        cachedHtml = fs.readFileSync(indexPath, 'utf8');
+    if (fs.existsSync(indexPath)) {
+        const mtime = fs.statSync(indexPath).mtimeMs;
+        if (!cachedHtml || mtime !== cachedHtmlMtime) {
+            cachedHtml = fs.readFileSync(indexPath, 'utf8');
+            cachedHtmlMtime = mtime;
+        }
     }
     
     if (cachedHtml) {

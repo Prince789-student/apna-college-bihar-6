@@ -14,6 +14,7 @@ import DonateModal from '../components/DonateModal';
 import AppIconTile from '../components/AppIconTile';
 import { collection, query, limit, onSnapshot, doc, deleteDoc } from 'firebase/firestore';
 import { db } from '../firebase';
+import { getApiBase } from '../utils/apiBase';
 
 export default function AppHub() {
   const { user, logout } = useAuth();
@@ -24,7 +25,7 @@ export default function AppHub() {
 
   React.useEffect(() => {
     let isMounted = true;
-    const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+    const apiBase = getApiBase();
 
     const parseDate = (d) => {
       if (!d) return 0;

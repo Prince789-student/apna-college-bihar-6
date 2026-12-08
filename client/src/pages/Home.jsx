@@ -17,6 +17,7 @@ import SEO from '../components/SEO';
 import GlobalSearch from '../components/GlobalSearch';
 import CountUp from '../components/CountUp';
 import AppIconTile from '../components/AppIconTile';
+import { getApiBase } from '../utils/apiBase';
 import toast from 'react-hot-toast';
 
 export default function Home() {
@@ -67,7 +68,6 @@ export default function Home() {
   const [noticeMarqueeIdx, setNoticeMarqueeIdx] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [showMobileProfileMenu, setShowMobileProfileMenu] = useState(false);
-  const [showMobileAllMenu, setShowMobileAllMenu] = useState(false);
 
   const joinDate = user?.metadata?.creationTime 
     ? new Date(user.metadata.creationTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -203,7 +203,7 @@ export default function Home() {
 
   useEffect(() => {
     let isMounted = true;
-    const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+    const apiBase = getApiBase();
 
     // Fetch official notices (cached 30 min in localStorage to minimize Firestore reads)
     import('../utils/firestoreCache').then(({ cachedGetDocs }) => {
@@ -352,112 +352,30 @@ export default function Home() {
               </div>
             </Link>
 
-            {/* Quick Action Badges */}
+            {/* Quick Action: Login or Profile */}
             <div className="flex items-center gap-1.5">
-              {!user && (
+              {!user ? (
                 <Link
                   to="/login"
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-heading font-black text-xs shadow-sm active:scale-95 transition-all"
+                  className="flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-heading font-black text-xs shadow-sm active:scale-95 transition-all"
                   title="Login"
                 >
                   <LogIn size={13} className="shrink-0" />
                   <span>Login</span>
                 </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowMobileProfileMenu(true)}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[40px] rounded-xl bg-white border border-slate-200 text-slate-800 font-heading font-bold text-xs shadow-xs active:scale-95 transition-all cursor-pointer"
+                  aria-label="Open Profile Menu"
+                >
+                  <User size={14} className="text-blue-600 shrink-0" />
+                  <span className="max-w-[80px] truncate">{user.displayName?.split(' ')[0] || 'Account'}</span>
+                </button>
               )}
-
-              <button
-                onClick={() => setShowScanner(true)}
-                className="w-8 h-8 rounded-xl bg-white hover:bg-rose-50 border border-slate-200/80 flex items-center justify-center text-rose-500 active:scale-95 transition-all shadow-2xs"
-                aria-label="Support via UPI"
-                title="Support Apna College Bihar"
-              >
-                <Heart size={15} className="fill-rose-500/20" />
-              </button>
-
-              <Link
-                to="/notifications"
-                className="w-8 h-8 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-700 active:scale-95 transition-all relative shadow-2xs"
-                aria-label="Notices"
-              >
-                <Bell size={15} />
-                {beuNotices.length > 0 && (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
-                )}
-                {beuNotices.length > 0 && (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-blue-600"></span>
-                )}
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => setShowMobileAllMenu(true)}
-                className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center active:scale-95 transition-all shadow-sm cursor-pointer"
-                aria-label="All App Features"
-                title="All App Features"
-              >
-                <Menu size={17} />
-              </button>
             </div>
           </div>
-
-          {/* ── Hamburger All-Features Drawer ── */}
-          {showMobileAllMenu && (
-            <div className="fixed inset-0 z-[2000] bg-slate-950/60 backdrop-blur-xs flex justify-end" onClick={() => setShowMobileAllMenu(false)}>
-              <div
-                className="w-[82%] max-w-xs h-full bg-white text-slate-900 shadow-2xl p-5 flex flex-col overflow-y-auto animate-in slide-in-from-right duration-200"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <img src="/logo-acb.png?v=99" alt="ACB Logo" className="w-9 h-9 rounded-xl object-cover border border-slate-200" />
-                    <div>
-                      <p className="font-heading font-black text-sm text-slate-900 leading-none">Apna College Bihar</p>
-                      <p className="text-[10px] font-bold text-slate-500 mt-0.5">All Features &amp; Tools</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowMobileAllMenu(false)}
-                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"
-                    aria-label="Close Menu"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-
-                <div className="py-4 space-y-1.5 flex-1">
-                  {[
-                    { name: 'App Hub (All Tools)', path: '/hub?standalone=true', icon: <Sparkles size={16} className="text-indigo-600" /> },
-                    { name: 'Notes', path: '/notes', icon: <BookOpen size={16} className="text-indigo-600" /> },
-                    { name: 'PYQ Papers', path: '/pyq', icon: <FileText size={16} className="text-sky-600" /> },
-                    { name: 'BEU Syllabus', path: '/syllabus', icon: <Library size={16} className="text-rose-600" /> },
-                    { name: 'CGPA / SGPA Calculator', path: '/cgpa', icon: <Calculator size={16} className="text-cyan-600" /> },
-                    { name: 'Attendance Tracker', path: '/attendance', icon: <CheckCircle2 size={16} className="text-emerald-600" /> },
-                    { name: 'Timetable', path: '/timetable', icon: <Calendar size={16} className="text-amber-600" /> },
-                    { name: 'Study Timer', path: '/study', icon: <Timer size={16} className="text-orange-500" /> },
-                    { name: 'Lecture Finder', path: '/lecture-finder', icon: <Youtube size={16} className="text-red-600" /> },
-                    { name: 'UGEAC Predictor', path: '/ugeac-predictor', icon: <Target size={16} className="text-amber-600" /> },
-                    { name: '38+ Govt Colleges', path: '/colleges', icon: <Building2 size={16} className="text-sky-600" /> },
-                    { name: 'Senior Mentorship', path: '/mentorship', icon: <Users size={16} className="text-teal-600" /> },
-                    { name: 'BEU Notices', path: '/notifications', icon: <Bell size={16} className="text-rose-600" /> },
-                    { name: 'Download Android App (v1.0)', path: '/download', icon: <Download size={16} className="text-emerald-600" /> },
-                    { name: 'Developer (Prince Kumar)', path: '/author', icon: <User size={16} className="text-slate-700" /> },
-                    { name: 'Contact Us', path: '/contact', icon: <Mail size={16} className="text-slate-600" /> },
-                  ].map((item) => (
-                    <Link
-                      key={item.name}
-                      to={item.path}
-                      onClick={() => setShowMobileAllMenu(false)}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 active:bg-slate-100 text-xs font-bold text-slate-800 transition-colors"
-                    >
-                      {item.icon}
-                      <span>{item.name}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* ── Laptop-Style Mobile Profile Menu Dropdown ── */}
           {showMobileProfileMenu && user && (
@@ -648,9 +566,6 @@ export default function Home() {
               <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
                 All App Tools
               </h3>
-              <Link to="/hub?standalone=true" className="text-[11px] font-bold text-blue-600 flex items-center gap-0.5">
-                App Hub <ChevronRight size={13} />
-              </Link>
             </div>
 
             <div className="rounded-3xl bg-white border border-slate-200/90 p-3.5 shadow-2xs">
@@ -902,7 +817,7 @@ export default function Home() {
         {/* ═══════════════════════════════════════════ */}
         <section className="py-4 sm:py-6 px-3.5 sm:px-6 md:px-12 relative z-10">
           <div className="container mx-auto max-w-6xl">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 border-y border-white/10 py-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 border border-white/15 bg-[#070b14]/65 backdrop-blur-md rounded-2xl px-5 py-4 shadow-lg">
               {[
                 { label: 'BEU Semesters', val: 8, suffix: ' Sem', icon: <BookOpen size={20} className="sm:w-[22px] sm:h-[22px]" /> },
                 { label: 'Syllabus Subjects', val: 525, suffix: '+', icon: <FileText size={20} className="sm:w-[22px] sm:h-[22px]" /> },
@@ -933,7 +848,7 @@ export default function Home() {
             <div className="text-white">
               
               {/* Header Bar with Full-Width Typography & Navigation */}
-              <div className="pb-6 border-b border-white/10 space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-[#070b14]/65 backdrop-blur-md border border-white/15 shadow-lg space-y-4">
                 <div className="flex flex-col gap-2">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold w-fit shadow-xs">
                     <Sparkles size={13} className="text-cyan-400" />
@@ -1108,7 +1023,7 @@ export default function Home() {
                     </div>
 
                     {/* Right: Predictor Callout Box */}
-                    <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-600/15 border border-cyan-400/30 text-white flex flex-col justify-between space-y-6">
+                    <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#070b14]/80 backdrop-blur-md bg-gradient-to-br from-blue-950/75 to-cyan-950/65 border border-cyan-400/35 text-white shadow-xl flex flex-col justify-between space-y-6">
                       <div>
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-bold mb-3">
                           <Target size={13} /> Official BCECEB Multi-Year Cutoffs
@@ -1237,7 +1152,7 @@ export default function Home() {
                         </a>
                       ))
                     ) : (
-                      <div className="col-span-full p-8 rounded-xl text-center border-white/10 text-slate-300 text-xs border">
+                      <div className="col-span-full p-8 rounded-xl text-center bg-[#070b14]/75 backdrop-blur-md border-white/15 text-slate-300 text-xs border">
                         Fetching latest BEU notices...
                       </div>
                     )}
@@ -1279,7 +1194,7 @@ export default function Home() {
         {/* ── 4. WALL OF FAME (TOP DONORS) ── */}
         {/* ═══════════════════════════════════════════ */}
         <section className="py-8 sm:py-12 px-4 sm:px-6 md:px-12 relative z-10 border-t border-white/10 text-white">
-          <div className="container mx-auto max-w-5xl text-center">
+          <div className="container mx-auto max-w-5xl text-center bg-[#070b14]/65 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-10 shadow-xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-xs font-bold mb-3 shadow-xs">
               <Heart size={14} className="fill-cyan-400 text-cyan-400" /> Student Powered
             </div>

@@ -16,17 +16,14 @@ import {
   getDocs,
   setDoc
 } from 'firebase/firestore';
+import { getApiBase } from '../utils/apiBase';
 
 /**
  * Determine API Base URL for backend server endpoints
  */
 export function getApiBaseUrl() {
-  if (typeof window !== 'undefined') {
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-      return ''; // Handled by Vite dev server proxy
-    }
-  }
-  return 'https://apna-college-bihar-6.onrender.com';
+  const base = getApiBase();
+  return base || 'https://apna-college-bihar-6.onrender.com';
 }
 
 /**

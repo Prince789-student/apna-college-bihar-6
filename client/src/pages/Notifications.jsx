@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { collection, onSnapshot, query, doc, deleteDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
+import { getApiBase } from '../utils/apiBase';
 import { Calendar, ArrowUpRight, Search, FileText, Trash2, Pencil } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useAuth } from '../context/AuthContext';
@@ -14,7 +15,7 @@ export default function Notifications() {
 
   useEffect(() => {
     let isMounted = true;
-    const apiBase = window.location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+    const apiBase = getApiBase();
 
     const parseDate = (d) => {
       if (!d) return 0;
