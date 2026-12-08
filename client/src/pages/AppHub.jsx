@@ -215,8 +215,8 @@ export default function AppHub() {
         description="Access all your college utilities - Study Timer, Notes, PYQs, UGEAC Predictor, SGPA Calculator, and more in one place."
       />
 
-      {/* Fixed Top Header Bar */}
-      <div className="fixed top-0 left-0 right-0 w-full bg-[#f8fafc]/95 border-b border-slate-200 z-50 px-5 py-3.5 flex items-center justify-between shadow-sm">
+      {/* Fixed Top Header Bar (respects Android status bar safe-area) */}
+      <div className="fixed top-0 left-0 right-0 w-full bg-[#f8fafc]/95 border-b border-slate-200 z-50 px-5 pb-3.5 pt-[calc(env(safe-area-inset-top,0px)+14px)] flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3.5 max-w-2xl mx-auto w-full justify-between">
           <div className="flex items-center gap-3">
             <img src="/logo-acb.png?v=99" alt="ACB Logo" className="w-10 h-10 rounded-xl border border-slate-200 shadow-sm object-cover" />
