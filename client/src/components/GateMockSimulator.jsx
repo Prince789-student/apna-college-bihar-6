@@ -569,31 +569,6 @@ export default function GateMockSimulator({ paper, onClose }) {
                 <span>Marked</span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setShowPalette((prev) => !prev)}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-xs font-black text-slate-900 uppercase tracking-wider shadow-2xs cursor-pointer transition-all"
-            >
-              <span>Question Palette (65) · Q.{currentIdx + 1}</span>
-              <ChevronDown size={15} className={`transition-transform duration-200 ${showPalette ? 'rotate-180' : ''}`} />
-            </button>
-            {showPalette && (
-              <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-4 lg:grid-cols-5 gap-1.5 pt-1">
-                {questions.map((q, idx) => (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => {
-                      goToQuestion(idx);
-                      setShowPalette(false);
-                    }}
-                    className={`min-h-[34px] rounded-lg border text-xs font-black cursor-pointer transition-all ${paletteStyle(idx)}`}
-                  >
-                    {idx + 1}
-                  </button>
-                ))}
-              </div>
-            )}
           </aside>
 
           {/* Floating Scientific Calculator */}
