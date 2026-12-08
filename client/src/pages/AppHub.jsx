@@ -15,6 +15,8 @@ import AppIconTile from '../components/AppIconTile';
 import { collection, query, limit, onSnapshot, doc, deleteDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { getApiBase } from '../utils/apiBase';
+import { Capacitor } from '@capacitor/core';
+import { AdMob } from '@capacitor-community/admob';
 
 export default function AppHub() {
   const { user, logout } = useAuth();
@@ -22,6 +24,32 @@ export default function AppHub() {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showDonate, setShowDonate] = useState(false);
   const [beuNotices, setBeuNotices] = useState([]);
+
+  const handleWatchSupportAd = async () => {
+    if (!Capacitor.isNativePlatform()) {
+      toast('AdMob ads sirf Android App me chalte hain.');
+      return;
+    }
+    try {
+      const now = Date.now();
+      const raw = JSON.parse(localStorage.getItem('acb_ad_timestamps') || '[]');
+      const recent = raw.filter((t) => now - t < 60 * 60 * 1000);
+      if (recent.length >= 2) {
+        toast('Aap is ghante ke 2 ads dekh chuke hain. Dhanyavaad!');
+        return;
+      }
+      await AdMob.prepareInterstitial({
+        adId: 'ca-app-pub-4005389118070865/6227856095',
+        isTesting: false,
+      });
+      await AdMob.showInterstitial();
+      recent.push(now);
+      localStorage.setItem('acb_ad_timestamps', JSON.stringify(recent));
+      toast.success('Support karne ke liye dhanyavaad!');
+    } catch (e) {
+      toast.error('Ad abhi load nahi ho paya, thodi der baad try karein.');
+    }
+  };
 
   React.useEffect(() => {
     let isMounted = true;
@@ -427,6 +455,13 @@ export default function AppHub() {
         {/* Social Channels */}
         <div className="bg-white border border-slate-200 rounded-[2rem] shadow-sm p-5">
           <div className="flex gap-3">
+            <button
+              onClick={handleWatchSupportAd}
+              className="flex-1 py-3.5 bg-blue-50 border border-blue-200/80 rounded-2xl flex items-center justify-center gap-2 hover:bg-blue-100 shadow-2xs cursor-pointer"
+            >
+              <Sparkles size={18} className="text-blue-600" />
+              <span className="text-[10px] font-black uppercase tracking-widest text-blue-700">See Ad</span>
+            </button>
             <button
               onClick={() => window.open('https://whatsapp.com/channel/0029VbC6FsH3wtb5UEDvrW0a', '_blank', 'noopener,noreferrer')}
               className="flex-1 py-3.5 bg-slate-50 border border-slate-200/70 rounded-2xl flex items-center justify-center gap-2 hover:bg-slate-100 shadow-2xs"
