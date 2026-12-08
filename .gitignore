@@ -78,16 +78,11 @@ server/.wpp_session/
 *.part
 *.ytdl
 
-# EXCEPTIONS: Allow committing hosting assets in the server folder so they deploy to Render
-!server/public/*.apk
-!server/public/**/*.apk
-!server/public/*.aab
-!server/public/**/*.aab
-!server/public/**/*.pdf
-!server/public/Apna-College-Bihar-Setup.exe
-!server/public/Apna-College-Bihar-Linux-x64.tar.gz
-!server/public/Apna-College-Bihar-macOS.zip
-!server/public/Apna-College-Bihar-macOS-Intel.zip
+# Heavy server/public binaries are NOT deployed to Render (use Google Drive links instead)
+*.tar.gz
+*.dmg
+*.AppImage
+server/public/data/PROS_UGEAC26.pdf
 
 # EXCEPTIONS: Allow committing APK/AAB and Windows Setup files in the client public folder for Vercel/Netlify hosting
 !client/public/*.apk

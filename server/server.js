@@ -47,8 +47,7 @@ if (process.env.ENABLE_WHATSAPP_BOT === 'true') {
 
 // Removed route to place it below CORS middleware
 
-// 1. ABSOLUTE PRIORITY: APK DOWNLOAD & VERSION ROUTES
-// This must be BEFORE any other middleware to avoid SPA interception
+// 1. APP VERSION & BLOCKED BINARY DOWNLOADS (Hosted on Google Drive to save Render bandwidth)
 app.get('/api/app-version', (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -60,43 +59,15 @@ app.get('/api/app-version', (req, res) => {
         latestVersionName: "1.0",
         minRequiredVersionCode: 1,
         forceUpdate: false,
-        apkUrl: "https://www.apnacollegebihar.online/api/download-apk",
-        directApkUrl: "https://www.apnacollegebihar.online/apna-college-bihar-v1.apk",
+        apkUrl: "",
+        directApkUrl: "",
         title: "Update Available! 🚀",
         message: "Naya version (v1.0) aa gaya hai! BEU official notices aur naye features paane ke liye abhi update karein."
     });
 });
 
-app.get('/api/download-apk', (req, res) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-    // BANDWIDTH OPTIMIZATION: Redirect to high-capacity CDN / Vercel to save server bandwidth
-    return res.redirect(302, 'https://www.apnacollegebihar.online/apna-college-bihar-v1.apk');
-});
-
-// WINDOWS DESKTOP APP DOWNLOAD ROUTE
-app.get('/api/download-windows', (req, res) => {
-    // BANDWIDTH OPTIMIZATION: Redirect to high-capacity CDN / Vercel to save server bandwidth
-    return res.redirect(302, 'https://www.apnacollegebihar.online/Apna-College-Bihar-Windows.zip');
-});
-
-// Route for specific APK file names to prevent SPA interception
-app.get('/:filename.apk', (req, res, next) => {
-    const filename = req.params.filename;
-    return res.redirect(302, `https://www.apnacollegebihar.online/${filename}.apk`);
-});
-
-// Route for admin-assets APK file downloads
-app.get('/admin-assets/:filename.apk', (req, res) => {
-    const filename = req.params.filename;
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Content-Type', 'application/vnd.android.package-archive');
-    res.setHeader('Content-Disposition', `attachment; filename="${filename}.apk"`);
-    const filePath = path.join(__dirname, 'public', 'admin-assets', `${filename}.apk`);
-    if (fs.existsSync(filePath)) {
-        return res.sendFile(filePath);
-    }
-    return res.redirect(302, `https://www.apnacollegebihar.online/admin-assets/${filename}.apk`);
+app.get(['/api/download-apk', '/api/download-windows', '/:filename.apk', '/admin-assets/:filename.apk'], (req, res) => {
+    res.status(410).json({ error: 'Direct binary downloads removed from server to save bandwidth. Please use the Google Drive link.' });
 });
 
 // GOOGLE ADSENSE & SEARCH ENGINE CRAWLER ROUTES (HIGHEST PRIORITY)
@@ -136,9 +107,15 @@ app.use(cors({
 // Apply moderate public rate limiting by default on API endpoints
 app.use('/api/', publicLimiter);
 
-// 3. Static Files
+// 3. Static Files (Block heavy binaries/large PDFs + enable 7-day browser caching)
 const publicPath = path.join(__dirname, 'public');
-app.use(express.static(publicPath));
+app.use((req, res, next) => {
+    if (/\.(apk|exe|zip|aab|tar\.gz|dmg|appimage)$/i.test(req.path) || req.path === '/data/PROS_UGEAC26.pdf') {
+        return res.status(410).json({ error: 'File moved to Google Drive to save server bandwidth.' });
+    }
+    next();
+});
+app.use(express.static(publicPath, { maxAge: '7d', etag: true }));
 
 // SHORTLINK REDIRECT ROUTE (Direct & Fast 302 Redirect to YouTube / target)
 app.get('/p/:shortId', async (req, res, next) => {
