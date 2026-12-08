@@ -4,16 +4,17 @@ const TOTAL_FRAMES = 239;
 const getFrameSrc = (index) => `/brand-film/frame_${String(index).padStart(3, '0')}.webp`;
 
 export default function BrandFilmBackground() {
-  const [isMobile, setIsMobile] = useState(() => {
+  const checkIsMobile = () => {
     if (typeof window === 'undefined') return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('desktop') === 'true' || params.get('mode')?.includes('desktop')) return false;
     return window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-  });
+  };
+  const [isMobile, setIsMobile] = useState(checkIsMobile);
   const [canvasReady, setCanvasReady] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
-    };
+    const checkMobile = () => setIsMobile(checkIsMobile());
     checkMobile();
     window.addEventListener('resize', checkMobile, { passive: true });
     return () => window.removeEventListener('resize', checkMobile);
@@ -357,7 +358,7 @@ export default function BrandFilmBackground() {
       />
 
       {/* Single Lightweight Ambient Contrast Veil */}
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/45 to-slate-950/55 pointer-events-none z-20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/48 via-slate-950/22 to-slate-950/32 pointer-events-none z-20" />
 
       {/* Global Bottom Scroll Progress Line (GPU scaleX, zero reflow) */}
       <div className="fixed bottom-0 left-0 right-0 h-1 bg-white/10 z-40 pointer-events-none">

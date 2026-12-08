@@ -587,3 +587,166 @@ html, body, #root { overflow-x: clip !important; max-width: 100vw !important; }
 
 #main-scroll-container { overflow-x: clip !important; max-width: 100% !important; }
 
+/* ── Global Desktop Cinema Glass Layer (body:not(.app-light-mode)) ──
+   Ensures all tabs/pages inside #main-scroll-container let BrandFilmBackground shine
+   through with crisp dark-glass contrast, while leaving Mobile (.app-light-mode)
+   and the official TCS iON CBT Mock Simulator (.gate-cbt-simulator) untouched. */
+body:not(.app-light-mode) #main-scroll-container .min-h-screen:is(.bg-white, .bg-slate-50, .bg-gray-50, .bg-\[\#f8fafc\], .bg-\[\#ffffff\]):not([class*="md:bg-"]):not(.gate-cbt-simulator) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.bg-white, .bg-\[\#ffffff\], .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/75, .bg-white\/70, .bg-white\/60, .glass-card-light):not(.min-h-screen):not([class*="md:bg-"]):not([class*="lg:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(7, 11, 20, 0.32) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Normalize heavy/opaque dark glass cards & solid dark banners so animation shines crisply */
+body:not(.app-light-mode) #main-scroll-container :is(.md\:bg-slate-900\/95, .md\:bg-slate-900\/90, .md\:bg-slate-900\/85, .md\:bg-slate-900\/80, .md\:bg-slate-900\/75, .md\:bg-slate-900\/60, .md\:bg-black\/60, .md\:bg-black\/50, .md\:bg-black\/45, .md\:bg-black\/40):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(7, 11, 20, 0.32) !important;
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(section, article, div[class*="rounded-"]):is(.bg-slate-900, .bg-slate-950, [class*="from-slate-900"], [class*="from-slate-950"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-image: none !important;
+  background-color: rgba(7, 11, 20, 0.32) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl, .md\:backdrop-blur-md, .md\:backdrop-blur-xl):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.min-h-screen.bg-\[\#070b14\], .min-h-screen.bg-slate-950, .min-h-screen.bg-\[\#0a0f1d\]) {
+  background-color: transparent !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.bg-slate-50, .bg-gray-50, .bg-\[\#f8fafc\], [class*="bg-slate-50/"], [class*="bg-gray-50/"]):not(.min-h-screen):not([class*="md:bg-"]):not([class*="lg:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(15, 23, 42, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.bg-slate-100, .bg-gray-100, [class*="bg-slate-100/"], [class*="bg-gray-100/"]):not([class*="md:bg-"]):not([class*="lg:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.bg-slate-200, .bg-gray-200):not([class*="md:bg-"]):not([class*="lg:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-gray-100, .border-gray-200, .border-gray-300):not([class*="md:border-"]):not([class*="lg:border-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Strip light gradient background-images unless a desktop gradient override exists */
+body:not(.app-light-mode) #main-scroll-container :is([class*="from-white"], [class*="from-slate-50"], [class*="from-slate-100"], [class*="from-gray-50"], [class*="from-blue-50"], [class*="from-indigo-50"], [class*="from-emerald-50"], [class*="from-cyan-50"], [class*="from-amber-50"], [class*="from-rose-50"], [class*="from-sky-50"], [class*="from-teal-50"]):not([class*="md:from-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-image: none !important;
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+/* Pastel -50, -50/*, -100, -100/* badges/boxes -> luminous translucent glass */
+body:not(.app-light-mode) #main-scroll-container :is(.bg-blue-50, .bg-blue-100, .bg-indigo-50, .bg-indigo-100, [class*="bg-blue-50/"], [class*="bg-blue-100/"], [class*="bg-indigo-50/"], [class*="bg-indigo-100/"]):not([class*="md:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.bg-emerald-50, .bg-emerald-100, .bg-green-50, .bg-green-100, .bg-teal-50, .bg-teal-100, [class*="bg-emerald-50/"], [class*="bg-emerald-100/"], [class*="bg-green-50/"], [class*="bg-teal-50/"]):not([class*="md:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.bg-amber-50, .bg-amber-100, .bg-yellow-50, .bg-yellow-100, .bg-orange-50, .bg-orange-100, [class*="bg-amber-50/"], [class*="bg-amber-100/"], [class*="bg-yellow-50/"], [class*="bg-orange-50/"]):not([class*="md:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.bg-rose-50, .bg-rose-100, .bg-red-50, .bg-red-100, [class*="bg-rose-50/"], [class*="bg-rose-100/"], [class*="bg-red-50/"]):not([class*="md:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.bg-cyan-50, .bg-cyan-100, .bg-sky-50, .bg-sky-100, [class*="bg-cyan-50/"], [class*="bg-cyan-100/"], [class*="bg-sky-50/"], [class*="bg-sky-100/"]):not([class*="md:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(6, 182, 212, 0.16) !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.bg-purple-50, .bg-purple-100, .bg-violet-50, .bg-violet-100, [class*="bg-purple-50/"], [class*="bg-violet-50/"]):not([class*="md:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(139, 92, 246, 0.16) !important;
+}
+
+/* Dark text -> crisp readable light text (never skip md:text-sm/base/lg/xl/center!) */
+body:not(.app-light-mode) #main-scroll-container :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, .text-black):not([class*="md:text-white"]):not([class*="md:text-slate-"]):not([class*="md:text-gray-"]):not([class*="md:text-cyan-"]):not([class*="md:text-blue-"]):not([class*="md:text-indigo-"]):not([class*="md:text-emerald-"]):not([class*="md:text-amber-"]):not([class*="md:text-rose-"]):not([class*="md:text-purple-"]):not([class*="lg:text-white"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not([class*="bg-cyan-3"]):not([class*="bg-cyan-4"]):not([class*="bg-emerald-3"]):not([class*="bg-emerald-4"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #f8fafc !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.text-slate-700, .text-gray-700):not([class*="md:text-white"]):not([class*="md:text-slate-"]):not([class*="md:text-gray-"]):not([class*="md:text-cyan-"]):not([class*="md:text-blue-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #e2e8f0 !important;
+}
+
+body:not(.app-light-mode) #main-scroll-container :is(.text-slate-600, .text-gray-600, .text-slate-500, .text-gray-500):not([class*="md:text-white"]):not([class*="md:text-slate-"]):not([class*="md:text-gray-"]):not([class*="md:text-cyan-"]):not([class*="md:text-blue-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #cbd5e1 !important;
+}
+
+/* Tailwind Typography (.prose / .prose-slate) dark glass variables & element colors */
+body:not(.app-light-mode) #main-scroll-container .prose:not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  --tw-prose-body: #e2e8f0;
+  --tw-prose-headings: #ffffff;
+  --tw-prose-lead: #cbd5e1;
+  --tw-prose-links: #38bdf8;
+  --tw-prose-bold: #ffffff;
+  --tw-prose-counters: #94a3b8;
+  --tw-prose-bullets: #60a5fa;
+  --tw-prose-hr: rgba(255, 255, 255, 0.14);
+  --tw-prose-quotes: #f1f5f9;
+  --tw-prose-quote-borders: #38bdf8;
+  --tw-prose-captions: #94a3b8;
+  --tw-prose-code: #67e8f9;
+  --tw-prose-pre-code: #e2e8f0;
+  --tw-prose-pre-bg: rgba(2, 6, 23, 0.72);
+  --tw-prose-th-borders: rgba(255, 255, 255, 0.2);
+  --tw-prose-td-borders: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+body:not(.app-light-mode) #main-scroll-container .prose:not(.gate-cbt-simulator) :is(h1, h2, h3, h4, strong, th) {
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) #main-scroll-container .prose:not(.gate-cbt-simulator) :is(p, li, td) {
+  color: #e2e8f0 !important;
+}
+
+/* Brighten dark accent text colors on dark glass */
+body:not(.app-light-mode) #main-scroll-container :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900):not([class*="md:text-blue-"]):not([class*="md:text-cyan-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #60a5fa !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.text-indigo-600, .text-indigo-700, .text-indigo-800):not([class*="md:text-indigo-"]):not([class*="md:text-cyan-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #818cf8 !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-green-600, .text-green-700):not([class*="md:text-emerald-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #34d399 !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.text-cyan-600, .text-cyan-700, .text-cyan-800):not([class*="md:text-cyan-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #22d3ee !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.text-amber-600, .text-amber-700, .text-amber-800):not([class*="md:text-amber-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #fbbf24 !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.text-rose-600, .text-rose-700, .text-red-600, .text-red-700):not([class*="md:text-rose-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #fb7185 !important;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.text-purple-600, .text-purple-700, .text-violet-600, .text-violet-700):not([class*="md:text-purple-"]):not([class*="md:text-white"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  color: #c084fc !important;
+}
+
+/* Form controls & secondary buttons */
+body:not(.app-light-mode) #main-scroll-container :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(2, 6, 23, 0.62);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+body:not(.app-light-mode) #main-scroll-container select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+body:not(.app-light-mode) #main-scroll-container .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+body:not(.app-light-mode) #main-scroll-container .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+body:not(.app-light-mode) #main-scroll-container :is(.hover\:bg-slate-50, .hover\:bg-slate-100, .hover\:bg-white):hover:not([class*="md:hover:bg-"]):not(.gate-cbt-simulator):not(.gate-cbt-simulator *) {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+

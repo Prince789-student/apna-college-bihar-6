@@ -375,7 +375,7 @@ export default function GroupDetail() {
 
       {/* Internal Virtual Study Portal */}
       <div className="relative group">
-        <div className="bg-slate-900 border border-slate-800 rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden">
+        <div className="bg-slate-900 md:bg-black/35 border border-slate-800 md:border-white/15 rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px]"></div>
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-600/10 rounded-full blur-[100px]"></div>
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">

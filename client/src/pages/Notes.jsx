@@ -422,7 +422,7 @@ export default function Notes() {
         <div className="md:hidden absolute -top-12 -right-12 w-64 h-64 bg-gradient-to-br from-indigo-500/15 via-blue-500/10 to-transparent rounded-full pointer-events-none"></div>
         <div className="relative z-10">
           {/* Top Live Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-blue-50 to-indigo-50 md:bg-blue-500/20 border border-blue-200/80 md:border-blue-400/30 rounded-full text-blue-700 md:text-cyan-300 text-[10px] font-black uppercase tracking-wider mb-4 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-blue-50 to-indigo-50 md:bg-none md:bg-blue-500/20 border border-blue-200/80 md:border-blue-400/30 rounded-full text-blue-700 md:text-cyan-300 text-[10px] font-black uppercase tracking-wider mb-4 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-blue-600 md:bg-cyan-400 animate-ping" />
             <span>BEU Syllabus Vault • 100% Free Verified Notes</span>
           </div>

@@ -348,7 +348,7 @@ export default function CollegeProfile() {
 
                 {/* PRINCIPAL'S DESK */}
                 {college.principal && college.principal.name && (
-                  <section className="bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 md:p-8 rounded-3xl relative overflow-hidden shadow-xl">
+                  <section className="bg-gradient-to-br from-slate-900 to-indigo-950 md:bg-none md:bg-black/35 text-white p-6 md:p-8 rounded-3xl relative overflow-hidden shadow-xl md:border md:border-white/15">
                     <div className="absolute top-4 right-6 text-white/10 pointer-events-none">
                       <Quote size={80} />
                     </div>

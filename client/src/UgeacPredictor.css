@@ -482,94 +482,123 @@
   .modal-box { padding: 1.5rem; }
 }
 
-/* Desktop / Tablet Translucent Cinema Mode (Zero change on Mobile, lets BrandFilmBackground shine cleanly) */
-@media (min-width: 768px) {
-  .main-app-container .app-header {
-    background: rgba(2, 6, 23, 0.42) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    color: #ffffff !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
-  }
-  .main-app-container .app-header h1 {
-    color: #ffffff !important;
-  }
-  .main-app-container .highlight-text {
-    color: #38bdf8 !important;
-  }
-  .main-app-container .app-header p {
-    color: #cbd5e1 !important;
-  }
-  .main-app-container .glass-panel,
-  .main-app-container .empty-state {
-    background: rgba(2, 6, 23, 0.42) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    color: #f8fafc !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
-  }
-  .main-app-container .empty-state p {
-    color: #cbd5e1 !important;
-  }
-  .main-app-container .section-title {
-    color: #ffffff !important;
-  }
-  .main-app-container .premium-label {
-    color: #cbd5e1 !important;
-  }
-  .main-app-container .premium-input {
-    background: rgba(2, 6, 23, 0.55) !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
-    color: #ffffff !important;
-  }
-  .main-app-container .premium-input:focus {
-    background: rgba(15, 23, 42, 0.85) !important;
-    border-color: #38bdf8 !important;
-  }
-  .main-app-container .premium-table-container {
-    background: rgba(2, 6, 23, 0.45) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    color: #ffffff !important;
-  }
-  .main-app-container .premium-table th {
-    background: rgba(15, 23, 42, 0.85) !important;
-    color: #e2e8f0 !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-  }
-  .main-app-container .premium-table td {
-    background: rgba(2, 6, 23, 0.32) !important;
-    color: #f8fafc !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
-  }
-  .main-app-container .premium-table tr:nth-child(even) td {
-    background: rgba(15, 23, 42, 0.38) !important;
-  }
-  .main-app-container .college-name {
-    color: #ffffff !important;
-  }
-  .main-app-container .branch-name {
-    color: #38bdf8 !important;
-  }
-  .selection-card {
-    background: rgba(15, 23, 42, 0.85) !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
-    color: #ffffff !important;
-  }
-  .selection-card:hover {
-    background: rgba(30, 41, 59, 0.9) !important;
-    border-color: #38bdf8 !important;
-  }
-  .selection-card.selected {
-    background: rgba(79, 70, 229, 0.25) !important;
-    border-color: #6366f1 !important;
-  }
-  .nav-pills {
-    background: rgba(0, 0, 0, 0.5) !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
-  }
-  .nav-btn:not(.active) {
-    color: #94a3b8 !important;
-  }
-  .nav-btn:not(.active):hover {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.1) !important;
-  }
+/* Desktop / Tablet Translucent Cinema Mode (Zero change on Mobile app-light-mode, lets BrandFilmBackground shine cleanly) */
+body:not(.app-light-mode) .main-app-container .app-header {
+  background: rgba(2, 6, 23, 0.32) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
+}
+body:not(.app-light-mode) .main-app-container .app-header h1 {
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .main-app-container .highlight-text {
+  color: #38bdf8 !important;
+}
+body:not(.app-light-mode) .main-app-container .app-header p {
+  color: #cbd5e1 !important;
+}
+body:not(.app-light-mode) .main-app-container .glass-panel,
+body:not(.app-light-mode) .main-app-container .empty-state {
+  background: rgba(2, 6, 23, 0.32) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
+}
+body:not(.app-light-mode) .main-app-container .empty-state p {
+  color: #cbd5e1 !important;
+}
+body:not(.app-light-mode) .main-app-container .section-title {
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-label {
+  color: #cbd5e1 !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-input {
+  background: rgba(2, 6, 23, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-input:focus {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: #38bdf8 !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-table-container {
+  background: rgba(2, 6, 23, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-table th {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-table td {
+  background: rgba(2, 6, 23, 0.38) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+body:not(.app-light-mode) .main-app-container .premium-table tr:nth-child(even) td {
+  background: rgba(15, 23, 42, 0.44) !important;
+}
+body:not(.app-light-mode) .main-app-container .college-name {
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .main-app-container .branch-name {
+  color: #38bdf8 !important;
+}
+body:not(.app-light-mode) .stats-pill {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #e2e8f0 !important;
+}
+body:not(.app-light-mode) .modal-content {
+  background: rgba(7, 11, 20, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f8fafc !important;
+}
+body:not(.app-light-mode) .modal-close {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+}
+body:not(.app-light-mode) .modal-close:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .chance-High { background: rgba(16, 185, 129, 0.2) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.4) !important; }
+body:not(.app-light-mode) .chance-Medium { background: rgba(245, 158, 11, 0.2) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.4) !important; }
+body:not(.app-light-mode) .chance-Low { background: rgba(239, 68, 68, 0.2) !important; color: #fda4af !important; border-color: rgba(239, 68, 68, 0.4) !important; }
+body:not(.app-light-mode) .chance-No { background: rgba(148, 163, 184, 0.18) !important; color: #cbd5e1 !important; border-color: rgba(148, 163, 184, 0.3) !important; }
+body:not(.app-light-mode) .selection-card {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+body:not(.app-light-mode) .selection-card:hover {
+  background: rgba(30, 41, 59, 0.9) !important;
+  border-color: #38bdf8 !important;
+}
+body:not(.app-light-mode) .selection-card.selected {
+  background: rgba(79, 70, 229, 0.25) !important;
+  border-color: #6366f1 !important;
+}
+body:not(.app-light-mode) .nav-pills {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+body:not(.app-light-mode) .nav-btn.active {
+  background: rgba(56, 189, 248, 0.22) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+body:not(.app-light-mode) .nav-btn:not(.active) {
+  color: #94a3b8 !important;
+}
+body:not(.app-light-mode) .nav-btn:not(.active):hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
 }

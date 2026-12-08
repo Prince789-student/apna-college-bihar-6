@@ -690,7 +690,7 @@ function UgeacPredictor() {
 
              {/* Two Column Grid: Eligibility & Fees */}
              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="glass-panel border-slate-200 space-y-6 shadow-xl bg-white p-8 rounded-[2.5rem]">
+                <div className="glass-panel border-slate-200 md:border-white/15 space-y-6 shadow-xl bg-white md:bg-black/40 p-8 rounded-[2.5rem]">
                    <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
                       <div className="w-10 h-10 bg-indigo-50 md:bg-cyan-500/20 rounded-xl flex items-center justify-center border border-indigo-100 md:border-cyan-400/30 text-indigo-600 md:text-cyan-300">
                          <GraduationCap size={20} />
@@ -720,7 +720,7 @@ function UgeacPredictor() {
                    </ul>
                 </div>
 
-                <div className="glass-panel border-slate-200 space-y-6 flex flex-col justify-between shadow-xl bg-white p-8 rounded-[2.5rem]">
+                <div className="glass-panel border-slate-200 md:border-white/15 space-y-6 flex flex-col justify-between shadow-xl bg-white md:bg-black/40 p-8 rounded-[2.5rem]">
                    <div>
                       <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
                          <div className="w-10 h-10 bg-emerald-50 md:bg-emerald-500/20 rounded-xl flex items-center justify-center border border-emerald-100 md:border-emerald-400/30 text-emerald-600 md:text-emerald-300">
@@ -764,7 +764,7 @@ function UgeacPredictor() {
 
              {/* Two Column Grid: Steps & Documents */}
              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="glass-panel border-slate-200 space-y-6 shadow-xl bg-white p-8 rounded-[2.5rem]">
+                <div className="glass-panel border-slate-200 md:border-white/15 space-y-6 shadow-xl bg-white md:bg-black/40 p-8 rounded-[2.5rem]">
                    <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
                       <div className="w-10 h-10 bg-indigo-50 md:bg-cyan-500/20 rounded-xl flex items-center justify-center border border-indigo-100 md:border-cyan-400/30 text-indigo-600 md:text-cyan-300">
                          <Layers size={20} />
@@ -793,7 +793,7 @@ function UgeacPredictor() {
                    </div>
                 </div>
 
-                <div className="glass-panel border-slate-200 space-y-6 flex flex-col justify-between shadow-xl bg-white p-8 rounded-[2.5rem]">
+                <div className="glass-panel border-slate-200 md:border-white/15 space-y-6 flex flex-col justify-between shadow-xl bg-white md:bg-black/40 p-8 rounded-[2.5rem]">
                    <div>
                       <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
                          <div className="w-10 h-10 bg-emerald-50 md:bg-emerald-500/20 rounded-xl flex items-center justify-center border border-emerald-100 md:border-emerald-400/30 text-emerald-600 md:text-emerald-300">
@@ -838,7 +838,7 @@ function UgeacPredictor() {
           </div>
         ) : mode === 'predictor' ? (
           <div className="space-y-8 animate-in fade-in max-w-4xl mx-auto">
-             <div className="glass-panel bg-white border-slate-200 p-8 rounded-[2.5rem] shadow-xl space-y-6">
+             <div className="glass-panel bg-white md:bg-black/40 border-slate-200 md:border-white/15 p-8 rounded-[2.5rem] shadow-xl space-y-6">
                 <div className="flex items-center gap-3 border-b border-slate-100 md:border-white/15 pb-4">
                    <div className="w-10 h-10 bg-indigo-50 md:bg-cyan-500/20 rounded-xl flex items-center justify-center border border-indigo-100 md:border-cyan-400/30 text-indigo-600 md:text-cyan-300">
                       <Calculator size={20} />

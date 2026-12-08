@@ -206,7 +206,7 @@ export default function GateMockSimulator({ paper, onClose }) {
 
   return (
     /* Clean Light Academic Editorial GATE CBT Interface */
-    <div className="max-w-6xl mx-auto px-3 sm:px-4 pb-16 space-y-4 animate-in fade-in duration-200">
+    <div className="gate-cbt-simulator max-w-6xl mx-auto px-3 sm:px-4 pb-16 space-y-4 animate-in fade-in duration-200">
       <div className="rounded-2xl border border-slate-200 bg-white text-slate-900 flex flex-col overflow-hidden shadow-lg">
       {/* Top Official-Style Header */}
       <header className="bg-slate-950/85 border-b border-white/15 text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3 shrink-0">

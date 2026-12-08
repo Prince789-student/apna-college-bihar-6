@@ -780,29 +780,29 @@ function App() {
         <React.Suspense fallback={<LoadingScreen />}>
           <AppErrorBoundary>
           <Routes>
-            {/* Public Routes */}
+            {/* Public Standalone App/Auth Routes */}
             <Route path="/hub" element={<AppHub />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
             <Route path="/dashboard/notes" element={<Navigate to="/notes" replace />} />
             <Route path="/dashboard/cgpa" element={<Navigate to="/cgpa" replace />} />
             <Route path="/dashboard/ugeac-predictor" element={<Navigate to="/ugeac-predictor" replace />} />
-            <Route path="/terms" element={<Terms />} />
-            <Route path="/delete-account" element={<DeleteAccount />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/author" element={<Author />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/dmca" element={<DMCAPolicy />} />
-            <Route path="/disclaimer" element={<Disclaimer />} />
-            <Route path="/directory" element={isStandalone ? <Navigate to="/" replace /> : <SitemapDirectory />} />
             <Route path="/p/:shortId" element={<ShortLinkResolver />} />
 
             {/* Landing page for all visitors (web and mobile app) */}
             {isStandalone && <Route path="/" element={<AppHub />} />}
             <Route element={<DashboardLayout />}>
               {!isStandalone && <Route path="/" element={<Home />} />}
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/delete-account" element={<DeleteAccount />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/author" element={<Author />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/dmca" element={<DMCAPolicy />} />
+              <Route path="/disclaimer" element={<Disclaimer />} />
+              <Route path="/directory" element={isStandalone ? <Navigate to="/" replace /> : <SitemapDirectory />} />
               <Route path="/overview" element={<HomeOverview />} />
               <Route path="/download" element={<DownloadPage />} />
               <Route path="/apps" element={<Navigate to="/download" replace />} />
@@ -865,6 +865,13 @@ function App() {
               {/* Feature SEO Routes – Study Timer, Groups, Calculator, etc. */}
               <Route path="/feature/:feature" element={<FeatureSEO />} />
               <Route path="/feature/:feature/:keyword" element={<FeatureSEO />} />
+              {/* Smart Fallback – redirects old .html URLs to correct college pages */}
+              <Route path="*" element={
+                <>
+                  <SmartRedirect />
+                  <NotFound />
+                </>
+              } />
             </Route>
 
             {/* Protected Dashboard Routes */}
@@ -879,14 +886,6 @@ function App() {
                 </Route>
               </Route>
             </Route>
-
-            {/* Smart Fallback – redirects old .html URLs to correct college pages */}
-            <Route path="*" element={
-              <>
-                <SmartRedirect />
-                <NotFound />
-              </>
-            } />
           </Routes>
           </AppErrorBoundary>
         </React.Suspense>
