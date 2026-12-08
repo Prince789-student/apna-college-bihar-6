@@ -707,7 +707,7 @@ export default function DashboardLayout() {
       </main>
 
       {/* Floating Scroll to Top Button (Clean contrast, zero overlap with WhatsApp/BottomNav) */}
-      {showScrollTop && (
+      {!isMobileApp && showScrollTop && (
         <button
           type="button"
           onClick={() => {
