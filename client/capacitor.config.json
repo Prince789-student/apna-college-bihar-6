@@ -17,7 +17,7 @@
       "google_client_id": "818059891079-kh6vpef04bkov0ic1ajk7a5g100oaejt.apps.googleusercontent.com"
     },
     "AdMob": {
-      "initializeForTesting": true
+      "initializeForTesting": false
     },
     "SplashScreen": {
       "launchShowDuration": 500,
