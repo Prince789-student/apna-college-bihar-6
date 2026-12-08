@@ -363,6 +363,26 @@ export default function AppHub() {
           );
         })()}
 
+        {/* Top Support Bar: Donate Us & Watch Ad (2/hour limit) */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowDonate(true)}
+            className="flex-1 py-2.5 px-3 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 rounded-2xl flex items-center justify-center gap-2 text-[11px] font-black uppercase tracking-wider text-rose-700 shadow-2xs cursor-pointer active:scale-95 transition-all"
+          >
+            <Heart size={15} className="text-rose-600 fill-rose-500/20" />
+            <span>Donate Us</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleWatchSupportAd}
+            className="flex-1 py-2.5 px-3 bg-blue-50 hover:bg-blue-100 border border-blue-200/80 rounded-2xl flex items-center justify-center gap-2 text-[11px] font-black uppercase tracking-wider text-blue-700 shadow-2xs cursor-pointer active:scale-95 transition-all"
+          >
+            <Sparkles size={15} className="text-blue-600" />
+            <span>Watch Ad</span>
+          </button>
+        </div>
+
         {/* Join Official WhatsApp Channel Banner */}
         <a
           href="https://whatsapp.com/channel/0029VbC6FsH3wtb5UEDvrW0a"
@@ -455,13 +475,6 @@ export default function AppHub() {
         {/* Social Channels */}
         <div className="bg-white border border-slate-200 rounded-[2rem] shadow-sm p-5">
           <div className="flex gap-3">
-            <button
-              onClick={handleWatchSupportAd}
-              className="flex-1 py-3.5 bg-blue-50 border border-blue-200/80 rounded-2xl flex items-center justify-center gap-2 hover:bg-blue-100 shadow-2xs cursor-pointer"
-            >
-              <Sparkles size={18} className="text-blue-600" />
-              <span className="text-[10px] font-black uppercase tracking-widest text-blue-700">See Ad</span>
-            </button>
             <button
               onClick={() => window.open('https://whatsapp.com/channel/0029VbC6FsH3wtb5UEDvrW0a', '_blank', 'noopener,noreferrer')}
               className="flex-1 py-3.5 bg-slate-50 border border-slate-200/70 rounded-2xl flex items-center justify-center gap-2 hover:bg-slate-100 shadow-2xs"
