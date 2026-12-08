@@ -136,11 +136,13 @@ export default function PYQ() {
       const q = query(collection(db, 'documents'), where('category', '==', 'PYQ'));
       const snap = await Promise.race([
         getDocs(q),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 6000))
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 12000))
       ]);
       const freshDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      setDocs(freshDocs);
-      setCachedData(CACHE_KEYS.PYQ, freshDocs);
+      if (freshDocs.length > 0) {
+        setDocs(freshDocs);
+        setCachedData(CACHE_KEYS.PYQ, freshDocs);
+      }
       if (force) {
         toast.success("PYQs refreshed with latest papers!");
       }
