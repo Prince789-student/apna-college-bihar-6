@@ -811,11 +811,13 @@ export default function DashboardLayout() {
         </div>
       </aside>
       
-      {/* Native App-Style Mobile Bottom Navigation Bar (Phone Web & App Phone View) */}
-      <MobileBottomNav 
-        onOpenMenu={() => setMobileMenuOpen(true)} 
-        onOpenProfile={() => setMobileProfileOpen(true)}
-      />
+      {/* Mobile Website Bottom Navigation Bar (hidden in App / Standalone mode) */}
+      {!isMobileApp && !isStandaloneApp && (
+        <MobileBottomNav 
+          onOpenMenu={() => setMobileMenuOpen(true)} 
+          onOpenProfile={() => setMobileProfileOpen(true)}
+        />
+      )}
 
       {/* ── Native Mobile Profile Bottom Sheet / Modal ── */}
       {mobileProfileOpen && (

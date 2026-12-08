@@ -155,6 +155,16 @@ export default function AppHub() {
       ]
     },
     {
+      title: 'GATE 2027 (IIT Madras)',
+      items: [
+        { name: 'Syllabus & 30 Papers', image: '/app-icons/syllabus.png', path: '/gate?standalone=true&tab=syllabus', badge: 'NEW' },
+        { name: 'Previous Year Papers', image: '/app-icons/pyq.png', path: '/gate?standalone=true&tab=pyqs', badge: 'PYQ' },
+        { name: 'Pattern & 2-Paper', image: '/app-icons/guide.png', path: '/gate?standalone=true&tab=pattern' },
+        { name: 'Mock Tests & Dates', image: '/app-icons/study-timer.png', path: '/gate?standalone=true&tab=mocks', badge: 'CBT' },
+        { name: 'Marks Calc & Tracker', image: '/app-icons/calculator.png', path: '/gate?standalone=true&tab=calculator' },
+      ]
+    },
+    {
       title: 'UGEAC Counselling',
       items: [
         { name: 'College Predictor', image: '/app-icons/college-predictor.png', path: '/ugeac-predictor?standalone=true&tab=finder' },
