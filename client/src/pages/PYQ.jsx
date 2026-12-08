@@ -8,6 +8,7 @@ import {
 import { db } from '../firebase';
 import { collection, onSnapshot, query, where, doc, deleteDoc, updateDoc, getDocs } from 'firebase/firestore';
 import { getCachedData, setCachedData, invalidateCache, CACHE_KEYS } from '../utils/dataCache';
+import { getApiBase } from '../utils/apiBase';
 import { useParams, useNavigate } from 'react-router-dom';
 import BranchShortcutGrid from '../components/BranchShortcutGrid';
 import { getSavedBranch } from '../constants/branches';
@@ -130,15 +131,29 @@ export default function PYQ() {
       return;
     }
 
-    // 3. Fetch from Firestore
+    // 3. Fetch from Firestore (with backend /api/pyq-docs fallback)
     try {
       setIsRefreshing(true);
-      const q = query(collection(db, 'documents'), where('category', '==', 'PYQ'));
-      const snap = await Promise.race([
-        getDocs(q),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 12000))
-      ]);
-      const freshDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      let freshDocs = [];
+      try {
+        const q = query(collection(db, 'documents'), where('category', '==', 'PYQ'));
+        const snap = await Promise.race([
+          getDocs(q),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 5000))
+        ]);
+        freshDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (fsErr) {
+        console.warn('[PYQ] Client Firestore failed, using backend /api/pyq-docs:', fsErr.message);
+      }
+
+      if (freshDocs.length === 0) {
+        const resp = await fetch(`${getApiBase()}/api/pyq-docs`);
+        const json = await resp.json();
+        if (json.success && Array.isArray(json.docs)) {
+          freshDocs = json.docs;
+        }
+      }
+
       if (freshDocs.length > 0) {
         setDocs(freshDocs);
         setCachedData(CACHE_KEYS.PYQ, freshDocs);

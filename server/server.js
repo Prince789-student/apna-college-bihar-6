@@ -175,6 +175,22 @@ app.use('/api/tasks', require('./routes/taskRoutes'));
 
 // 5. Health Check & Debug (Without Information Leakage)
 app.get('/_health', (req, res) => res.json({ status: 'ok', serverTime: new Date() }));
+
+let cachedPyqDocs = null;
+let cachedPyqTime = 0;
+app.get('/api/pyq-docs', async (req, res) => {
+    try {
+        if (cachedPyqDocs && Date.now() - cachedPyqTime < 5 * 60 * 1000) {
+            return res.json({ success: true, docs: cachedPyqDocs });
+        }
+        const snap = await admin.firestore().collection('documents').where('category', '==', 'PYQ').get();
+        cachedPyqDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        cachedPyqTime = Date.now();
+        res.json({ success: true, docs: cachedPyqDocs });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
 app.get('/_debug', (req, res) => {
     const downloadsExist = fs.existsSync(path.join(__dirname, 'downloads'));
     const apkExists = fs.existsSync(path.join(__dirname, 'downloads', 'ACB.apk'));
