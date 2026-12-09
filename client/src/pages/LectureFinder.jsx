@@ -32,9 +32,9 @@ const LectureFinder = () => {
         keywords="BEU video lectures, engineering lectures, Apna College Bihar, BEU syllabus, B.Tech lectures, unit-wise videos, engineering physics, basic electrical"
       />
       
-      <div className="min-h-screen bg-slate-50 md:bg-transparent pb-24 text-slate-900">
+      <div className="min-h-screen bg-slate-50 md:bg-transparent md:text-white pb-24 pt-0 md:pt-6 px-0 md:px-4 text-slate-900">
         {/* Header Section */}
-        <div className="bg-white md:bg-black/35 border-b border-slate-200 md:border-white/15 md:rounded-3xl pt-12 pb-8 px-4 sm:px-6 lg:px-8 shadow-sm">
+        <div className="bg-white md:bg-slate-900/75 border-b md:border border-slate-200 md:border-white/15 md:rounded-3xl md:max-w-5xl md:mx-auto pt-12 pb-8 px-4 sm:px-6 lg:px-8 shadow-sm">
           <div className="max-w-5xl mx-auto space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 md:bg-cyan-500/20 border border-blue-200 md:border-cyan-400/30 text-blue-700 md:text-cyan-300 text-xs font-black uppercase tracking-widest mb-4">
               <Youtube size={14} /> Smart Study Tool
@@ -102,7 +102,7 @@ const LectureFinder = () => {
             <div className="space-y-12 animate-fade-in">
               
               {/* Unit Playlists */}
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-3xl border border-blue-100 shadow-sm">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 md:from-slate-900/80 md:to-indigo-950/80 p-8 rounded-3xl border border-blue-100 md:border-white/15 shadow-sm">
                 <h2 className="text-lg font-black text-slate-800 uppercase tracking-wider mb-6 flex items-center gap-3">
                   <Library className="text-blue-600" size={24} /> Complete Unit Playlists
                 </h2>
@@ -192,7 +192,7 @@ const LectureFinder = () => {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-20 px-4">
+            <div className="flex flex-col items-center justify-center py-16 px-6 bg-white md:bg-slate-900/75 rounded-3xl border border-slate-200/80 md:border-white/15 shadow-sm">
               <div className="w-24 h-24 bg-blue-50 rounded-full flex items-center justify-center mb-6">
                 <Youtube size={48} className="text-blue-300" />
               </div>
@@ -204,7 +204,7 @@ const LectureFinder = () => {
           )}
 
           {/* SEO Content Section for AdSense */}
-          <div className="mt-20 pt-10 border-t border-slate-200 space-y-8 pb-10">
+          <div className="mt-16 bg-white md:bg-slate-900/75 p-8 md:p-12 rounded-[2.5rem] border border-slate-200/80 md:border-white/15 shadow-sm space-y-6 text-left">
             <h2 className="text-2xl font-black text-slate-800 uppercase tracking-wider">About Apna College Bihar Lecture Finder</h2>
             
             <div className="prose prose-slate max-w-none text-slate-600 space-y-4">

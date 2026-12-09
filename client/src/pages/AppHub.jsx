@@ -5,7 +5,7 @@ import {
   BookOpen, GraduationCap, Timer, Users, Calculator, UserCheck,
   Calendar, LogIn, LogOut, MessageCircle, Youtube, User, Trash2, ShieldCheck,
   ExternalLink, Briefcase, Award, Landmark, FileText, Library, Link2,
-  ArrowRight, Compass, Target, Globe, Sparkles
+  ArrowRight, Compass, Target, Globe, Sparkles, Heart
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import SEO from '../components/SEO';
@@ -38,11 +38,11 @@ export default function AppHub() {
         toast('Aap is ghante ke 2 ads dekh chuke hain. Dhanyavaad!');
         return;
       }
-      await AdMob.prepareInterstitial({
-        adId: 'ca-app-pub-4005389118070865/6227856095',
+      await AdMob.prepareRewardVideoAd({
+        adId: 'ca-app-pub-4005389118070865/9655257376',
         isTesting: false,
       });
-      await AdMob.showInterstitial();
+      await AdMob.showRewardVideoAd();
       recent.push(now);
       localStorage.setItem('acb_ad_timestamps', JSON.stringify(recent));
       toast.success('Support karne ke liye dhanyavaad!');

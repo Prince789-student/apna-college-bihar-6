@@ -149,7 +149,7 @@ export default function Footer() {
 
   // Desktop Web Footer
   return (
-    <footer className="relative bg-transparent pt-12 sm:pt-16 pb-10 px-4 sm:px-6 md:px-12 mt-auto border-t border-white/10 text-slate-200 z-10">
+    <footer className="relative bg-[#050811]/85 backdrop-blur-md pt-12 sm:pt-16 pb-24 px-4 sm:px-6 md:px-12 mt-auto border-t border-white/15 text-slate-200 z-10">
       <div className="container mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8">
         
         {/* Brand Column */}

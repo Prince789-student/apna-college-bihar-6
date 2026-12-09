@@ -10,6 +10,9 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.appopen.AppOpenAd;
 
 public class MainActivity extends BridgeActivity {
 
@@ -47,6 +50,32 @@ public class MainActivity extends BridgeActivity {
 
         // Schedule all five daily alarms (if not already scheduled)
         BootReceiver.scheduleAllAlarms(this);
+
+        // Load and show App Open Ad (app open 1)
+        loadAndShowAppOpenAd();
+    }
+
+    private void loadAndShowAppOpenAd() {
+        try {
+            AdRequest request = new AdRequest.Builder().build();
+            AppOpenAd.load(
+                this,
+                "ca-app-pub-4005389118070865/4259460462",
+                request,
+                new AppOpenAd.AppOpenAdLoadCallback() {
+                    @Override
+                    public void onAdLoaded(AppOpenAd ad) {
+                        ad.show(MainActivity.this);
+                    }
+
+                    @Override
+                    public void onAdFailedToLoad(LoadAdError loadAdError) {
+                        // Non-blocking: ignore if ad fails to load
+                    }
+                }
+            );
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
