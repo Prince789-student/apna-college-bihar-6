@@ -70,8 +70,8 @@ app.get(['/api/download-apk', '/api/download-windows', '/:filename.apk', '/admin
     res.status(410).json({ error: 'Direct binary downloads removed from server to save bandwidth. Please use the Google Drive link.' });
 });
 
-// GOOGLE ADSENSE & SEARCH ENGINE CRAWLER ROUTES (HIGHEST PRIORITY)
-app.get('/ads.txt', (req, res) => {
+// GOOGLE ADSENSE, ADMOB & SEARCH ENGINE CRAWLER ROUTES (HIGHEST PRIORITY)
+app.get(['/ads.txt', '/app-ads.txt'], (req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.send('google.com, pub-4005389118070865, DIRECT, f08c47fec0942fa0\n');
